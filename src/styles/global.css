@@ -510,23 +510,9 @@ a {
 .stage::after {
   content: "";
   position: absolute;
-  z-index: 2;
   inset: 0;
   pointer-events: none;
   background: radial-gradient(120% 92% at 50% 45%, transparent 32%, rgba(239, 231, 218, 0.92) 90%);
-}
-.orrery-frame {
-  position: absolute;
-  z-index: 1;
-  top: 49%;
-  left: 50%;
-  width: clamp(270px, 36vw, 450px);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border: 1px solid rgba(84, 122, 117, 0.42);
-  border-radius: 50%;
-  pointer-events: none;
-  box-shadow: 0 22px 70px rgba(41, 43, 41, 0.16), 0 0 54px rgba(84, 122, 117, 0.2);
 }
 .hero-copy {
   position: absolute;
@@ -536,14 +522,13 @@ a {
   text-align: center;
   padding-inline: 20px;
   pointer-events: none;
-  z-index: 4;
+  z-index: 3;
 }
-/* A warm central halo keeps the headline readable over the interactive planet. */
+/* A soft Bone halo keeps the hero copy clear of the 3D scene behind it. */
 .hero-copy > div {
-  max-width: 900px;
-  padding: clamp(18px, 3vw, 36px);
+  padding: clamp(16px, 3vw, 34px);
   border-radius: 36px;
-  background: radial-gradient(72% 78% at 50% 50%, rgba(239, 231, 218, 0.94) 0%, rgba(239, 231, 218, 0.84) 66%, rgba(239, 231, 218, 0) 100%);
+  background: radial-gradient(62% 68% at 50% 50%, rgba(239, 231, 218, 0.76), rgba(239, 231, 218, 0) 100%);
 }
 /* the copy itself is not interactive, but its links must stay clickable */
 .hero-copy a,

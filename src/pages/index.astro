@@ -9,7 +9,7 @@ import WhatWeDoSearch from "../components/WhatWeDoSearch.astro";
 import ResearchRequest from "../components/ResearchRequest.astro";
 
 const base = import.meta.env.BASE_URL;
-const heroWords = ["Websites, software and automation for businesses."];
+const heroWords = ["Every problem has a solution. That's what we provide."];
 const marqueeItems = services.map((s) => s.title);
 ---
 <Base title={site.name} hero>
@@ -17,7 +17,6 @@ const marqueeItems = services.map((s) => s.title);
   <section class="stage-wrap" data-stage-wrap aria-label="MYRIAD introduction">
     <div class="stage">
       <canvas id="genesis-canvas" aria-hidden="true"></canvas>
-      <div class="orrery-frame" aria-hidden="true"></div>
       <div class="hero-copy" id="hero-copy">
         <div style="display:grid;justify-items:center;gap:22px;max-width:900px">
           <img class="hero-logo" src={`${base}logo-mark.png`} width="96" height="96" alt="" aria-hidden="true" />
@@ -31,11 +30,11 @@ const marqueeItems = services.map((s) => s.title);
             data-loop="false"
             data-stagger="0.025"
           >
-            Websites, software and automation for businesses.
+            Every problem has a solution. That's what we provide.
           </p>
           <p class="lede" style="text-align:center;margin-top:6px">
-            From customer-facing websites to the tools behind them: clear scope, a fixed quote and
-            a complete handover.
+            We design and build websites, web apps, AI agents, automation, research tools and 3D
+            experiences for businesses. Clear scope, a fixed price and files you own.
           </p>
           <div class="hero-cta">
             <div
