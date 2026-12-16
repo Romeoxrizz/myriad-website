@@ -164,7 +164,9 @@ const uid = isOrder ? "order" : isResearch ? "research-ask" : "contact";
 
   <div class="form-actions">
     <button type="submit" class="btn btn-primary" data-submit>
-      {isOrder ? "Send the order" : isResearch ? "Send the research request" : "Send the message"}
+      {site.emailKey
+        ? (isOrder ? "Send the order" : isResearch ? "Send the research request" : "Send the message")
+        : "Prepare email draft"}
     </button>
     <p class="form-note">Replies usually arrive within one business day.</p>
   </div>
