@@ -5,6 +5,7 @@
  * Scroll is read from Lenis (or window when Lenis is off) inside one rAF loop.
  */
 import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { getLenis } from "./site";
 
 type Portal = {
@@ -225,6 +226,7 @@ export function initGenesis() {
     }),
   );
   scene.add(core);
+  let orreryModel: THREE.Object3D | null = null;
 
   const coreShell = new THREE.Mesh(
     new THREE.IcosahedronGeometry(1.72, 1),
@@ -236,6 +238,26 @@ export function initGenesis() {
     }),
   );
   scene.add(coreShell);
+
+  // The local Orrery replaces the former third-party globe viewer while
+  // sharing this page's existing WebGL context.
+  const orreryLoader = new GLTFLoader();
+  orreryLoader.load(`${import.meta.env.BASE_URL}models/orrery.glb`, (gltf) => {
+    const model = gltf.scene;
+    model.updateMatrixWorld(true);
+    const bounds = new THREE.Box3().setFromObject(model);
+    const center = bounds.getCenter(new THREE.Vector3());
+    const size = bounds.getSize(new THREE.Vector3());
+    const scale = 3.35 / Math.max(size.x, size.y, size.z);
+    model.scale.setScalar(scale);
+    model.position.copy(center).multiplyScalar(-scale);
+    model.rotation.y = -0.18;
+    scene.add(model);
+    orreryModel = model;
+    core.visible = false;
+    coreShell.visible = false;
+    renderer.render(scene, camera);
+  });
 
   const halo = new THREE.Sprite(
     new THREE.SpriteMaterial({
@@ -482,6 +504,7 @@ export function initGenesis() {
     coreShell.scale.setScalar(1 + open * 0.5);
     coreShell.rotation.y += 0.0015;
     coreShell.rotation.x += 0.0008;
+    if (orreryModel && !reduce) orreryModel.rotation.y += 0.0012;
     halo.material.opacity = 0.55 + open * 0.45;
     halo.scale.setScalar(9 - open * 2.4);
 

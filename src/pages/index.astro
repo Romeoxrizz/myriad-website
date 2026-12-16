@@ -17,29 +17,7 @@ const marqueeItems = services.map((s) => s.title);
   <section class="stage-wrap" data-stage-wrap aria-label="MYRIAD introduction">
     <div class="stage">
       <canvas id="genesis-canvas" aria-hidden="true"></canvas>
-      <figure class="sketchfab-planet" aria-label="Interactive low-poly Earth model">
-        <div class="sketchfab-embed-wrapper">
-          <iframe
-            title="Cartoon Lowpoly Earth Planet 2 UVW textured"
-            allowfullscreen
-            allow="autoplay; fullscreen; xr-spatial-tracking"
-            xr-spatial-tracking
-            execution-while-out-of-viewport
-            execution-while-not-rendered
-            web-share
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            src="https://sketchfab.com/models/73dd3283bf6d45a3a62d4806f3044633/embed"
-          ></iframe>
-        </div>
-      </figure>
-      <p class="sketchfab-credit">
-        <a href="https://sketchfab.com/3d-models/cartoon-lowpoly-earth-planet-2-uvw-textured-73dd3283bf6d45a3a62d4806f3044633" target="_blank" rel="nofollow noopener noreferrer">
-          Cartoon Lowpoly Earth Planet 2 UVW textured
-        </a>
-        by <a href="https://sketchfab.com/antonmoek" target="_blank" rel="nofollow noopener noreferrer">antonmoek</a>
-        on <a href="https://sketchfab.com" target="_blank" rel="nofollow noopener noreferrer">Sketchfab</a>
-      </p>
+      <div class="orrery-frame" aria-hidden="true"></div>
       <div class="hero-copy" id="hero-copy">
         <div style="display:grid;justify-items:center;gap:22px;max-width:900px">
           <img class="hero-logo" src={`${base}logo-mark.png`} width="96" height="96" alt="" aria-hidden="true" />
