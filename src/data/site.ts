@@ -6,7 +6,7 @@ export const site = {
   description:
     "MYRIAD designs and builds websites, web apps, AI agents, automation, research tools and 3D experiences. Clear scope, fixed price and full handover, direct with the founder.",
   emailKey: import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "",
-  emailAddress: import.meta.env.PUBLIC_CONTACT_EMAIL ?? "romeoxrizz@gmail.com",
+  emailAddress: import.meta.env.PUBLIC_CONTACT_EMAIL || "romeoxrizz@gmail.com",
 };
 
 /** One venture, one catalogue: MYRIAD sells every kind of digital work. */
