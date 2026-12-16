@@ -39,7 +39,7 @@ const base = import.meta.env.BASE_URL;
         <ol class="next">
           <li><strong>The message is checked</strong> for spam and empty fields.</li>
           {site.emailKey ? (
-            <li><strong>It is sent</strong> to the studio inbox through Web3Forms.</li>
+            <li><strong>It is sent</strong> through Web3Forms when configured, or opened as a draft in your email app.</li>
           ) : site.emailAddress ? (
             <li><strong>You send it from your email app</strong> using the prepared message, or copy it and email {site.emailAddress}.</li>
           ) : (
