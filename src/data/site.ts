@@ -6,7 +6,7 @@ export const site = {
   description:
     "MYRIAD designs and builds websites, web apps, AI agents, automation, research tools and 3D experiences. Clear scope, fixed price and full handover, direct with the founder.",
   emailKey: import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "",
-  emailAddress: import.meta.env.PUBLIC_CONTACT_EMAIL ?? "",
+  emailAddress: import.meta.env.PUBLIC_CONTACT_EMAIL ?? "romeoxrizz@gmail.com",
 };
 
 /** One venture, one catalogue: MYRIAD sells every kind of digital work. */
@@ -99,6 +99,7 @@ export type Project = {
   tech: string;
   image?: string;
   mark?: string;
+  sourceUrl: string;
 };
 
 export const projects: Project[] = [
@@ -117,6 +118,7 @@ export const projects: Project[] = [
       "The score is a transparent heuristic, not a WCAG score, and the README says so. Static parsing does not run JavaScript or render CSS.",
     tech: "Python · Flask · BeautifulSoup",
     image: `${import.meta.env.BASE_URL}work/myriad-accesscheck.webp`,
+    sourceUrl: "https://github.com/Romeoxrizz/myriad-accesscheck",
   },
   {
     name: "MYRIAD FileGuard",
@@ -133,6 +135,7 @@ export const projects: Project[] = [
       "The server binds to 127.0.0.1 only. Nothing is erased until you explicitly purge the quarantine.",
     tech: "Python · standard library only",
     image: `${import.meta.env.BASE_URL}work/myriad-fileguard.webp`,
+    sourceUrl: "https://github.com/Romeoxrizz/myriad-fileguard",
   },
   {
     name: "MYRIAD MetadataGuard",
@@ -149,6 +152,7 @@ export const projects: Project[] = [
       "Format limits are stated in the README: removal is format-dependent and is not forensic-grade sanitization.",
     tech: "Python · PySide6 · ExifTool",
     mark: `${import.meta.env.BASE_URL}work/myriad-metadataguard.svg`,
+    sourceUrl: "https://github.com/Romeoxrizz/myriad-metadataguard",
   },
 ];
 
