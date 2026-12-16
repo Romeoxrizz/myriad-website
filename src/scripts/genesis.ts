@@ -210,6 +210,14 @@ export function initGenesis() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
   renderer.setClearColor(0x000000, 0);
 
+  // The downloaded Orrery uses PBR materials; light the model in this shared
+  // scene while leaving the shader and unlit MYRIAD elements unchanged.
+  const orreryFill = new THREE.HemisphereLight(0xffffff, 0x6f6559, 2.1);
+  scene.add(orreryFill);
+  const orreryKey = new THREE.DirectionalLight(0xffffff, 3.2);
+  orreryKey.position.set(-3.5, 5.5, 6);
+  scene.add(orreryKey);
+
   // ---------- core ----------
   const coreUniforms = {
     uTime: { value: 0 },
