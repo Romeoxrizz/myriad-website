@@ -6,7 +6,8 @@ import tailwindcss from "@tailwindcss/vite";
 // Production pages live under /myriad-website/ unless MYRIAD_BASE
 // overrides it (use "/" when serving from a domain root). `pnpm dev` sets
 // MYRIAD_BASE=/ so local preview opens at the root.
-const basePath = process.env.MYRIAD_BASE?.trim() || "/myriad-website/";
+const requestedBasePath = process.env.MYRIAD_BASE?.trim() || "/myriad-website/";
+const basePath = requestedBasePath.endsWith("/") ? requestedBasePath : `${requestedBasePath}/`;
 
 export default defineConfig({
   base: basePath,
