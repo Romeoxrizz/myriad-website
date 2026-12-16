@@ -1,0 +1,217 @@
+---
+import Base from "../../layouts/Base.astro";
+import Emblem from "../../components/Emblem.astro";
+import Catalogue from "../../components/Catalogue.astro";
+import PageHero from "../../components/PageHero.astro";
+import Ventures from "../../components/Ventures.astro";
+import WhatWeDoSearch from "../../components/WhatWeDoSearch.astro";
+import { offers, site, venture } from "../../data/site";
+
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Everything digital" description="MYRIAD is one venture that sells and builds everything digital: websites, apps, AI agents, automation, research, 3D, brand, audio and digital products.">
+  <PageHero
+    eyebrow={venture.kicker}
+    variant="index"
+    title="Everything digital."
+    accent="One venture."
+    lede="Sites, stores, apps, dashboards, AI agents, automation, research, 3D, brand, audio, prompts and finished products. One studio, one open catalogue, built around what you actually need."
+    asideLabel="At a glance"
+  >
+    <Fragment slot="actions">
+      <a href={`${base}custom`} class="btn btn-primary">Start a project</a>
+      <a href={`${base}services`} class="btn btn-ghost">How we work</a>
+    </Fragment>
+    <Fragment slot="aside">
+      <div class="hero-facts">
+        <div><span class="mono">Scope</span><strong>Everything digital</strong></div>
+        <div><span class="mono">Reply</span><strong>One business day</strong></div>
+        <div><span class="mono">Start</span><strong>One short message</strong></div>
+      </div>
+      <p class="hero-note">{venture.promise}</p>
+    </Fragment>
+  </PageHero>
+
+  <section class="section" aria-labelledby="ways-in">
+    <div class="shell">
+      <div class="split">
+        <div data-reveal>
+          <p class="eyebrow">What we sell</p>
+          <h2 class="h2" id="ways-in" style="margin-top:18px">
+            Many ways in.<br /><span class="metal serif">One catalogue.</span>
+          </h2>
+        </div>
+        <p class="lede section-lead" data-reveal style="--d:100ms">
+          There is no list of half-built products here. These are the groups of work we take on
+          today. Under each one, the range is open.
+        </p>
+      </div>
+
+      <div class="line-grid cols-4" style="margin-top:clamp(36px,5vw,60px)">
+        {offers.map((o, i) => (
+          <article
+            id={o.slug}
+            class="line-cell offer-card"
+            data-reveal
+            style={`--d:${i * 45}ms`}
+          >
+            <div class="offer-head">
+              <Emblem size={26} glow={false} />
+            </div>
+            <h3 class="h3 offer-title">{o.title}</h3>
+            <p class="offer-blurb">{o.blurb}</p>
+            <ul class="offer-points">
+              {o.points.map((p) => <li>{p}</li>)}
+            </ul>
+            <a href={`${base}custom`} class="arrow-link offer-link" aria-label={`Start a ${o.title.toLowerCase()} project`}>
+              Start a project
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section hair-top" aria-labelledby="live-ventures">
+    <div class="shell">
+      <div class="split">
+        <div data-reveal>
+          <p class="eyebrow">Live ventures</p>
+          <h2 class="h2" id="live-ventures" style="margin-top:18px">
+            More from the<br /><span class="metal serif">Myriad family.</span>
+          </h2>
+        </div>
+        <p class="lede section-lead" data-reveal style="--d:100ms">
+          Products built and run outside this studio. Both are live today — step in, read the
+          details on their own pages, and ask us if you want something like them built for you.
+        </p>
+      </div>
+      <div style="margin-top:clamp(30px,4vw,48px)" data-reveal>
+        <Ventures />
+      </div>
+    </div>
+  </section>
+
+  <section class="section hair-top" aria-labelledby="search-title">
+    <WhatWeDoSearch />
+  </section>
+
+  <section class="section hair-top" aria-labelledby="full-list">
+    <div class="shell">
+      <div class="split">
+        <div data-reveal>
+          <p class="eyebrow">The full list</p>
+          <h2 class="h2" id="full-list" style="margin-top:18px">
+            If it is digital,<br /><span class="metal serif">it is in scope.</span>
+          </h2>
+        </div>
+        <div data-reveal style="--d:100ms">
+          <p class="lede">
+            AI agents and local AI agents, prompt packs, templates, guides, courses, book finding
+            and research briefs, audio, video, tools and more. Small files are free. Larger packs
+            are quoted on request — ask and we will tell you.
+          </p>
+          <p class="lede" style="margin-top:16px">
+            If your idea is not on this list, that is not a no. Describe the problem. We will tell
+            you what it takes and the smallest build that solves it.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top:clamp(36px,5vw,60px)">
+        <Catalogue />
+      </div>
+    </div>
+  </section>
+
+  <section class="section hair-top">
+    <div class="shell">
+      <div class="select-band split align-center" data-reveal>
+        <div>
+          <p class="eyebrow">Who we work with</p>
+          <h2 class="h2" style="margin-top:18px;max-width:22ch">
+            A clear goal.<br /><span class="metal serif">A working build.</span>
+          </h2>
+        </div>
+        <div>
+          <p class="lede">
+            Whether you run a business, a team or a new idea, bring the goal and a short message.
+            We answer in one business day, and we start with the smallest build that proves the
+            idea.
+          </p>
+          <div class="venom-slot" data-venom data-label="Tell us what you need" data-href={`${base}custom`}></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell">
+    <p class="mono" style="padding-bottom:42px">MYRIAD · one venture · founded by {site.founder}</p>
+  </div>
+</Base>
+
+<style>
+  .offer-card {
+    scroll-margin-top: 100px;
+    border-radius: 0;
+  }
+  .offer-head {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+  }
+  .offer-title {
+    margin-top: clamp(18px, 2.2vw, 24px);
+    font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  }
+  .offer-blurb {
+    margin-top: 12px;
+    color: var(--myriad-silver);
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
+  .offer-points {
+    list-style: none;
+    margin: 22px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 16px;
+  }
+  .offer-points li {
+    position: relative;
+    padding-left: 18px;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--myriad-taupe-ink);
+  }
+  .offer-points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 9px;
+    height: 1px;
+    background: var(--myriad-electric);
+    opacity: 0.7;
+  }
+  .offer-link {
+    margin-top: auto;
+    padding-top: 26px;
+  }
+  .select-band {
+    padding-block: clamp(8px, 2vw, 22px);
+  }
+  .select-band .venom-slot {
+    margin-top: 18px;
+    margin-bottom: -20px;
+    margin-left: -34px;
+  }
+  @media (max-width: 900px) {
+    .select-band .venom-slot {
+      margin-left: -20px;
+    }
+  }
+</style>

@@ -1,0 +1,135 @@
+---
+import ContactForm from "./ContactForm.astro";
+
+type Props = { class?: string };
+const { class: className = "section hair-top" } = Astro.props;
+
+const steps: [string, string][] = [
+  [
+    "You tell us what you need",
+    "A book, a record, a company, a fact or a file — and anything you already know or tried.",
+  ],
+  [
+    "We tell you what is realistic",
+    "We reply within one business day with a fixed quote, or a short question if a detail is missing.",
+  ],
+  [
+    "We research public sources",
+    "Library and book-trade catalogues, registries, public filings, archives and the open web. Nothing leaked or private.",
+  ],
+  [
+    "You get a source-checked brief",
+    "Every answer cites where it came from and what could not be confirmed. If it cannot be found, we say what was checked.",
+  ],
+];
+---
+<section class={className} id="research-form" aria-labelledby="research-form-title">
+  <div class="shell research-grid">
+    <aside data-reveal>
+      <p class="eyebrow">Research request</p>
+      <h2 class="h2" id="research-form-title" style="margin-top:18px">
+        Couldn't find it?<br /><span class="metal serif">We research it for you.</span>
+      </h2>
+      <p class="lede" style="margin-top:22px">
+        You know it exists — a title, a record, a company, a fact — but you cannot find it.
+        Tell us what you are looking for and what you already tried. We search public and
+        licensed sources and send back what we find, with the sources to check.
+      </p>
+
+      <ul class="checklist">
+        {steps.map(([t, b]) => (
+          <li><strong>{t}.</strong> {b}</li>
+        ))}
+      </ul>
+
+      <div class="facts">
+        <div><span class="mono">Reply time</span><strong>One business day</strong></div>
+        <div><span class="mono">Pricing</span><strong>Fixed quote before work starts</strong></div>
+        <div><span class="mono">Sources</span><strong>Public and licensed only</strong></div>
+      </div>
+
+      <p class="research-limits">
+        <strong>Honest limits.</strong> Public and licensed sources only. We do not use leaked,
+        stolen or breached data, dark-web dumps or private information obtained without consent.
+      </p>
+    </aside>
+
+    <div data-reveal style="--d:100ms">
+      <ContactForm mode="research" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .research-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+    scroll-margin-top: 96px;
+  }
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 28px 0 0;
+    display: grid;
+    gap: 13px;
+  }
+  .checklist li {
+    position: relative;
+    padding-left: 24px;
+    color: var(--myriad-silver);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .checklist li strong {
+    color: var(--myriad-white);
+    font-weight: 500;
+  }
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 12px;
+    height: 1px;
+    background: var(--myriad-electric);
+    opacity: 0.8;
+  }
+  .facts {
+    display: grid;
+    margin-top: 32px;
+    border-top: 1px solid var(--hair);
+  }
+  .facts div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .facts strong {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.92rem;
+    text-align: right;
+  }
+  .research-limits {
+    margin-top: 24px;
+    padding-left: 16px;
+    border-left: 2px solid var(--myriad-electric);
+    color: var(--myriad-silver);
+    font-size: 0.84rem;
+    line-height: 1.65;
+  }
+  .research-limits strong {
+    color: var(--myriad-white);
+    font-weight: 500;
+  }
+  @media (max-width: 900px) {
+    .research-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

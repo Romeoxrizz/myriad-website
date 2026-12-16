@@ -1,0 +1,437 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import ServiceGlyph from "../components/ServiceGlyph.astro";
+import { services, site } from "../data/site";
+
+const base = import.meta.env.BASE_URL;
+
+const faqs: [string, string][] = [
+  [
+    "How long does a project take?",
+    "A small site can take one week. Larger builds run in short stages. You get a date in the written scope before work starts.",
+  ],
+  [
+    "How much does it cost?",
+    "Every order is quoted after a short brief. You get a fixed price before work starts, so there are no hourly surprises.",
+  ],
+  [
+    "Do I own the files?",
+    "Yes. When the project is paid in full, you own the code, design files and content. Open-source libraries and fonts stay under their own licences, and we list them at handover.",
+  ],
+  [
+    "Can you work with my team?",
+    "Yes. We can build alone, join your team for a stage, or hand over to your developers with notes and a walkthrough.",
+  ],
+  [
+    "Do you offer support after launch?",
+    "Yes. Support is agreed in the scope. It can be a short fix window after launch or an ongoing plan.",
+  ],
+  [
+    "Can I order one small item from the catalogue?",
+    "Yes. Small files are free. Larger packs and custom work get a quote first. Send the item name and what you need it for.",
+  ],
+  [
+    "What kind of information or research work do you do?",
+    "Public-source research only: finding lost or rare books through public catalogues, libraries and secondhand booksellers; reading company registries, public records and open databases; and market or competitor research from the open web and licensed sources. You get a brief with every source cited so you can check it yourself.",
+  ],
+  [
+    "What do you not take on?",
+    "We turn down work that is illegal, that copies another person's product, that would deceive users, or that relies on leaked, stolen or breached data. That means no dark-web data, no credential dumps and no private information obtained without consent.",
+  ],
+  [
+    "How do we start?",
+    "Send one message with the goal and any deadline. You get a reply within one business day, with a quote or a short question.",
+  ],
+];
+
+const included = [
+  ["Discovery", "A short call and a written brief. We agree on the goal, the audience and what success looks like."],
+  ["Design", "Layouts, visuals and a design system in the browser, so you can click it before we code it."],
+  ["Build", "Clean code, real content, tested on desktop and mobile. No placeholder links."],
+  ["Launch", "Domain, hosting, a performance check and a handover document."],
+];
+
+const promises = [
+  ["Fixed scope", "You get a written scope and price before work starts. New ideas become a clear change order, not a surprise bill."],
+  ["You own it", "Source code, design files and accounts are handed to you at the end. No lock-in to our tools."],
+  ["Built to last", "Fast static pages where possible, clean data models and documentation so a future developer can pick it up."],
+];
+---
+<Base title="What we do" description="MYRIAD builds custom websites, web apps, AI agents, automation, research briefs, 3D experiences, brands and digital products.">
+  <PageHero
+    eyebrow="What we do"
+    title="Custom digital work."
+    accent="From idea to live."
+    lede="Websites, web apps, AI agents, automation, research, 3D experiences, audio, brands and digital products. Every project starts with your goal and ends with a working product you own."
+    asideLabel="The services"
+  >
+    <Fragment slot="actions">
+      <a href={`${base}custom`} class="btn btn-primary">Start a project</a>
+      <a href="#services" class="btn btn-ghost">Explore the services</a>
+    </Fragment>
+    <Fragment slot="aside">
+      <ol class="hero-list">
+        {services.map((s) => (
+          <li>
+            <div>
+              <strong>{s.title}</strong>
+              <span>{s.points.slice(0, 2).join(" · ")}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Fragment>
+  </PageHero>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="shell">
+      <div class="split services-head">
+        <div data-reveal>
+          <p class="eyebrow">The services</p>
+          <h2 class="h2" id="services-title" style="margin-top:18px">
+            Every discipline.<br /><span class="metal serif">One standard.</span>
+          </h2>
+        </div>
+        <p class="lede section-lead" data-reveal style="--d:100ms">
+          Pick the closest fit, or describe the problem. Each service is scoped, priced and
+          scheduled in writing before work starts.
+        </p>
+      </div>
+
+      <div class="service-list" style="margin-top:clamp(36px,5vw,60px)">
+        {services.map((s, i) => (
+          <article class="service-row" id={`service-${i + 1}`} data-reveal style={`--d:${i * 45}ms`}>
+            <ServiceGlyph name={s.icon} />
+            <div class="service-main">
+              <h3 class="service-title">{s.title}</h3>
+              <p class="service-body">{s.body}</p>
+            </div>
+            <ul class="service-points" aria-label={`${s.title} includes`}>
+              {s.points.map((p) => <li>{p}</li>)}
+            </ul>
+            <a
+              class="service-arrow"
+              href={`${base}custom`}
+              aria-label={`Start a ${s.title.toLowerCase()} project`}
+            >
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section hair-top" aria-labelledby="process-title">
+    <div class="shell">
+      <div class="two-col">
+        <div data-reveal>
+          <p class="eyebrow">How it works</p>
+          <h2 class="h2" id="process-title" style="margin-top:18px">
+            Clear steps.<br /><span class="metal serif">No surprises.</span>
+          </h2>
+          <p class="lede" style="margin-top:22px">
+            You always know the price, the date and what is left to do. Small projects can take
+            one week. Larger builds run in short stages you can see.
+          </p>
+          <a href={`${base}custom`} class="btn btn-primary" style="margin-top:30px">Start a custom order</a>
+        </div>
+        <div class="process" data-reveal style="--d:120ms">
+          {included.map(([t, b]) => (
+            <div class="process-row">
+              <div>
+                <h3 style="font-size:1.12rem">{t}</h3>
+                <p>{b}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hair-top" id="faq" aria-labelledby="faq-title">
+    <div class="shell faq-wrap">
+      <div data-reveal>
+        <p class="eyebrow">Questions</p>
+        <h2 class="h2" id="faq-title" style="margin-top:18px">
+          Straight answers.<br /><span class="metal serif">No small print.</span>
+        </h2>
+        <p class="lede" style="margin-top:22px">
+          If your question is not here, send one message. You get a reply within one business day.
+        </p>
+        <a href={`${base}contact`} class="btn btn-ghost" style="margin-top:28px">Ask a question</a>
+      </div>
+
+      <div class="faq-list" data-reveal style="--d:100ms">
+        {faqs.map(([q, a]) => (
+          <details class="faq-item">
+            <summary>
+              <span>{q}</span>
+              <span class="faq-mark" aria-hidden="true"></span>
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section hair-top">
+    <div class="shell">
+      <div class="line-grid" data-reveal>
+        {promises.map(([t, b]) => (
+          <div class="line-cell">
+            <h2 class="h3">{t}</h2>
+            <p class="cell-text">{b}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="closing-band" data-reveal style="margin-top:clamp(40px,5vw,64px)">
+        <p class="lede">
+          Not sure what you need? Describe the problem. We will tell you the smallest build that
+          solves it, even when that is smaller than what you asked for.
+        </p>
+        <a href={`${base}contact`} class="btn btn-ghost">Ask a question</a>
+      </div>
+      <p class="mono" style="margin-top:34px">MYRIAD · founded by {site.founder}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .services-head {
+    align-items: end;
+  }
+  .service-list {
+    border-top: 1px solid var(--hair);
+  }
+  .service-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: clamp(46px, 4.4vw, 58px) minmax(0, 1.12fr) minmax(0, 0.74fr) 48px;
+    gap: clamp(16px, 2.4vw, 32px);
+    align-items: start;
+    padding: clamp(28px, 3.4vw, 42px) 0;
+    border-bottom: 1px solid var(--hair);
+    scroll-margin-top: 100px;
+    isolation: isolate;
+  }
+  .service-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 -20px;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(168, 181, 160, 0.3), transparent 72%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .service-row:hover::before {
+    opacity: 1;
+  }
+  .service-row:hover :global(.svc-glyph) {
+    border-color: var(--hair-strong);
+    color: var(--myriad-teal);
+    background: rgba(168, 181, 160, 0.24);
+  }
+  .service-title {
+    font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+  .service-body {
+    margin-top: 12px;
+    max-width: 42ch;
+    color: var(--myriad-silver);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+  .service-points {
+    list-style: none;
+    margin: 0;
+    padding: 10px 0 0;
+    display: grid;
+    gap: 9px;
+  }
+  .service-points li {
+    position: relative;
+    padding-left: 22px;
+    font-family: var(--font-display);
+    font-size: 0.83rem;
+    line-height: 1.4;
+    color: var(--myriad-taupe-ink);
+  }
+  .service-points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 12px;
+    height: 1px;
+    background: var(--myriad-electric);
+    opacity: 0.7;
+  }
+  .service-arrow {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--hair-strong);
+    border-radius: 50%;
+    color: var(--myriad-white);
+    transition:
+      background 0.35s ease,
+      border-color 0.35s ease,
+      color 0.35s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .service-arrow svg {
+    width: 18px;
+    height: 18px;
+  }
+  .service-arrow:hover,
+  .service-row:hover .service-arrow {
+    border-color: var(--myriad-electric);
+    background: var(--myriad-teal-ink);
+    color: var(--myriad-bone);
+    transform: translate(2px, -2px);
+  }
+
+  .process {
+    display: grid;
+  }
+  .process-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .process-row:first-child {
+    border-top: 1px solid var(--hair);
+  }
+  .process-row p {
+    margin-top: 7px;
+    color: var(--myriad-silver);
+    font-size: 0.92rem;
+    line-height: 1.62;
+  }
+
+  .faq-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 6vw, 88px);
+    align-items: start;
+  }
+  .faq-list {
+    display: grid;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--hair);
+  }
+  .faq-item:first-child {
+    border-top: 1px solid var(--hair);
+  }
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 21px 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 1.45vw, 1.12rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--myriad-white);
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-mark {
+    position: relative;
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+  }
+  .faq-mark::before,
+  .faq-mark::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto 0;
+    height: 1px;
+    background: var(--myriad-electric);
+    transition: transform 0.3s ease;
+  }
+  .faq-mark::after {
+    transform: rotate(90deg);
+  }
+  .faq-item[open] .faq-mark::after {
+    transform: rotate(0deg);
+  }
+  .faq-item p {
+    padding: 0 34px 24px 0;
+    color: var(--myriad-silver);
+    font-size: 0.93rem;
+    line-height: 1.68;
+    max-width: 62ch;
+  }
+
+  .cell-text {
+    margin-top: 12px;
+    color: var(--myriad-silver);
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 900px) {
+    .service-row {
+      grid-template-columns: 40px minmax(0, 1fr) 44px;
+      gap: 14px 16px;
+    }
+    .service-main {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .service-arrow {
+      grid-column: 3;
+      grid-row: 1;
+      width: 42px;
+      height: 42px;
+      align-self: start;
+    }
+    .service-row > :global(.svc-glyph) {
+      grid-column: 1;
+      grid-row: 1;
+      width: 42px;
+      height: 42px;
+    }
+    .service-row > :global(.svc-glyph svg) {
+      width: 22px;
+      height: 22px;
+    }
+    .service-points {
+      grid-column: 2 / 4;
+      grid-row: 2;
+      padding-top: 20px;
+      margin-top: 8px;
+      border-top: 1px solid var(--hair);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 16px;
+    }
+    .faq-wrap {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .service-points {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

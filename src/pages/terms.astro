@@ -1,0 +1,100 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { site } from "../data/site";
+---
+<Base title="Terms" description="The terms that apply to this website and to custom work ordered from MYRIAD.">
+  <PageHero
+    eyebrow="Legal · Terms"
+    title="Terms of use"
+    lede="The simple ground rules for this website and custom work ordered from MYRIAD. Last updated: December 2026."
+    variant="minimal"
+  />
+
+  <section class="legal">
+    <div class="shell legal-inner">
+      <h2>This website</h2>
+      <p>The site is provided as it is. We work to keep it correct and online, but we do not
+        promise uninterrupted access. Content can change without notice.</p>
+
+      <h2>What we sell</h2>
+      <p>MYRIAD is one venture. We sell digital work: websites, web apps, AI agents and
+        automation, research briefs, 3D and motion, brand, audio and finished products. The lists
+        on this site describe the range we take on. They are not a promise that a ready-made
+        product is in stock today; each order is quoted in writing before work starts.</p>
+
+      <h2>Custom orders</h2>
+      <p>A custom order becomes a contract only when we send a written scope and you accept it.
+        That document sets the price, the dates, the revisions and the ownership. The form on this
+        site is a request for a quote, not a contract by itself.</p>
+      <p>Payment is normally half before work starts and half on delivery, unless the written
+        scope says something else.</p>
+
+      <h2>Ownership</h2>
+      <p>When a project is paid in full, you own the delivered code, design files and content,
+        except for open-source libraries and fonts, which stay under their own licences. Those
+        licences are listed at handover.</p>
+
+      <h2>What we do not accept</h2>
+      <p>We turn down work that is illegal, that copies another person's product, or that would
+        deceive users. We do not copy unlicensed code or assets into a client build. Research work
+        uses public and licensed sources only: we do not use leaked, stolen or breached data or
+        private information obtained without consent.</p>
+
+      <h2>Links to other sites</h2>
+      <p>Pages here may link to external sites such as the live venture sites. We do not control
+        those sites and are not responsible for their content.</p>
+
+      <h2>Changes</h2>
+      <p>We may update these terms. The date at the top shows the last change. Questions go
+        through the <a href={`${import.meta.env.BASE_URL}contact`}>contact page</a>. MYRIAD is founded and run by {site.founder}.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal {
+    padding-block: clamp(46px, 6vw, 84px) clamp(72px, 9vw, 128px);
+  }
+  .legal-inner {
+    max-width: 800px;
+  }
+  .legal h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 36px;
+    padding-top: 26px;
+    border-top: 1px solid var(--hair);
+    font-size: clamp(1.08rem, 1.5vw, 1.28rem);
+    letter-spacing: -0.025em;
+  }
+  .legal h2:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .legal h2::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 14px;
+    height: 1px;
+    margin-top: 0.62em;
+    background: var(--myriad-electric);
+    opacity: 0.8;
+  }
+  .legal p {
+    margin-top: 12px;
+    color: var(--myriad-silver);
+    line-height: 1.75;
+    font-size: 0.95rem;
+  }
+  .legal a {
+    color: var(--myriad-electric);
+    border-bottom: 1px solid rgba(84, 122, 117, 0.45);
+  }
+  .legal a:hover {
+    color: var(--myriad-white);
+    border-color: var(--myriad-white);
+  }
+</style>

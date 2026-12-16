@@ -1,0 +1,223 @@
+---
+import { site } from "../data/site";
+const path = Astro.url.pathname;
+const base = import.meta.env.BASE_URL;
+const links = [
+  { href: base, label: "Home" },
+  { href: `${base}services`, label: "What we do" },
+  { href: `${base}ventures`, label: "Everything digital" },
+  { href: `${base}work`, label: "Work" },
+  { href: `${base}visuals`, label: "Visuals" },
+  { href: `${base}blog`, label: "Blog" },
+  { href: `${base}custom`, label: "Custom order" },
+  { href: `${base}research`, label: "Research" },
+  { href: `${base}contact`, label: "Contact" },
+];
+const isActive = (href: string) =>
+  href === base ? path === base : path.startsWith(href);
+---
+<header class="site-header" id="site-header">
+  <div class="shell header-inner">
+    <a href={import.meta.env.BASE_URL} class="brand" aria-label={`${site.name} home`}>
+      <img class="brand-mark" src={`${import.meta.env.BASE_URL}logo-mark.png`} width="34" height="34" alt="" />
+      <span class="brand-word">MYRIAD</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} class:list={["nav-link", { on: isActive(l.href) }]} aria-current={isActive(l.href) ? "page" : undefined}>
+          {l.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-cta">
+      <a href={`${import.meta.env.BASE_URL}custom`} class="btn btn-primary">Start a project</a>
+    </div>
+
+    <a href={`${import.meta.env.BASE_URL}custom`} class="btn btn-primary header-mobile-cta">Start a project</a>
+
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Outside the header: backdrop-filter on the header would trap a fixed panel. -->
+<div class="mobile-menu" id="mobile-menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <nav aria-label="Mobile">
+    {links.map((l) => (
+      <a href={l.href} class:list={["mobile-link", { on: isActive(l.href) }]}>{l.label}</a>
+    ))}
+    <a href={`${import.meta.env.BASE_URL}custom`} class="btn btn-primary mobile-cta">Start a project</a>
+  </nav>
+  <p class="mono" style="margin-top:auto">{site.tagline}</p>
+</div>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(16px);
+    background: rgba(239, 231, 218, 0.78);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.4s ease, background 0.4s ease;
+  }
+  .site-header.scrolled {
+    border-color: var(--hair);
+    background: rgba(239, 231, 218, 0.94);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    height: 72px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    filter: brightness(0) drop-shadow(0 0 10px rgba(84, 122, 117, 0.18));
+  }
+  .brand-word {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    padding-left: 0.32em;
+  }
+  .nav-desktop {
+    display: flex;
+    gap: clamp(14px, 1.7vw, 22px);
+  }
+  .nav-link {
+    font-family: var(--font-display);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: rgba(41, 43, 41, 0.68);
+    padding: 6px 0;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 0;
+    background: var(--myriad-electric);
+    transition: width 0.35s ease;
+  }
+  .nav-link:hover,
+  .nav-link.on {
+    color: var(--myriad-white);
+  }
+  .nav-link:hover::after,
+  .nav-link.on::after {
+    width: 100%;
+  }
+  .header-mobile-cta {
+    display: none;
+  }
+  .menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--hair-strong);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.36);
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .menu-toggle span {
+    display: block;
+    width: 18px;
+    height: 1px;
+    background: var(--myriad-white);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+  .mobile-menu {
+    display: none;
+  }
+  @media (max-width: 1040px) {
+    .nav-desktop,
+    .header-cta {
+      display: none;
+    }
+    .menu-toggle {
+      display: flex;
+    }
+    /* Keep one tap-to-enquire button in the sticky bar on phones and tablets,
+       so a visitor never has to open the menu to start a project. */
+    .header-mobile-cta {
+      display: inline-flex;
+      margin-left: auto;
+      padding: 10px 14px;
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+    /* Fixed panel under the sticky header: the page can be scrolled when the
+       menu opens, and the panel still covers the whole screen. */
+    .mobile-menu:not([hidden]) {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 49;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 12px clamp(20px, 5vw, 48px) 28px;
+      border-top: 1px solid var(--hair);
+      background: rgba(239, 231, 218, 0.985);
+    }
+    .mobile-menu nav {
+      display: flex;
+      flex-direction: column;
+    }
+    .mobile-link {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      letter-spacing: -0.025em;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hair);
+      color: rgba(41, 43, 41, 0.88);
+    }
+    .mobile-link.on {
+      color: var(--myriad-electric);
+    }
+    .mobile-cta {
+      align-self: flex-start;
+      margin-top: 20px;
+    }
+  }
+  @media (max-width: 360px) {
+    .header-mobile-cta {
+      display: none;
+    }
+  }
+</style>

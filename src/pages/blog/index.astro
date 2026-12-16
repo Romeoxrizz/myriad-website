@@ -1,0 +1,179 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import { posts, formatDate } from "../../data/posts";
+import { site } from "../../data/site";
+
+const base = import.meta.env.BASE_URL;
+const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base
+  title="Blog"
+  description="Short notes from MYRIAD on how we build: static sites, local-first tools and small honest systems."
+>
+  <PageHero
+    eyebrow="Blog"
+    variant="masthead"
+    title="Notes from"
+    accent="the studio."
+    lede={`Short and practical, written by ${site.founder}. How this site is built, why the tools stay on your machine, and what happens when you remove the parts a site does not need.`}
+    asideLabel="Latest note"
+  >
+    <Fragment slot="actions">
+      <a href={`${base}blog/${sorted[0].slug}`} class="btn btn-primary">Read the latest</a>
+      <a href={`${base}contact`} class="btn btn-ghost">Send a message</a>
+    </Fragment>
+    <Fragment slot="aside">
+      <a class="hero-note" href={`${base}blog/${sorted[0].slug}`}>
+        <span class="mono">Latest note · {formatDate(sorted[0].date)}</span>
+        <strong>{sorted[0].title}</strong>
+        <span class="note-link">Read the note →</span>
+      </a>
+    </Fragment>
+  </PageHero>
+
+  <section class="section" aria-label="All notes">
+    <div class="shell">
+      <div class="paper-frame" data-paper aria-hidden="true"></div>
+
+      <div class="post-head">
+        <p class="eyebrow">All notes</p>
+      </div>
+      <div class="post-list">
+        {sorted.map((p, i) => (
+          <a class="post-row" href={`${base}blog/${p.slug}`} data-reveal style={`--d:${i * 60}ms`}>
+            <div class="post-main">
+              <div class="post-row-head">
+                <span class="tag">{p.tag}</span>
+                <time class="mono" datetime={p.date}>{formatDate(p.date)}</time>
+              </div>
+              <h2 class="post-title">{p.title}</h2>
+              <p class="post-blurb">{p.description}</p>
+            </div>
+            <span class="post-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="closing-band" data-reveal>
+        <p class="lede">
+          Prefer to talk it through? One message is enough. No account, no login.
+        </p>
+        <a href={`${base}contact`} class="btn btn-ghost">Send a message</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero aside: the latest note as a quiet editorial slip. */
+  .hero-note {
+    margin-top: 0;
+    color: var(--myriad-silver);
+  }
+  .hero-note .mono {
+    color: var(--myriad-silver);
+  }
+  .hero-note strong {
+    display: block;
+    margin-top: 10px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--myriad-white);
+  }
+  .hero-note .note-link {
+    display: inline-block;
+    margin-top: 14px;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--myriad-electric);
+  }
+
+  .paper-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    border: 1px solid var(--hair);
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.3);
+  }
+  .post-head {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    margin-top: clamp(42px, 6vw, 76px);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .post-list {
+    display: grid;
+  }
+  .post-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40px;
+    gap: clamp(14px, 2.4vw, 30px);
+    align-items: start;
+    padding-block: clamp(24px, 3vw, 34px);
+    border-bottom: 1px solid var(--hair);
+    transition: background 0.3s ease;
+  }
+  .post-row:hover {
+    background: rgba(168, 181, 160, 0.22);
+  }
+  .post-row-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .post-title {
+    margin-top: 14px;
+    font-size: clamp(1.35rem, 2.4vw, 2rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    transition: color 0.3s ease;
+  }
+  .post-row:hover .post-title {
+    color: var(--myriad-electric);
+  }
+  .post-blurb {
+    margin-top: 10px;
+    max-width: 72ch;
+    color: var(--myriad-silver);
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
+  .post-arrow {
+    justify-self: end;
+    padding-top: 2px;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--myriad-silver);
+    transition: color 0.3s ease, transform 0.3s ease;
+  }
+  .post-row:hover .post-arrow {
+    color: var(--myriad-electric);
+    transform: translate(2px, -2px);
+  }
+  .closing-band {
+    margin-top: clamp(36px, 5vw, 56px);
+  }
+  @media (max-width: 560px) {
+    .paper-frame {
+      aspect-ratio: 4 / 3;
+    }
+    .post-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .post-arrow {
+      display: none;
+    }
+  }
+</style>

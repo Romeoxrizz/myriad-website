@@ -1,0 +1,141 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import { posts, formatDate } from "../../data/posts";
+import { site } from "../../data/site";
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+
+const { post } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+const others = sorted.filter((p) => p.slug !== post.slug).slice(0, 2);
+---
+<Base title={post.title} description={post.description}>
+  <PageHero
+    eyebrow={`Blog · ${post.tag}`}
+    variant="article"
+    title={post.title}
+    lede={post.description}
+  >
+    <Fragment slot="actions">
+      <time class="mono" datetime={post.date}>{formatDate(post.date)}</time>
+      <span class="mono">by {site.founder}</span>
+    </Fragment>
+  </PageHero>
+
+  <article class="post">
+    <div class="shell post-shell">
+      <div class="post-body">
+        {post.body.map((chunk) =>
+          chunk.startsWith("## ") ? (
+            <h2 class="post-h">{chunk.slice(3)}</h2>
+          ) : (
+            <p>{chunk}</p>
+          ),
+        )}
+      </div>
+
+      <div class="closing-band" data-reveal>
+        <p class="lede" style="max-width:46ch">
+          Want something built this way? One message is enough. No account, no login.
+        </p>
+        <a href={`${base}contact`} class="btn btn-primary">Send a message</a>
+      </div>
+
+      {others.length > 0 && (
+        <nav class="next-posts" aria-label="More posts">
+          <p class="eyebrow">More notes</p>
+          {others.map((p) => (
+            <a class="next-row" href={`${base}blog/${p.slug}`}>
+              <span class="next-title">{p.title}</span>
+              <time class="mono" datetime={p.date}>{formatDate(p.date)}</time>
+            </a>
+          ))}
+        </nav>
+      )}
+
+      <p class="back-link">
+        <a href={`${base}blog`}>← All notes</a>
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .post {
+    padding-block: clamp(46px, 6vw, 82px) clamp(72px, 9vw, 128px);
+  }
+  .post-shell {
+    max-width: 840px;
+  }
+  .post-body {
+    display: grid;
+    gap: 22px;
+  }
+  .post-body p {
+    color: var(--myriad-taupe-ink);
+    font-size: clamp(1rem, 1.2vw, 1.1rem);
+    line-height: 1.78;
+    max-width: 68ch;
+  }
+  .post-body p:first-child {
+    color: var(--myriad-white);
+    font-size: clamp(1.12rem, 1.45vw, 1.28rem);
+    line-height: 1.65;
+  }
+  .post-h {
+    margin-top: clamp(16px, 2.4vw, 26px);
+    padding-top: 22px;
+    border-top: 1px solid var(--hair);
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .closing-band {
+    margin-top: clamp(44px, 6vw, 70px);
+  }
+  .next-posts {
+    margin-top: clamp(40px, 5vw, 64px);
+    border-top: 1px solid var(--hair);
+  }
+  .next-posts > .eyebrow {
+    padding-top: 22px;
+    margin-bottom: 8px;
+  }
+  .next-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .next-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--myriad-ink);
+    transition: color 0.3s ease;
+  }
+  .next-row:hover .next-title {
+    color: var(--myriad-electric);
+  }
+  .back-link {
+    margin-top: 28px;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .back-link a {
+    color: var(--myriad-silver);
+  }
+  .back-link a:hover {
+    color: var(--myriad-white);
+  }
+</style>

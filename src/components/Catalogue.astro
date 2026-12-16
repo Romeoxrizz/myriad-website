@@ -1,0 +1,68 @@
+---
+import { catalogue } from "../data/catalogue";
+---
+<div class="catalogue">
+  {catalogue.map((g) => (
+    <article class="cat-group" id={`cat-${g.slug}`}>
+      <div class="cat-head">
+        <h3 class="h3 cat-title">{g.title}</h3>
+      </div>
+      <p class="cat-note">{g.note}</p>
+      <ul class="cat-list">
+        {g.items.map((item) => <li>{item}</li>)}
+      </ul>
+    </article>
+  ))}
+</div>
+
+<style>
+  .catalogue {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(32px, 5vw, 76px);
+    border-bottom: 1px solid var(--hair);
+  }
+  .cat-group {
+    padding: clamp(24px, 3vw, 36px) 0;
+    border-top: 1px solid var(--hair);
+    scroll-margin-top: 100px;
+  }
+  .cat-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .cat-title {
+    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  }
+  .cat-note {
+    margin-top: 10px;
+    color: var(--myriad-silver);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .cat-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .cat-list li {
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--myriad-taupe-ink);
+  }
+  .cat-list li:not(:last-child)::after {
+    content: "·";
+    margin-inline: 7px;
+    color: var(--myriad-electric);
+    opacity: 0.65;
+  }
+  @media (max-width: 800px) {
+    .catalogue {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

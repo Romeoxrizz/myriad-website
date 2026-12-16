@@ -1,0 +1,1080 @@
+@import "tailwindcss";
+
+/* Fonts are self-hosted (SIL Open Font License) so the site makes no request
+   to a font CDN and draws its text without waiting for another server. */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("./fonts/space-grotesk-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("./fonts/inter-latin.woff2") format("woff2");
+}
+/* Playfair Display italic, used only for the accent line in headings. */
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/playfair-display-italic.woff2") format("woff2");
+}
+
+@theme {
+  --color-void: #efe7da;
+  --color-surface: #e6dfd2;
+  --color-blue: #547a75;
+  --color-electric: #3f615c;
+  --color-ice: #292b29;
+  --color-silver: #6f6559;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+:root {
+  /* MYRIAD palette: Bone, Deep charcoal, Muted teal, Soft sage, Warm taupe, Red. */
+  --myriad-bone: #efe7da;
+  --myriad-ink: #292b29;
+  --myriad-teal: #547a75;
+  --myriad-sage: #a8b5a0;
+  --myriad-taupe: #a99d8c;
+  --myriad-red: #e8392b;
+  /* Deeper shades keep small copy readable on Bone: taupe 2.2:1, teal 3.9:1. */
+  --myriad-taupe-ink: #6f6559;
+  --myriad-teal-ink: #3f615c;
+  --myriad-bg: var(--myriad-bone);
+  --myriad-surface: #e6dfd2;
+  --myriad-blue: var(--myriad-teal);
+  --myriad-electric: var(--myriad-teal-ink);
+  --myriad-white: var(--myriad-ink);
+  --myriad-silver: var(--myriad-taupe-ink);
+  --font-serif: "Playfair Display", Georgia, serif;
+  --hair: rgba(169, 157, 140, 0.44);
+  --hair-strong: rgba(169, 157, 140, 0.8);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--myriad-bg);
+  scroll-behavior: smooth;
+  /* clip, not hidden: keeps position: sticky working */
+  overflow-x: clip;
+  /* keep one visible scrollbar in the theme colours, also with dark mode */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(84, 122, 117, 0.55) rgba(169, 157, 140, 0.18);
+  scrollbar-gutter: stable;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(169, 157, 140, 0.14);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(84, 122, 117, 0.55);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(84, 122, 117, 0.8);
+  background-clip: padding-box;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 640px at 84% -12%, rgba(168, 181, 160, 0.5), transparent 62%),
+    radial-gradient(760px 520px at 6% 10%, rgba(84, 122, 117, 0.08), transparent 64%),
+    var(--myriad-bg);
+  color: var(--myriad-white);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  /* clip, not hidden: overflow hidden on body breaks the sticky header */
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(84, 122, 117, 0.24);
+  color: var(--myriad-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--myriad-electric);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- layout ---------- */
+.shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(22px, 5vw, 56px);
+}
+.section {
+  padding-block: clamp(72px, 9vw, 128px);
+  position: relative;
+}
+.hair-top {
+  border-top: 1px solid var(--hair);
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(28px, 6vw, 88px);
+  align-items: end;
+}
+.split.align-center {
+  align-items: center;
+}
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 6vw, 88px);
+  align-items: start;
+}
+/* Hairline index grid: no cards, shared 1px rules, quiet hover. */
+.line-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border-block: 1px solid var(--hair);
+  background: var(--hair);
+}
+.line-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.line-grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1080px) {
+  .line-grid.cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .line-grid,
+  .line-grid.cols-2,
+  .line-grid.cols-4 {
+    grid-template-columns: 1fr;
+  }
+}
+.line-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(24px, 3vw, 38px) clamp(20px, 2.6vw, 34px);
+  background: var(--myriad-bg);
+  transition: background 0.4s ease;
+}
+.line-cell:hover {
+  background: #e2dfd2;
+}
+.closing-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  flex-wrap: wrap;
+  padding-block: clamp(30px, 4vw, 46px);
+  border-block: 1px solid var(--hair);
+}
+.closing-band .lede {
+  max-width: 44ch;
+}
+.section-lead {
+  max-width: 46ch;
+}
+
+/* ---------- type ---------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.8rem, 7.6vw, 7rem);
+  line-height: 0.93;
+  letter-spacing: -0.045em;
+}
+.h2 {
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  line-height: 0.99;
+  letter-spacing: -0.04em;
+}
+.h3 {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.15;
+}
+.lede {
+  color: var(--myriad-silver);
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.68;
+  max-width: 60ch;
+}
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--myriad-taupe-ink);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--myriad-red);
+  opacity: 1;
+}
+.muted {
+  color: var(--myriad-silver);
+}
+.mono {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--myriad-silver);
+}
+
+.metal {
+  background: linear-gradient(180deg, #444844 8%, #292b29 56%, #1d1f1d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* editorial accent: one italic serif line inside a sans heading */
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  display: inline-block;
+  padding-bottom: 0.08em;
+}
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--myriad-electric);
+  transition: gap 0.3s ease, color 0.3s ease;
+}
+.arrow-link::after {
+  content: "→";
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  transition: transform 0.3s ease;
+}
+.arrow-link:hover {
+  color: var(--myriad-white);
+}
+.arrow-link:hover::after {
+  transform: translateX(4px);
+}
+
+/* ---------- page hero details ---------- */
+.hero-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.hero-list li {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.hero-list li:first-child {
+  border-top: 1px solid var(--hair);
+}
+.hero-list .n {
+  flex: 0 0 auto;
+  padding-top: 3px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--myriad-electric);
+}
+.hero-list strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+.hero-list span {
+  display: block;
+  margin-top: 3px;
+  color: var(--myriad-silver);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+.hero-facts {
+  display: grid;
+  gap: 12px;
+}
+.hero-facts div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hair);
+}
+.hero-facts strong {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.92rem;
+  text-align: right;
+}
+.hero-note {
+  margin-top: 16px;
+  color: var(--myriad-silver);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+/* ---------- surfaces ---------- */
+.panel {
+  position: relative;
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(247, 242, 233, 0.96), rgba(230, 222, 209, 0.94));
+  box-shadow: 0 26px 60px -54px rgba(41, 43, 41, 0.55);
+  overflow: hidden;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px 220px at var(--mx, 50%) var(--my, 0%), rgba(84, 122, 117, 0.08), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.panel:hover::before {
+  opacity: 1;
+}
+.edge {
+  display: none;
+}
+.card {
+  position: relative;
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.3);
+  transition:
+    border-color 0.4s ease,
+    background 0.4s ease;
+}
+.card:hover {
+  border-color: var(--hair-strong);
+  background: rgba(168, 181, 160, 0.2);
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.73rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+  will-change: transform;
+}
+.btn-primary {
+  color: var(--myriad-bone);
+  background: linear-gradient(180deg, #3c3f3b 0%, #292b29 48%, #1e201e 100%);
+  border-color: rgba(41, 43, 41, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 231, 218, 0.2),
+    0 16px 30px -20px rgba(41, 43, 41, 0.85);
+}
+.btn-primary:hover {
+  border-color: var(--myriad-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 231, 218, 0.28),
+    0 18px 36px -18px rgba(84, 122, 117, 0.55);
+}
+.btn-ghost {
+  color: var(--myriad-teal-ink);
+  border-color: rgba(84, 122, 117, 0.6);
+  background: rgba(84, 122, 117, 0.05);
+}
+.btn-ghost:hover {
+  border-color: var(--myriad-teal);
+  background: rgba(84, 122, 117, 0.13);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* ---------- reveal ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal].in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- hero ---------- */
+.stage-wrap {
+  position: relative;
+  height: 300vh;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+#genesis-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* vertical page scroll stays native; horizontal drags reach the 3D scene */
+  touch-action: pan-y;
+}
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 92% at 50% 45%, transparent 32%, rgba(239, 231, 218, 0.92) 90%);
+}
+.hero-copy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding-inline: 20px;
+  pointer-events: none;
+  z-index: 3;
+}
+/* A soft Bone halo keeps the hero copy clear of the 3D scene behind it. */
+.hero-copy > div {
+  padding: clamp(16px, 3vw, 34px);
+  border-radius: 36px;
+  background: radial-gradient(62% 68% at 50% 50%, rgba(239, 231, 218, 0.76), rgba(239, 231, 218, 0) 100%);
+}
+/* the copy itself is not interactive, but its links must stay clickable */
+.hero-copy a,
+.hero-copy .venom-stage,
+.hero-copy .venom-slot {
+  pointer-events: auto;
+}
+/* keeps the copy readable where it crosses the bright part of the orb */
+.hero-copy .lede,
+.hero-copy .hero-sub {
+  text-shadow: 0 1px 16px rgba(239, 231, 218, 0.92);
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--myriad-silver);
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  padding: 8px 16px;
+  background: rgba(239, 231, 218, 0.72);
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--myriad-electric);
+  box-shadow: 0 0 12px var(--myriad-electric);
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 12vw, 9rem);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+}
+/* big wordmark stage: WebGL wordmark when it runs, plain text fallback otherwise */
+.hero-mark {
+  position: relative;
+  width: min(760px, 88vw);
+  height: clamp(96px, 15vw, 172px);
+  overflow: hidden;
+  pointer-events: auto;
+}
+.hero-mark::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3.2rem, 12vw, 9rem);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  background: linear-gradient(180deg, #3d413d 6%, #292b29 52%, #6f6559 82%, #292b29 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-mark.wm-on::before {
+  display: none;
+}
+.wm-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+/* the lightning cursor replaces the system pointer while it runs */
+html.has-lightning-cursor,
+html.has-lightning-cursor body,
+html.has-lightning-cursor a,
+html.has-lightning-cursor button,
+html.has-lightning-cursor .btn {
+  cursor: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero-sub {
+  color: var(--myriad-teal-ink);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: clamp(0.66rem, 1.2vw, 0.85rem);
+}
+.stage-chapters {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(24px, 6vh, 56px);
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding-inline: 20px;
+}
+.chapter-pill {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(41, 43, 41, 0.5);
+  border-top: 1px solid rgba(169, 157, 140, 0.5);
+  padding-top: 10px;
+  min-width: 90px;
+  transition: color 0.4s ease, border-color 0.4s ease;
+}
+.chapter-pill.on {
+  color: var(--myriad-electric);
+  border-color: var(--myriad-electric);
+}
+.progress-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  z-index: 5;
+  background: rgba(169, 157, 140, 0.26);
+}
+.progress-rail > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--myriad-teal-ink), var(--myriad-taupe));
+  box-shadow: 0 0 14px rgba(84, 122, 117, 0.35);
+}
+
+/* compact hero on small phones: everything must fit above the chapter pills */
+@media (max-width: 600px) {
+  .hero-copy > div {
+    gap: 13px !important;
+  }
+  .hero-copy .lede {
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+  .hero-logo {
+    width: 54px !important;
+  }
+  .hero-mark {
+    height: clamp(54px, 20vw, 84px);
+  }
+  .hero-sub {
+    letter-spacing: 0.12em;
+  }
+  /* three 90px pills + gaps exceed a 320px viewport: shrink or wrap, never clip */
+  .stage-chapters {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .chapter-pill {
+    min-width: 0;
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+  }
+}
+
+/* ---------- grids ---------- */
+.grid-3 {
+  display: grid;
+  gap: 18px;
+  /* min(100%, …) so a 290px floor can never overflow a 320px phone */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+}
+.grid-2 {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  background: rgba(255, 255, 255, 0.26);
+  color: var(--myriad-taupe-ink);
+  white-space: nowrap;
+}
+.tag-live,
+.tag-beta {
+  color: var(--myriad-teal-ink);
+  border-color: rgba(84, 122, 117, 0.42);
+}
+.tag-soon {
+  color: var(--myriad-taupe-ink);
+  border-color: rgba(169, 157, 140, 0.6);
+}
+
+/* ---------- forms ---------- */
+.field {
+  display: block;
+}
+.field > span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--myriad-silver);
+  margin-bottom: 8px;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--myriad-ink);
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid var(--hair-strong);
+  border-radius: 8px;
+  padding: 13px 14px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+input::placeholder,
+textarea::placeholder {
+  color: rgba(41, 43, 41, 0.46);
+}
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--myriad-taupe);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--myriad-electric);
+  box-shadow: 0 0 0 3px rgba(84, 122, 117, 0.15);
+  background: rgba(255, 255, 255, 0.7);
+}
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--myriad-red);
+}
+option {
+  background: #f7f1e8;
+  color: var(--myriad-ink);
+}
+.err {
+  display: block;
+  min-height: 1em;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: #b3261c;
+}
+.hp {
+  position: absolute !important;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form-note {
+  font-size: 0.8rem;
+  color: var(--myriad-silver);
+  line-height: 1.6;
+}
+.status {
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  display: none;
+}
+.status.info {
+  display: block;
+  border: 1px solid rgba(84, 122, 117, 0.4);
+  background: rgba(84, 122, 117, 0.08);
+  color: var(--myriad-ink);
+}
+.status.ok {
+  display: block;
+  border: 1px solid rgba(125, 140, 119, 0.55);
+  background: rgba(168, 181, 160, 0.24);
+  color: var(--myriad-ink);
+}
+.status.bad {
+  display: block;
+  border: 1px solid rgba(232, 57, 43, 0.45);
+  background: rgba(232, 57, 43, 0.08);
+  color: #9f241b;
+}
+
+/* ---------- misc ---------- */
+/* venom button stage: the gooey pill in the contact band */
+.venom-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(320px, 100%);
+  height: 132px;
+  margin: -34px 0;
+}
+.venom-pill {
+  cursor: pointer;
+}
+@media (max-width: 700px) {
+  .venom-slot {
+    height: 100px;
+    margin: -20px 0;
+  }
+}
+.venom-pill:focus-visible {
+  outline: 3px solid var(--myriad-teal);
+  outline-offset: 5px;
+}
+
+/* plush tile on the contact page */
+.plush-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--hair);
+  margin-bottom: 30px;
+  background: radial-gradient(circle at 50% 42%, #3c3f3b, #292b29 72%);
+}
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 99;
+  background: var(--myriad-teal-ink);
+  color: var(--myriad-bone);
+  padding: 10px 16px;
+  border-radius: 0 0 8px 0;
+}
+.skip:focus {
+  left: 0;
+}
+.orbit-line {
+  fill: none;
+  stroke: rgba(84, 122, 117, 0.36);
+  stroke-width: 1;
+  stroke-dasharray: 3 7;
+}
+.spin-slow {
+  animation: spin 26s linear infinite;
+  transform-origin: center;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.fade-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hair) 20%, var(--hair) 80%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .spin-slow {
+    animation: none;
+  }
+  .stage-wrap {
+    height: 100svh;
+  }
+}
+
+/* every primary call to action becomes a venom stage; same outer box */
+.venom-inline {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+/* round goo button in the hero: a big square slot gives the goo room,
+   the circle (data-height) sits centred inside it */
+.venom-round {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: clamp(208px, 29vw, 280px);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .venom-round {
+    width: 200px;
+  }
+}
+/* the header stage is clipped so the canvas can never cover the page below */
+.venom-clip {
+  overflow: hidden;
+  border-radius: 9999px;
+}
+/* Framer Venom hit link: invisible over the WebGL pill, keyboard focus stays visible */
+.fv-hit:focus {
+  outline: none;
+}
+.fv-hit:focus-visible {
+  outline: 2px solid var(--myriad-teal);
+  outline-offset: 6px;
+}
+/* inline venom stages (every .btn) must never inflate layout: the slot is a
+   flex item with the bleed cancelled by negative margins, and the canvas
+   must stay inside it */
+.venom-inline {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.venom-stage {
+  max-width: 100%;
+  overflow: hidden;
+}
+/* the 320px-wide .venom-slot default would blow out narrow flex rows; inline
+   stages size to their button instead */
+.venom-slot.venom-inline {
+  width: auto;
+}
+/* Framer Animated Text Rotator (vanilla port): pieces move inside this box */
+.tr-root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 1.2em;
+}
+.tr-view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  white-space: pre;
+  perspective: 800px;
+}
+.tr-word {
+  display: inline-flex;
+  align-items: center;
+  white-space: pre;
+  perspective: 800px;
+}
+.tr-piece {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform, opacity, filter;
+}
+.tr-mask {
+  display: inline-block;
+  overflow: hidden;
+  white-space: pre;
+  vertical-align: top;
+  padding: 0.12em 0.04em;
+  margin: -0.12em -0.04em;
+}
+.tr-text {
+  white-space: pre-wrap;
+  text-wrap: balance;
+}
+.tr-caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.9em;
+  background: currentColor;
+  margin-inline-start: 0.08em;
+  animation: tr-blink 1s steps(1, end) infinite;
+}
+@keyframes tr-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+.tr-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* Contact form: the no-key fallback actions are created by JavaScript, so
+   they live in global CSS (Astro's scoped styles would not reach them). */
+.mailto-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.mailto-actions .mailto-note {
+  flex-basis: 100%;
+  margin: 0;
+}
+.mailto-actions .venom-slot {
+  flex: 0 1 auto;
+  min-width: 0;
+}

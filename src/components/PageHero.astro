@@ -1,0 +1,410 @@
+---
+type Variant =
+  | "split"
+  | "index"
+  | "showcase"
+  | "profile"
+  | "masthead"
+  | "order"
+  | "center"
+  | "minimal"
+  | "article";
+
+type Props = {
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  lede?: string;
+  variant?: Variant;
+  asideLabel?: string;
+};
+
+const {
+  eyebrow,
+  title,
+  accent,
+  lede,
+  variant = "split",
+  asideLabel,
+} = Astro.props;
+
+const hasAside = Astro.slots.has("aside");
+const showAside = hasAside && !["center", "minimal", "article"].includes(variant);
+const hasActions = Astro.slots.has("actions");
+---
+<section class:list={["ph-hero", `is-${variant}`]}>
+  <div class="ph-atmosphere" aria-hidden="true"></div>
+  <div class="shell ph-inner">
+    <div class="ph-meta">
+      <p class="eyebrow">{eyebrow}</p>
+    </div>
+
+    <div class="ph-body">
+      <div class="ph-copy">
+        <h1 class="display">
+          {title}{accent && <><br /><span class="metal serif">{accent}</span></>}
+        </h1>
+        {lede && <p class="lede ph-lede">{lede}</p>}
+        {hasActions && (
+          <div class="ph-actions">
+            <slot name="actions" />
+          </div>
+        )}
+      </div>
+
+      {showAside && (
+        <aside class="ph-aside" aria-label={asideLabel}>
+          <slot name="aside" />
+        </aside>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ph-hero {
+    position: relative;
+    padding-block: clamp(42px, 5.8vw, 74px) clamp(48px, 6.4vw, 88px);
+    border-bottom: 1px solid var(--hair);
+    overflow: hidden;
+  }
+  .ph-atmosphere {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(760px 420px at 82% 0%, rgba(168, 181, 160, 0.42), transparent 66%);
+  }
+  .ph-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .ph-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .ph-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.58fr);
+    gap: clamp(30px, 5.5vw, 80px);
+    align-items: end;
+    padding-top: clamp(32px, 4.8vw, 60px);
+  }
+  .ph-copy {
+    min-width: 0;
+  }
+  .ph-copy .display {
+    font-size: clamp(3rem, 8vw, 7.6rem);
+  }
+  .ph-lede {
+    margin-top: clamp(22px, 3vw, 32px);
+    max-width: 50ch;
+  }
+  .ph-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: clamp(26px, 3.4vw, 38px);
+  }
+  .ph-aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-self: stretch;
+    min-width: 0;
+    padding-left: clamp(20px, 2.8vw, 36px);
+    border-left: 1px solid var(--hair);
+  }
+
+  /* split: copy + list at the right */
+  .is-split .ph-copy .display {
+    max-width: 12ch;
+  }
+
+  /* index: oversized title with a full-width facts strip */
+  .is-index .ph-body {
+    grid-template-columns: 1fr;
+    gap: clamp(30px, 4vw, 46px);
+    padding-top: clamp(36px, 5.4vw, 70px);
+  }
+  .is-index .ph-copy .display {
+    max-width: 15ch;
+    font-size: clamp(3.2rem, 9.4vw, 9rem);
+  }
+  .is-index .ph-aside {
+    display: block;
+    align-self: auto;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .is-index :global(.hero-facts) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    border: 0;
+    border-block: 1px solid var(--hair);
+    background: var(--hair);
+  }
+  .is-index :global(.hero-facts > div) {
+    display: block;
+    padding: clamp(16px, 2vw, 22px) clamp(14px, 2vw, 26px);
+    padding-bottom: clamp(16px, 2vw, 22px);
+    border: 0;
+    background: var(--myriad-bg);
+  }
+  .is-index :global(.hero-facts strong) {
+    display: block;
+    margin-top: 8px;
+    text-align: left;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .is-index :global(.hero-note) {
+    margin-top: 18px;
+    max-width: 66ch;
+  }
+
+  /* showcase: full-width headline with a product strip */
+  .is-showcase .ph-body {
+    grid-template-columns: 1fr;
+    gap: clamp(30px, 4vw, 46px);
+    padding-top: clamp(36px, 5.4vw, 70px);
+  }
+  .is-showcase .ph-atmosphere {
+    background: radial-gradient(780px 430px at 12% 0%, rgba(168, 181, 160, 0.4), transparent 66%);
+  }
+  .is-showcase .ph-copy .display {
+    max-width: 12ch;
+    font-size: clamp(3.4rem, 9.8vw, 9.4rem);
+  }
+  .is-showcase .ph-lede {
+    max-width: 56ch;
+  }
+  .is-showcase .ph-aside {
+    display: block;
+    align-self: auto;
+    padding: 24px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--hair);
+  }
+  .is-showcase :global(.hero-list) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .is-showcase :global(.hero-list li) {
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 clamp(16px, 2.4vw, 30px);
+    border-bottom: 0;
+  }
+  .is-showcase :global(.hero-list li:first-child) {
+    padding-left: 0;
+    border-top: 0;
+  }
+  .is-showcase :global(.hero-list li + li) {
+    border-left: 1px solid var(--hair);
+  }
+  .is-showcase :global(.hero-list strong) {
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+  }
+  .is-showcase :global(.hero-note) {
+    margin-top: 20px;
+  }
+
+  /* profile: quiet framed panel (kept for future use) */
+  .is-profile .ph-body {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  }
+  .is-profile .ph-copy .display {
+    max-width: 10ch;
+  }
+  .is-profile .ph-aside {
+    align-self: end;
+    padding: clamp(22px, 2.6vw, 30px);
+    border: 1px solid var(--hair);
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.2));
+  }
+
+  /* masthead: editorial masthead with the latest note as a slip */
+  .is-masthead .ph-copy .display {
+    max-width: 11ch;
+    font-size: clamp(3.2rem, 9vw, 8.6rem);
+  }
+  .is-masthead .ph-aside {
+    padding: 0;
+    border-left: 0;
+  }
+  .is-masthead :global(.hero-note) {
+    display: block;
+    margin-top: 0;
+    padding: 20px 22px 20px 24px;
+    border-left: 2px solid var(--myriad-electric);
+    background: rgba(168, 181, 160, 0.2);
+    transition: background 0.3s ease;
+  }
+  .is-masthead :global(.hero-note:hover) {
+    background: rgba(168, 181, 160, 0.34);
+  }
+
+  /* order: order steps beside the copy */
+  .is-order .ph-copy .display {
+    font-size: clamp(3.2rem, 8.8vw, 8.4rem);
+  }
+  .is-order :global(.hero-list li) {
+    padding: 14px 0;
+  }
+
+  /* center: one centred statement */
+  .is-center {
+    padding-block: clamp(66px, 9vw, 122px) clamp(60px, 8vw, 104px);
+  }
+  .is-center .ph-atmosphere {
+    background: radial-gradient(640px 420px at 50% 36%, rgba(168, 181, 160, 0.44), transparent 68%), radial-gradient(420px 300px at 50% 40%, rgba(84, 122, 117, 0.08), transparent 70%);
+  }
+  .is-center .ph-body {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding-top: clamp(38px, 5.6vw, 72px);
+    text-align: center;
+  }
+  .is-center .ph-copy .display {
+    font-size: clamp(3.4rem, 9.5vw, 8.8rem);
+  }
+  .is-center .ph-lede {
+    margin-inline: auto;
+    max-width: 52ch;
+  }
+  .is-center .ph-actions {
+    justify-content: center;
+  }
+
+  /* minimal: quiet document header */
+  .is-minimal {
+    padding-block: clamp(44px, 5.6vw, 72px) clamp(34px, 4.2vw, 54px);
+  }
+  .is-minimal .ph-atmosphere {
+    background: none;
+  }
+  .is-minimal .ph-body {
+    grid-template-columns: 1fr;
+    padding-top: clamp(26px, 3.4vw, 42px);
+  }
+  .is-minimal .ph-copy .display {
+    max-width: none;
+    font-size: clamp(2.3rem, 5.4vw, 4.4rem);
+  }
+  .is-minimal .ph-lede {
+    margin-top: 16px;
+  }
+
+  /* article: headline with the note details underneath */
+  .is-article {
+    padding-block: clamp(44px, 5.5vw, 72px) clamp(38px, 4.8vw, 60px);
+  }
+  .is-article .ph-body {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-top: clamp(26px, 3.6vw, 44px);
+  }
+  .is-article .ph-copy .display {
+    max-width: 22ch;
+    font-size: clamp(2.3rem, 5.8vw, 5rem);
+    line-height: 1.01;
+  }
+  .is-article .ph-actions {
+    margin-top: 26px;
+    gap: 12px 16px;
+  }
+
+  @media (max-width: 900px) {
+    .ph-body,
+    .is-profile .ph-body {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .ph-copy .display,
+    .is-split .ph-copy .display,
+    .is-index .ph-copy .display,
+    .is-showcase .ph-copy .display,
+    .is-profile .ph-copy .display,
+    .is-masthead .ph-copy .display,
+    .is-order .ph-copy .display {
+      max-width: none;
+      font-size: clamp(2.7rem, 12vw, 4.8rem);
+    }
+    .is-center .ph-copy .display {
+      font-size: clamp(2.8rem, 13vw, 4.8rem);
+    }
+    .ph-aside,
+    .is-split .ph-aside,
+    .is-order .ph-aside,
+    .is-masthead .ph-aside {
+      align-self: auto;
+      padding: 22px 0 0;
+      border-left: 0;
+      border-top: 1px solid var(--hair);
+    }
+    .is-profile .ph-aside {
+      align-self: auto;
+      padding: 20px;
+      border: 1px solid var(--hair);
+    }
+    .is-index :global(.hero-facts > div) {
+      padding: 14px 12px 16px;
+    }
+    .is-index :global(.hero-facts strong) {
+      font-size: clamp(1.35rem, 7vw, 2rem);
+    }
+    .is-showcase :global(.hero-list) {
+      grid-template-columns: 1fr;
+    }
+    .is-showcase :global(.hero-list li),
+    .is-showcase :global(.hero-list li:first-child) {
+      flex-direction: row;
+      gap: 14px;
+      padding: 12px 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--hair);
+    }
+    .is-showcase :global(.hero-list li:first-child) {
+      border-top: 1px solid var(--hair);
+    }
+    .is-showcase :global(.hero-list li + li) {
+      border-left: 0;
+    }
+    .is-article .ph-copy .display {
+      font-size: clamp(2.1rem, 9vw, 3.6rem);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .ph-meta {
+      padding-bottom: 14px;
+    }
+    .ph-body {
+      padding-top: 28px;
+    }
+    .ph-lede {
+      margin-top: 20px;
+    }
+    /* keep the centred contact statement centred on phones */
+    .is-center .ph-body {
+      justify-items: center;
+      text-align: center;
+    }
+    .is-center .ph-lede {
+      margin-inline: auto;
+    }
+    .is-center .ph-actions {
+      justify-content: center;
+    }
+  }
+</style>

@@ -1,0 +1,229 @@
+---
+import { site } from "../data/site";
+
+type Mode = "contact" | "order" | "research";
+type Props = { mode?: Mode };
+const { mode = "contact" } = Astro.props as Props;
+const isOrder = mode === "order";
+const isResearch = mode === "research";
+const uid = isOrder ? "order" : isResearch ? "research-ask" : "contact";
+---
+<form
+  class="panel form-panel"
+  id={`${uid}-form`}
+  data-myriad-form
+  data-mode={mode}
+  novalidate
+  style="padding:clamp(20px,4vw,38px)"
+>
+  <div class="edge"></div>
+  <div class="grid-2" style="gap:18px">
+    <label class="field">
+      <span>Full name *</span>
+      <input type="text" name="name" autocomplete="name" required maxlength="80" />
+      <em class="err" data-err-for="name"></em>
+    </label>
+    <label class="field">
+      <span>Email *</span>
+      <input type="email" name="email" autocomplete="email" required maxlength="120" />
+      <em class="err" data-err-for="email"></em>
+    </label>
+  </div>
+
+  <div class="grid-2" style="gap:18px;margin-top:16px">
+    <label class="field">
+      <span>Company / brand (optional)</span>
+      <input type="text" name="company" autocomplete="organization" maxlength="80" />
+    </label>
+    {isOrder ? (
+      <label class="field">
+        <span>What do you need? *</span>
+        <select name="inquiry" required>
+          <option value="">Select a type</option>
+          <option>Custom website</option>
+          <option>Web app / dashboard</option>
+          <option>3D / interactive experience</option>
+          <option>Digital product</option>
+          <option>Brand and design system</option>
+          <option>AI agent or automation</option>
+          <option>Research or lost-book finding</option>
+          <option>Something else digital</option>
+        </select>
+        <em class="err" data-err-for="inquiry"></em>
+      </label>
+    ) : isResearch ? (
+      <label class="field">
+        <span>Type of request *</span>
+        <select name="inquiry" required>
+          <option value="">Select a type</option>
+          <option>Lost or rare book</option>
+          <option>Public record or archive</option>
+          <option>Company or market research</option>
+          <option>Fact or source check</option>
+          <option>Something else</option>
+        </select>
+        <em class="err" data-err-for="inquiry"></em>
+      </label>
+    ) : (
+      <label class="field">
+        <span>Inquiry type *</span>
+        <select name="inquiry" required>
+          <option value="">Select a type</option>
+          <option>New project</option>
+          <option>Custom order</option>
+          <option>Product partnership</option>
+          <option>Press or interview</option>
+          <option>Support for an existing build</option>
+          <option>Other</option>
+        </select>
+        <em class="err" data-err-for="inquiry"></em>
+      </label>
+    )}
+  </div>
+
+  {isOrder && (
+    <div class="grid-2" style="gap:18px;margin-top:16px">
+      <label class="field">
+        <span>Budget range (optional)</span>
+        <select name="budget">
+          <option value="">Prefer to discuss</option>
+          <option>Under five hundred dollars</option>
+          <option>Five hundred to fifteen hundred dollars</option>
+          <option>Fifteen hundred to five thousand dollars</option>
+          <option>Five thousand dollars and above</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Target date (optional)</span>
+        <input type="text" name="timeline" maxlength="60" placeholder="e.g. a few weeks, no fixed date" />
+      </label>
+    </div>
+  )}
+
+  {isResearch && (
+    <div class="grid-2" style="gap:18px;margin-top:16px">
+      <label class="field">
+        <span>Where have you already looked? (optional)</span>
+        <input
+          type="text"
+          name="tried"
+          maxlength="200"
+          placeholder="Libraries, bookshops, registries, search engines…"
+        />
+      </label>
+      <label class="field">
+        <span>Deadline (optional)</span>
+        <input type="text" name="timeline" maxlength="60" placeholder="e.g. no fixed date" />
+      </label>
+    </div>
+  )}
+
+  <label class="field" style="margin-top:16px">
+    <span>{isResearch ? "What are you looking for? *" : "Subject *"}</span>
+    <input
+      type="text"
+      name="subject"
+      required
+      maxlength="120"
+      placeholder={isResearch
+        ? "A book title, a record, a company name, a fact or a question"
+        : undefined}
+    />
+    <em class="err" data-err-for="subject"></em>
+  </label>
+
+  <label class="field" style="margin-top:16px">
+    <span>{isOrder ? "Describe the order *" : isResearch ? "Tell us everything you know *" : "Message *"}</span>
+    <textarea
+      name="message"
+      required
+      minlength="20"
+      maxlength="5000"
+      placeholder={isOrder
+        ? "What should it do? Who is it for? Any links, references or deadlines."
+        : isResearch
+          ? "What you already know: names, dates, places, editions, links — and what you have already tried."
+          : "Tell us what you want to build, or ask a question."}
+    ></textarea>
+    <em class="err" data-err-for="message"></em>
+  </label>
+
+  <label class="check" style="margin-top:18px">
+    <input type="checkbox" name="privacy" required />
+    <span>
+      I agree that my details are used to answer this message, as described in the <a href={`${import.meta.env.BASE_URL}privacy`}>privacy policy</a>. *
+    </span>
+  </label>
+  <em class="err" data-err-for="privacy"></em>
+
+  <!-- honeypot: hidden from people, filled by bots -->
+  <label class="hp" aria-hidden="true">
+    <span>Do not fill this field</span>
+    <input type="text" name="botcheck" tabindex="-1" autocomplete="off" />
+  </label>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary" data-submit>
+      {isOrder ? "Send the order" : isResearch ? "Send the research request" : "Send the message"}
+    </button>
+    <p class="form-note">Replies usually arrive within one business day.</p>
+  </div>
+
+  <div class="status" role="status" aria-live="polite" data-status></div>
+  <p class="form-note" style="margin-top:14px">
+    No account and no login.
+    {site.emailKey
+      ? "Form submissions are checked on the page first, then sent to our inbox."
+      : site.emailAddress
+        ? `Form submissions are checked on the page first. Then you can open your email app or copy the message and send it to ${site.emailAddress} yourself. Nothing is sent until you send it.`
+        : "Form submissions are checked on the page first. The mail form is not connected on this build yet."}
+    {site.emailAddress && (
+      <> Prefer email? <a href={`mailto:${site.emailAddress}`}>Write directly</a>.</>
+    )}
+  </p>
+</form>
+
+<style>
+  .form-panel {
+    --mx: 30%;
+    --my: 0%;
+  }
+  .check {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--myriad-silver);
+    cursor: pointer;
+  }
+  .check input {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: var(--myriad-teal);
+    padding: 0;
+  }
+  .check a {
+    color: var(--myriad-electric);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  .form-actions .form-note {
+    margin: 0;
+  }
+  .status {
+    margin-top: 16px;
+  }
+  .status:empty {
+    display: none;
+  }
+</style>

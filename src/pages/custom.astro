@@ -1,0 +1,216 @@
+---
+import Base from "../layouts/Base.astro";
+import ContactForm from "../components/ContactForm.astro";
+import PageHero from "../components/PageHero.astro";
+import { site } from "../data/site";
+
+const base = import.meta.env.BASE_URL;
+
+const kinds = [
+  {
+    title: "A website",
+    body: "A one-page launch site or a full multi-page platform. Fast, findable and easy to update.",
+    from: "Landing pages · Portfolios · Studio sites · Documentation",
+  },
+  {
+    title: "A web product",
+    body: "Dashboards, tools, portals and internal systems with login, data and clean admin views.",
+    from: "SaaS interfaces · Client portals · Internal tools",
+  },
+  {
+    title: "A 3D experience",
+    body: "Interactive scenes, product viewers and scroll stories that still run on a normal laptop.",
+    from: "WebGL · Shaders · Product visuals · Scroll stories",
+  },
+  {
+    title: "A digital product",
+    body: "We build the product, package it and hand it over ready to sell. You keep the revenue.",
+    from: "Templates · Toolkits · Downloadable builds",
+  },
+  {
+    title: "A brand system",
+    body: "Identity, type, colour and components, delivered as a design system you can reuse.",
+    from: "Logo & identity · Design tokens · Component library",
+  },
+  {
+    title: "An AI agent or local agent",
+    body: "A cloud assistant or an agent that runs on your own machine — research, inbox triage, reporting, scheduling or repeat workflows.",
+    from: "AI agents · Local AI agents · Workflow automation · Tool integrations",
+  },
+  {
+    title: "Research or a search",
+    body: "Book finding, public-record checks, company and market research, delivered as a brief with sources you can check.",
+    from: "Lost and rare book finding · Public records · Market research · Source-checked briefs",
+  },
+  {
+    title: "Anything else digital",
+    body: "Prompt packs, audio work, integrations, data cleanup, templates and guides. If it lives on a screen, ask.",
+    from: "Prompt packs · Audio · APIs · Data cleanup",
+  },
+];
+---
+<Base title="Custom order" description="Order a custom website, web app, AI agent, automation, research brief, 3D experience, digital product, brand system or audio from MYRIAD.">
+  <PageHero
+    eyebrow="Custom orders"
+    variant="order"
+    title="Order it."
+    accent="We build it."
+    lede="A site, a product or something digital that does not have a name yet. You describe the result. We give you the price, the plan and the date."
+    asideLabel="How an order runs"
+  >
+    <Fragment slot="actions">
+      <a href="#order" class="btn btn-primary">Place the order</a>
+      <a href={`${base}services`} class="btn btn-ghost">See the services</a>
+    </Fragment>
+    <Fragment slot="aside">
+      <ol class="hero-list">
+        <li><div><strong>You describe it</strong><span>Goal, deadline, links</span></div></li>
+        <li><div><strong>We scope it</strong><span>Fixed price and date</span></div></li>
+        <li><div><strong>We build it</strong><span>Live test build</span></div></li>
+        <li><div><strong>You get the keys</strong><span>Files, accounts, notes</span></div></li>
+      </ol>
+    </Fragment>
+  </PageHero>
+
+  <section class="section" aria-labelledby="kinds-title">
+    <div class="shell">
+      <div class="split">
+        <div data-reveal>
+          <p class="eyebrow">What you can order</p>
+          <h2 class="h2" id="kinds-title" style="margin-top:18px">
+            Start with a shape.<br /><span class="metal serif">Then make it yours.</span>
+          </h2>
+        </div>
+        <p class="lede section-lead" data-reveal style="--d:100ms">
+          These are the common starting points. If your idea fits more than one, or none of them,
+          describe the result you want and we will scope it from there.
+        </p>
+      </div>
+
+      <div class="line-grid cols-4" style="margin-top:clamp(36px,5vw,60px)">
+        {kinds.map((k, i) => (
+          <article class="line-cell kind-cell" data-reveal style={`--d:${i * 50}ms`}>
+            <h3 class="h3 kind-title">{k.title}</h3>
+            <p class="kind-body">{k.body}</p>
+            <p class="kind-from">{k.from}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section hair-top" id="order" aria-labelledby="order-title">
+    <div class="shell order-grid">
+      <aside data-reveal>
+        <p class="eyebrow">Place the order</p>
+        <h2 class="h2" id="order-title" style="margin-top:18px">
+          One form.<br /><span class="metal serif">No account.</span>
+        </h2>
+        <p class="lede" style="margin-top:22px">
+          Fill this in and it goes to our inbox{site.emailKey
+            ? " through the form service"
+            : site.emailAddress
+              ? ` — sent from your own email app to ${site.emailAddress}`
+              : " once the mail form is connected"}. We answer within one business day
+          with either a quote or a short question.
+        </p>
+
+        <ul class="checklist">
+          <li>A clear scope and a fixed price before any work starts</li>
+          <li>A live test build you can click before launch</li>
+          <li>Source files and account access at handover</li>
+          <li>No subscription if you do not want one</li>
+        </ul>
+
+        <div class="facts">
+          <div><span class="mono">Reply time</span><strong>One business day</strong></div>
+          <div><span class="mono">Smallest job</span><strong>One week</strong></div>
+          <div><span class="mono">Payment</span><strong>Half up, half on delivery</strong></div>
+        </div>
+      </aside>
+
+      <div data-reveal style="--d:100ms">
+        <ContactForm mode="order" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kind-cell {
+    scroll-margin-top: 100px;
+  }
+  .kind-title {
+    font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  }
+  .kind-body {
+    margin-top: 12px;
+    color: var(--myriad-silver);
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
+  .kind-from {
+    margin-top: auto;
+    padding-top: 24px;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+    color: var(--myriad-electric);
+  }
+  .order-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 28px 0 0;
+    display: grid;
+    gap: 13px;
+  }
+  .checklist li {
+    position: relative;
+    padding-left: 24px;
+    color: var(--myriad-silver);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 12px;
+    height: 1px;
+    background: var(--myriad-electric);
+    opacity: 0.8;
+  }
+  .facts {
+    display: grid;
+    margin-top: 32px;
+    border-top: 1px solid var(--hair);
+  }
+  .facts div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .facts strong {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.92rem;
+    text-align: right;
+  }
+  @media (max-width: 900px) {
+    .order-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

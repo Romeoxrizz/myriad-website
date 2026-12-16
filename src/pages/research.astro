@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import ResearchRequest from "../components/ResearchRequest.astro";
+import { site } from "../data/site";
+
+const base = import.meta.env.BASE_URL;
+
+const looks: [string, string][] = [
+  ["Lost and rare books", "Out-of-print, forgotten and hard-to-trace titles, editions and library holdings."],
+  ["Public records and archives", "Registries, filings, official notices and open databases."],
+  ["Companies and markets", "What a business does, who runs it and where it is written down."],
+  ["Facts and sources", "A claim you need traced back to a primary source."],
+];
+---
+<Base
+  title="Research request"
+  description="Couldn't find a book, record, company or fact? Tell MYRIAD what you are looking for and we research it for you from public and licensed sources."
+>
+  <PageHero
+    eyebrow="Research request"
+    title="You couldn't find it."
+    accent="We research it for you."
+    lede="A lost book. A public record. A company, a fact or a file you know exists but cannot locate. Tell us what you are looking for and what you already know — we search public and licensed sources and send back what we find, with the sources to check."
+    asideLabel="What we look into"
+  >
+    <Fragment slot="actions">
+      <a href="#research-form" class="btn btn-primary">Fill the research form</a>
+      <a href={`${base}services`} class="btn btn-ghost">What we do</a>
+    </Fragment>
+    <Fragment slot="aside">
+      <ol class="hero-list">
+        {looks.map(([t, b]) => (
+          <li>
+            <div>
+              <strong>{t}</strong>
+              <span>{b}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="hero-note">
+        Public and licensed sources only. Every brief cites where each answer came from.
+      </p>
+    </Fragment>
+  </PageHero>
+
+  <ResearchRequest class="section" />
+
+  <section class="section hair-top" aria-labelledby="limits-title">
+    <div class="shell">
+      <div class="split">
+        <div data-reveal>
+          <p class="eyebrow">Honest limits</p>
+          <h2 class="h2" id="limits-title" style="margin-top:18px">
+            What we search.<br /><span class="metal serif">What we refuse.</span>
+          </h2>
+        </div>
+        <div data-reveal style="--d:100ms">
+          <p class="lede">
+            We search public and licensed sources: library and book-trade catalogues, company
+            registries, public filings, open databases and the open web.
+          </p>
+          <p class="lede" style="margin-top:16px">
+            We do not use leaked, stolen or breached data, dark-web dumps or private information
+            obtained without consent. If an answer cannot be found from public sources, the brief
+            says what was checked instead of guessing.
+          </p>
+        </div>
+      </div>
+
+      <div class="closing-band" data-reveal style="margin-top:clamp(32px,4vw,52px)">
+        <p class="lede">
+          Not sure whether we can find it? Describe what you are looking for in the form. If it is
+          not something we can search, we will tell you straight.
+        </p>
+        <a href="#research-form" class="btn btn-ghost">Open the research form</a>
+      </div>
+      <p class="mono" style="margin-top:34px">MYRIAD · founded by {site.founder}</p>
+    </div>
+  </section>
+</Base>

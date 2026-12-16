@@ -1,0 +1,99 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+import { getSiteOrigin } from "../lib/site-url";
+import spaceGroteskUrl from "../styles/fonts/space-grotesk-latin.woff2?url";
+import interUrl from "../styles/fonts/inter-latin.woff2?url";
+
+type Props = {
+  title: string;
+  description?: string;
+  /** Adds the heavy 3D hero styles/scripts. Only the home page sets this. */
+  hero?: boolean;
+};
+
+const { title, description = site.description, hero = false } = Astro.props;
+const fullTitle = title === site.name ? `${site.name} — ${site.tagline}` : `${title} — ${site.name}`;
+const siteOrigin = getSiteOrigin();
+const basePath = import.meta.env.BASE_URL;
+// Absolute URLs need a public origin, which comes from PUBLIC_SITE_URL at
+// build time. Before one is configured (local dev), keep paths relative.
+const abs = (path: string) => (siteOrigin ? new URL(path, siteOrigin).href : path);
+const canonicalHref = siteOrigin ? new URL(Astro.url.pathname, siteOrigin).href : Astro.url.pathname;
+const siteUrl = abs(basePath);
+const ogImage = abs(`${basePath}og.png`);
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: site.name,
+  url: siteUrl,
+  logo: abs(`${basePath}logo-mark.png`),
+  image: ogImage,
+  description: site.description,
+  founder: { "@type": "Person", name: site.founder },
+  ...(site.emailAddress ? { email: site.emailAddress } : {}),
+  knowsAbout: [
+    "Website design and development",
+    "Web applications and dashboards",
+    "3D and interactive web experiences",
+    "AI agents and automation",
+    "Research and information sourcing",
+    "Brand and interface design",
+    "Audio and music production",
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalHref} />
+    <meta name="theme-color" content="#efe7da" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalHref} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="author" content={site.founder} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}logo-mark-64.png`} type="image/png" sizes="64x64" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}logo-mark.png`} type="image/png" sizes="560x560" />
+    <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}apple-touch-icon.png`} sizes="180x180" />
+    <link rel="preload" href={spaceGroteskUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <div class="noise" aria-hidden="true"></div>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import { initSite } from "../scripts/site";
+      import { initForms } from "../scripts/forms";
+      import { initEffects } from "../scripts/effects";
+      initSite();
+      initForms();
+      initEffects();
+    </script>
+    {hero && (
+      <script>
+        import { initGenesis } from "../scripts/genesis";
+        // Let the hero text paint first; start the 3D scene right after.
+        window.setTimeout(() => initGenesis(), 120);
+      </script>
+    )}
+  </body>
+</html>

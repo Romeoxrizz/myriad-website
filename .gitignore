@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# secrets and local settings
+.env
+.env.*
+!.env.example
+
+# tool and editor files
+.freebuff/
+.cloud-attachments/
+.vscode/
+.idea/
+.DS_Store
+*.log
+
+# temporary files
+tmp/
+shots/
+*.local
+
+# unrelated sibling projects that live inside this folder
+accesscheck/
+kdp-book-forge/
+
+# package manager local settings (may hold registry tokens)
+.npmrc

@@ -1,0 +1,168 @@
+---
+import Base from "../layouts/Base.astro";
+import ContactForm from "../components/ContactForm.astro";
+import PageHero from "../components/PageHero.astro";
+import { site } from "../data/site";
+
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Contact" description="Send a message to MYRIAD. No account and no login.">
+  <PageHero
+    eyebrow="Contact"
+    variant="center"
+    title="One message."
+    accent="Straight to us."
+    lede="No account. No login. Write what you need and press the button. Your message is checked before anything is sent, and you get a reply within one business day."
+  >
+    <Fragment slot="actions">
+      <a href="#form" class="btn btn-primary">Write the message</a>
+      {site.emailAddress && <a href={`mailto:${site.emailAddress}`} class="btn btn-ghost">Email directly</a>}
+    </Fragment>
+  </PageHero>
+
+  <section class="section contact-section" id="form">
+    <div class="shell contact-grid">
+      <div data-reveal>
+        {site.emailAddress && (
+          <>
+            <div class="plush-wrap" data-plush aria-hidden="true"></div>
+            <p class="eyebrow">Direct email</p>
+            <h2 class="h3" style="margin-top:16px">Prefer your own mail app?</h2>
+            <p style="margin-top:14px">
+              <a href={`mailto:${site.emailAddress}`} class="mail-link">{site.emailAddress}</a>
+            </p>
+            <div class="divider"></div>
+          </>
+        )}
+
+        <p class="eyebrow">What happens next</p>
+        <ol class="next">
+          <li><strong>The message is checked</strong> for spam and empty fields.</li>
+          {site.emailKey ? (
+            <li><strong>It is sent</strong> to the studio inbox through Web3Forms.</li>
+          ) : site.emailAddress ? (
+            <li><strong>You send it from your email app</strong> using the prepared message, or copy it and email {site.emailAddress}.</li>
+          ) : (
+            <li><strong>The mail form is not connected yet.</strong> Nothing is sent until it is set up.</li>
+          )}
+          {site.emailKey || site.emailAddress ? (
+            <li><strong>You get a reply</strong>, usually within one business day.</li>
+          ) : (
+            <li><strong>Nothing is sent yet.</strong> The mail form is not connected.</li>
+          )}
+        </ol>
+
+        <div class="divider"></div>
+
+        <p class="eyebrow">Other ways</p>
+        <div class="quick-links">
+          <a href={`${base}ventures`}>Everything digital ↗</a>
+          <a href={`${base}custom`}>Custom order ↗</a>
+          <a href={`${base}research`}>Research request ↗</a>
+        </div>
+
+        <p class="form-note" style="margin-top:26px">
+          We don't use cookies or tracking scripts on this site. Your details are used only to
+          answer your message. See the <a href={`${base}privacy`} class="inline-link">privacy policy</a>.
+        </p>
+      </div>
+
+      <div data-reveal style="--d:110ms">
+        <ContactForm mode="contact" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-section {
+    padding-top: clamp(52px, 6vw, 84px);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  .plush-wrap {
+    max-width: 240px;
+    margin-bottom: 30px;
+    border-radius: 14px;
+  }
+  .mail-link {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 1.6vw, 1.22rem);
+    font-weight: 500;
+    color: var(--myriad-electric);
+    border-bottom: 1px solid rgba(84, 122, 117, 0.45);
+    padding-bottom: 3px;
+    transition: color 0.3s ease, border-color 0.3s ease;
+  }
+  .mail-link:hover {
+    color: var(--myriad-white);
+    border-color: var(--myriad-white);
+  }
+  .divider {
+    height: 1px;
+    background: var(--hair);
+    margin-block: 30px;
+  }
+  .next {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+    display: grid;
+    gap: 15px;
+  }
+  .next li {
+    position: relative;
+    padding-left: 32px;
+    font-size: 0.92rem;
+    color: var(--myriad-silver);
+    line-height: 1.6;
+  }
+  .next li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.78em;
+    width: 14px;
+    height: 1px;
+    background: var(--myriad-electric);
+    opacity: 0.8;
+  }
+  .next strong {
+    color: var(--myriad-white);
+    font-weight: 500;
+  }
+  .quick-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .quick-links a {
+    color: var(--myriad-silver);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 3px;
+    transition: color 0.3s ease, border-color 0.3s ease;
+  }
+  .quick-links a:hover {
+    color: var(--myriad-white);
+    border-color: var(--myriad-electric);
+  }
+  .inline-link {
+    color: var(--myriad-electric);
+    border-bottom: 1px solid rgba(84, 122, 117, 0.45);
+  }
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

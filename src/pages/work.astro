@@ -1,0 +1,237 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { projects } from "../data/site";
+
+const base = import.meta.env.BASE_URL;
+---
+<Base
+  title="Work"
+  description="Real MYRIAD products: AccessCheck, FileGuard and MetadataGuard, built by the founder with their limits stated plainly."
+>
+  <PageHero
+    eyebrow="Work"
+    variant="showcase"
+    title="Built here."
+    accent="Kept honest."
+    lede="These are MYRIAD products, not client work. Each one is built and kept by the founder, and each is shown with its limits written down plainly so you can judge it for what it is."
+    asideLabel="The products"
+  >
+    <Fragment slot="actions">
+      <a href={`${base}custom`} class="btn btn-primary">Order a custom build</a>
+      <a href={`${base}contact`} class="btn btn-ghost">Ask about a product</a>
+    </Fragment>
+    <Fragment slot="aside">
+      <ol class="hero-list">
+        {projects.map((p) => (
+          <li>
+            <div>
+              <strong>{p.name}</strong>
+              <span>{p.kind}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="hero-note">Open source · local first · no invented clients</p>
+    </Fragment>
+  </PageHero>
+
+  <section class="section" aria-label="MYRIAD products">
+    <div class="shell">
+      <div class="work-list">
+        {projects.map((p, i) => (
+          <article class="work-item" data-reveal style={`--d:${i * 70}ms`}>
+            <div class="work-shot">
+              {p.image ? (
+                <img
+                  src={p.image}
+                  alt={`${p.name}: the real ${p.kind.toLowerCase()} interface`}
+                  width="1400"
+                  height="972"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div class="work-mark">
+                  <img src={p.mark} alt={`${p.name} application icon`} width="140" height="140" loading="lazy" decoding="async" />
+                </div>
+              )}
+            </div>
+            <div class="work-body">
+              <div class="work-index">
+                <span class="mono">A MYRIAD product</span>
+              </div>
+              <div class="work-head">
+                <span class="tag tag-beta">MYRIAD product</span>
+                <span class="mono">{p.kind}</span>
+              </div>
+              <h2 class="work-name">{p.name}</h2>
+              <p class="work-what">{p.what}</p>
+              <ul class="work-points">
+                {p.points.map((point) => <li>{point}</li>)}
+              </ul>
+              <p class="work-note">{p.note}</p>
+              <div class="work-links">
+                <span class="mono">{p.tech}</span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p class="work-disclaimer" data-reveal>
+        These are our own tools, shown as proof of how we build. They are not client projects and
+        they have no invented customers or results behind them. Want one built for your team? <a href={`${base}custom`}>Order a custom build</a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .work-list {
+    display: grid;
+    border-bottom: 1px solid var(--hair);
+  }
+  .work-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    gap: clamp(28px, 5vw, 68px);
+    align-items: center;
+    padding-block: clamp(34px, 4.4vw, 58px);
+    border-top: 1px solid var(--hair);
+  }
+  .work-item:nth-child(even) .work-shot {
+    order: 2;
+  }
+  .work-shot {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--hair);
+    background: var(--myriad-bone);
+    aspect-ratio: 1400 / 972;
+  }
+  .work-shot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(169, 157, 140, 0.3);
+  }
+  .work-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .work-item:hover .work-shot img {
+    transform: scale(1.025);
+  }
+  .work-mark {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 45%, rgba(168, 181, 160, 0.5), rgba(239, 231, 218, 0.94) 70%);
+  }
+  .work-mark img {
+    width: clamp(72px, 12vw, 128px);
+    height: auto;
+    object-fit: contain;
+  }
+  .work-body {
+    position: relative;
+    min-width: 0;
+  }
+  .work-index {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .work-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .work-name {
+    margin-top: 16px;
+    font-size: clamp(1.9rem, 3.3vw, 2.9rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .work-what {
+    margin-top: 16px;
+    color: var(--myriad-silver);
+    font-size: 0.95rem;
+    line-height: 1.68;
+  }
+  .work-points {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+    display: grid;
+    gap: 10px;
+  }
+  .work-points li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--myriad-taupe-ink);
+  }
+  .work-points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 10px;
+    height: 1px;
+    background: var(--myriad-electric);
+    opacity: 0.75;
+  }
+  .work-note {
+    margin-top: 18px;
+    padding-left: 16px;
+    border-left: 1px solid var(--hair-strong);
+    font-size: 0.82rem;
+    line-height: 1.62;
+    color: var(--myriad-silver);
+    font-style: italic;
+  }
+  .work-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  .work-disclaimer {
+    margin-top: clamp(30px, 4vw, 46px);
+    padding-left: 20px;
+    border-left: 2px solid var(--myriad-electric);
+    color: var(--myriad-silver);
+    font-size: 0.9rem;
+    line-height: 1.68;
+    max-width: 80ch;
+  }
+  .work-disclaimer a {
+    color: var(--myriad-white);
+    border-bottom: 1px solid var(--myriad-electric);
+  }
+  @media (max-width: 860px) {
+    .work-item {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+    .work-item:nth-child(even) .work-shot {
+      order: 0;
+    }
+    .work-index {
+      margin-bottom: 18px;
+    }
+  }
+</style>

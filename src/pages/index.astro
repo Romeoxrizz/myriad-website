@@ -1,0 +1,860 @@
+---
+import Base from "../layouts/Base.astro";
+import { site, services, offers, venture } from "../data/site";
+import { catalogue } from "../data/catalogue";
+import Emblem from "../components/Emblem.astro";
+import ServiceGlyph from "../components/ServiceGlyph.astro";
+import Ventures from "../components/Ventures.astro";
+import WhatWeDoSearch from "../components/WhatWeDoSearch.astro";
+import ResearchRequest from "../components/ResearchRequest.astro";
+
+const base = import.meta.env.BASE_URL;
+const heroWords = ["Every problem has a solution. That's what we provide."];
+const marqueeItems = services.map((s) => s.title);
+---
+<Base title={site.name} hero>
+  <!-- ============ CHAPTER A/B/C : the stage ============ -->
+  <section class="stage-wrap" data-stage-wrap aria-label="MYRIAD introduction">
+    <div class="stage">
+      <canvas id="genesis-canvas" aria-hidden="true"></canvas>
+      <div class="hero-copy" id="hero-copy">
+        <div style="display:grid;justify-items:center;gap:22px;max-width:900px">
+          <img class="hero-logo" src={`${base}logo-mark.png`} width="96" height="96" alt="" aria-hidden="true" />
+          <h1 class="sr-only">MYRIAD — Everything digital. One venture.</h1>
+          <div class="hero-mark" data-wordmark data-text="MYRIAD" aria-hidden="true"></div>
+          <p
+            class="hero-sub"
+            data-text-rotator
+            data-words={JSON.stringify(heroWords)}
+            data-effect="typewriter"
+            data-loop="false"
+            data-stagger="0.025"
+          >
+            Every problem has a solution. That's what we provide.
+          </p>
+          <p class="lede" style="text-align:center;margin-top:6px">
+            We design and build websites, web apps, AI agents, automation, research tools and 3D
+            experiences for businesses. Clear scope, a fixed price and files you own.
+          </p>
+          <div class="hero-cta">
+            <div
+              class="venom-slot venom-round"
+              data-venom
+              data-shape="circle"
+              data-height="132"
+              data-label="Start a project"
+              data-href={`${base}custom`}
+            ></div>
+            <a href={`${base}services`} class="btn btn-ghost">See what we do</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="portal-label" id="portal-label" aria-hidden="true">
+        <span id="portal-label-text">Open</span>
+      </div>
+
+      <div class="stage-chapters" aria-hidden="true">
+        <span class="chapter-pill on" data-chapter>Genesis</span>
+        <span class="chapter-pill" data-chapter>The Universe</span>
+        <span class="chapter-pill" data-chapter>The Descent</span>
+      </div>
+      <div class="progress-rail" aria-hidden="true"><i data-progress></i></div>
+    </div>
+  </section>
+
+  <!-- Capability ticker: real services only, no invented client names. -->
+  <div class="cap-marquee">
+    <p class="sr-only">What we build: {marqueeItems.join(", ")}.</p>
+    <div class="cap-track" aria-hidden="true">
+      {[...marqueeItems, ...marqueeItems].map((item) => <span>{item}</span>)}
+    </div>
+  </div>
+
+  <!-- ============ EVERYTHING DIGITAL ============ -->
+  <section class="section" aria-labelledby="everything-digital">
+    <div class="shell">
+      <div class="split">
+        <div data-reveal>
+          <p class="eyebrow">Everything digital</p>
+          <h2 class="h2" id="everything-digital" style="margin-top:18px">
+            One catalogue.<br /><span class="metal serif">Every kind of info.</span>
+          </h2>
+        </div>
+        <div data-reveal style="--d:100ms">
+          <p class="lede">
+            Beyond custom builds, we supply ready-to-use digital goods: templates, guides, prompt
+            packs, audio, tools and more. We also take on research — tracking down a lost or rare
+            book, checking public records, or turning a question into a source-checked brief. Small
+            files are free. Larger packs are quoted on request.
+          </p>
+          <div class="row-actions">
+            <a href={`${base}custom`} class="btn btn-primary">Ask for a pack</a>
+            <a href={`${base}ventures`} class="btn btn-ghost">Browse the full catalogue</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-preview" data-reveal>
+        {catalogue.map((g) => (
+          <a href={`${base}ventures#cat-${g.slug}`} class="cat-preview-link">
+            <span class="cat-name">{g.title}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHAT WE DO ============ -->
+  <section class="section hair-top" aria-labelledby="what-we-do">
+    <div class="shell">
+      <div class="split">
+        <div data-reveal>
+          <p class="eyebrow">What we do</p>
+          <h2 class="h2" id="what-we-do" style="margin-top:18px">
+            Anything digital.<br /><span class="metal serif">Built properly.</span>
+          </h2>
+        </div>
+        <p class="lede section-lead" data-reveal style="--d:100ms">
+          Founded by Udit Vashisht, MYRIAD is one studio for everything digital. From a rough
+          note to a working product — design, code, AI agents, automation, research, 3D, audio and
+          the launch. You work with the founder directly, and trusted specialists join in when a
+          project needs their skill.
+        </p>
+      </div>
+
+      <div class="line-grid cols-4" style="margin-top:clamp(36px,5vw,60px)">
+        {services.map((s, i) => (
+          <a
+            class="line-cell teaser service-teaser"
+            href={`${base}services#service-${i + 1}`}
+            data-reveal
+            style={`--d:${i * 55}ms`}
+          >
+            <div class="teaser-top">
+              <ServiceGlyph name={s.icon} size={24} />
+            </div>
+            <h3 class="h3 teaser-title">{s.title}</h3>
+            <p class="teaser-body">{s.body}</p>
+            <span class="arrow-link teaser-foot">Explore the service</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SEARCH WHAT WE DO ============ -->
+  <section class="section hair-top" aria-labelledby="search-title">
+    <WhatWeDoSearch />
+  </section>
+
+  <!-- ============ RESEARCH REQUEST ============ -->
+  <ResearchRequest />
+
+  <!-- ============ VENTURES ============ -->
+  <section class="section hair-top" aria-labelledby="one-venture">
+    <div class="shell">
+      <div class="split">
+        <div data-reveal>
+          <p class="eyebrow">{venture.kicker}</p>
+          <h2 class="h2" id="one-venture" style="margin-top:18px">
+            One venture.<br /><span class="metal serif">Everything digital.</span>
+          </h2>
+        </div>
+        <p class="lede section-lead" data-reveal style="--d:100ms">
+          One open catalogue, one studio behind it. Bring a clear goal and a short message. We
+          answer in one business day and start with the smallest build that proves the idea.
+        </p>
+      </div>
+
+      <div class="line-grid cols-4" style="margin-top:clamp(36px,5vw,60px)">
+        {offers.map((o, i) => (
+          <a
+            class="line-cell teaser offer-teaser"
+            href={`${base}ventures#${o.slug}`}
+            data-reveal
+            style={`--d:${i * 55}ms`}
+          >
+            <div class="teaser-top">
+              <Emblem size={24} glow={false} />
+            </div>
+            <h3 class="h3 teaser-title">{o.title}</h3>
+            <p class="teaser-body">{o.blurb}</p>
+            <span class="arrow-link teaser-foot">See what is included</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="row-actions" data-reveal>
+        <a href={`${base}work`} class="btn btn-ghost">See real MYRIAD work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIVE VENTURES ============ -->
+  <section class="section hair-top" aria-labelledby="live-ventures">
+    <div class="shell">
+      <div class="split">
+        <div data-reveal>
+          <p class="eyebrow">Live ventures</p>
+          <h2 class="h2" id="live-ventures" style="margin-top:18px">
+            More from the<br /><span class="metal serif">Myriad family.</span>
+          </h2>
+        </div>
+        <p class="lede section-lead" data-reveal style="--d:100ms">
+          Products built and run outside this studio. Both are live today — step in, see the
+          details on their own pages, and tell us if you want something like them built for you.
+        </p>
+      </div>
+      <div style="margin-top:clamp(30px,4vw,48px)" data-reveal>
+        <Ventures />
+      </div>
+      <p class="mono" style="margin-top:26px" data-reveal>
+        Myriad Music Studio and Myriad Leads open on their own sites.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ CUSTOM ORDER ============ -->
+  <section class="section hair-top" aria-labelledby="custom-order">
+    <div class="shell">
+      <div class="split custom-band">
+        <div data-reveal>
+          <p class="eyebrow">Custom orders</p>
+          <h2 class="h2" id="custom-order" style="margin-top:18px">
+            Need it built<br /><span class="metal serif">your way?</span>
+          </h2>
+          <p class="lede" style="margin-top:22px">
+            Tell us the problem and the deadline. A site, a product, an AI agent, an automation,
+            a research brief, a 3D scene, a brand or a pack: we quote the scope, set a date and
+            build it.
+          </p>
+          <a href={`${base}custom`} class="btn btn-primary" style="margin-top:30px">Place a custom order</a>
+        </div>
+
+        <ol class="steps">
+          {[
+            ["You describe it", "Send the idea, the goal and any deadline. A short message is enough."],
+            ["We plan it", "You get a clear scope, a fixed price and a delivery date in writing."],
+            ["We build it", "Short updates as it grows. You test a live build before it goes out."],
+            ["You get the keys", "Source, files, accounts and a handover note. All of it is yours."],
+          ].map(([t, b], i) => (
+            <li data-reveal style={`--d:${i * 70}ms`}>
+              <span class="step-mark" aria-hidden="true"></span>
+              <div>
+                <h3 style="font-size:1.08rem">{t}</h3>
+                <p>{b}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARTICLE MARK ============ -->
+  <section class="section hair-top" aria-labelledby="particle-title">
+    <div class="shell">
+      <div class="home-particle-top" data-reveal>
+        <p class="eyebrow">Particle mark</p>
+        <span class="mono">Visuals · Live canvas</span>
+      </div>
+      <div
+        class="home-particle-stage"
+        data-particle-mark
+        data-src={`${base}logo-mark.png`}
+        role="img"
+        aria-label="The MYRIAD mark drawn as a field of particles that settle into the logo and scatter near the pointer"
+        data-reveal
+      >
+        <img class="home-particle-fallback" src={`${base}logo-mark.png`} width="560" height="560" alt="" aria-hidden="true" />
+        <span class="home-particle-ghost" aria-hidden="true">MYRIAD</span>
+        <span class="home-particle-orbit" aria-hidden="true"></span>
+        <span class="home-particle-frame" aria-hidden="true"></span>
+        <span class="home-particle-hint mono" aria-hidden="true">Move your pointer</span>
+      </div>
+      <div class="home-particle-copy" data-reveal style="--d:100ms">
+        <h2 class="h2" id="particle-title">
+          The mark,<br /><span class="metal serif">in pieces.</span>
+        </h2>
+        <p class="lede">
+          A field of points settles into the MYRIAD mark and drifts on a slow current. Move your
+          pointer across it and the points scatter, then pull back together.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISUALS BAND ============ -->
+  <section class="section hair-top" aria-labelledby="visuals-title">
+    <div class="shell">
+      <div class="home-plush">
+        <div data-reveal>
+          <p class="eyebrow">Visuals</p>
+          <h2 class="h2" id="visuals-title" style="margin-top:18px">
+            Made to move.<br /><span class="metal serif">Also yours to try.</span>
+          </h2>
+          <p class="lede" style="margin-top:22px">
+            Visual pieces built into this site: a particle mark, a plush tile with the MYRIAD
+            mark, and A Windy Day point cloud. No plug-ins, and a still version for reduced motion.
+          </p>
+          <div class="row-actions">
+            <a href={`${base}visuals`} class="btn btn-primary">See the visuals</a>
+          </div>
+        </div>
+        <div class="home-plush-art" data-reveal style="--d:120ms">
+          <div
+            class="home-plush-tile"
+            data-plush
+            data-brand="logo"
+            data-logo-src={`${base}logo-mark.png`}
+            data-bg="#A8B5A0"
+            data-logo-color="#547A75"
+            aria-hidden="true"
+          >
+            <img class="home-plush-fallback" src={`${base}logo-mark.png`} width="560" height="560" alt="" aria-hidden="true" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT CTA ============ -->
+  <section class="section hair-top" aria-labelledby="contact-title">
+    <div class="shell">
+      <div class="cta-final" data-reveal>
+        <p class="eyebrow">Contact</p>
+        <h2 class="cta-title" id="contact-title">
+          Let's build<br /><span class="metal serif">the next one.</span>
+        </h2>
+        <p class="lede" style="margin-top:22px;margin-inline:auto">
+          One message is enough. No account, no login. We reply within one business day.
+        </p>
+        <div class="cta-actions">
+          <div
+            class="fv-slot"
+            data-framer-venom
+            data-label="Send a message"
+            data-href={`${base}contact`}
+          >
+            <a href={`${base}contact`} class="btn btn-primary fv-fallback">Send a message</a>
+          </div>
+          <a href={`${base}ventures`} class="btn btn-ghost">Everything digital</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .row-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+  .section > .shell > .row-actions {
+    margin-top: 30px;
+  }
+
+  /* ---------- home particle mark ---------- */
+  .home-particle-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .home-particle-top .mono {
+    color: var(--myriad-taupe-ink);
+  }
+  .home-particle-stage {
+    position: relative;
+    height: clamp(300px, 44vw, 520px);
+    margin-top: clamp(10px, 2vw, 24px);
+    border-radius: 20px;
+    border: 1px solid var(--hair);
+    background:
+      radial-gradient(640px 380px at 50% 46%, rgba(168, 181, 160, 0.46), transparent 70%),
+      radial-gradient(90% 80% at 50% 50%, rgba(255, 255, 255, 0.38), transparent 72%),
+      rgba(255, 255, 255, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  .home-particle-frame {
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(169, 157, 140, 0.32);
+    border-radius: 12px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .home-particle-frame::before,
+  .home-particle-frame::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 0 solid rgba(84, 122, 117, 0.62);
+  }
+  .home-particle-frame::before {
+    left: -1px;
+    top: -1px;
+    border-left-width: 2px;
+    border-top-width: 2px;
+    border-top-left-radius: 8px;
+  }
+  .home-particle-frame::after {
+    right: -1px;
+    bottom: -1px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-bottom-right-radius: 8px;
+  }
+  .home-particle-hint {
+    position: absolute;
+    right: 28px;
+    bottom: 24px;
+    z-index: 3;
+    color: var(--myriad-taupe-ink);
+    pointer-events: none;
+    user-select: none;
+  }
+  @media (hover: none) {
+    .home-particle-hint {
+      display: none;
+    }
+  }
+  .home-particle-ghost {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    font-size: clamp(4rem, 15vw, 13rem);
+    line-height: 1;
+    white-space: nowrap;
+    color: rgba(41, 43, 41, 0.045);
+    -webkit-text-stroke: 1px rgba(41, 43, 41, 0.1);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+  .home-particle-orbit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(74%, 430px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid rgba(169, 157, 140, 0.42);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .home-particle-orbit::before {
+    content: "";
+    position: absolute;
+    inset: 9%;
+    border-radius: 50%;
+    border: 1px dashed rgba(169, 157, 140, 0.4);
+  }
+  .home-particle-orbit::after {
+    content: "";
+    position: absolute;
+    inset: 21%;
+    border-radius: 50%;
+    border: 1px solid rgba(84, 122, 117, 0.22);
+  }
+  .home-particle-fallback {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 72%;
+    width: auto;
+    max-width: 86%;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    opacity: 0.16;
+    filter: brightness(0);
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+  }
+  .home-particle-stage.is-live .home-particle-fallback {
+    opacity: 0;
+  }
+  .home-particle-stage :global(canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    cursor: crosshair;
+    z-index: 2;
+  }
+  .home-particle-stage.is-live :global(canvas) {
+    opacity: 1;
+  }
+  .home-particle-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(20px, 5vw, 72px);
+    align-items: end;
+    margin-top: clamp(22px, 3vw, 34px);
+  }
+  .home-particle-copy .lede {
+    margin-top: 0;
+  }
+  @media (max-width: 900px) {
+    .home-particle-copy {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+  @media (max-width: 560px) {
+    .home-particle-stage {
+      height: 280px;
+    }
+    .home-particle-ghost {
+      font-size: clamp(3rem, 20vw, 6rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-particle-fallback {
+      opacity: 0.55;
+    }
+    .home-particle-hint {
+      display: none;
+    }
+  }
+
+  /* ---------- home visuals band ---------- */
+  .home-plush {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(28px, 6vw, 88px);
+    align-items: center;
+  }
+  .home-plush-art {
+    display: grid;
+    justify-items: center;
+  }
+  .home-plush-tile {
+    position: relative;
+    width: min(100%, 360px);
+    aspect-ratio: 1;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--hair);
+    background: radial-gradient(circle at 50% 42%, #b9c4b1, #a8b5a0 74%);
+    touch-action: pan-y;
+    cursor: crosshair;
+  }
+  .home-plush-fallback {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 46%;
+    height: auto;
+    transform: translate(-50%, -50%);
+    opacity: 0.34;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+    filter: brightness(0) drop-shadow(0 10px 24px rgba(41, 43, 41, 0.22));
+  }
+  .home-plush-tile canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+  }
+  .home-plush-tile:has(canvas) .home-plush-fallback {
+    opacity: 0;
+  }
+  @media (max-width: 900px) {
+    .home-plush {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .home-plush-tile {
+      width: min(100%, 300px);
+    }
+  }
+
+  /* ---------- capability ticker ---------- */
+  .cap-marquee {
+    overflow: hidden;
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+    padding-block: 16px;
+    background: rgba(255, 255, 255, 0.34);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .cap-track {
+    display: flex;
+    width: max-content;
+    animation: cap-scroll 38s linear infinite;
+  }
+  .cap-track span {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--myriad-taupe-ink);
+    white-space: nowrap;
+  }
+  .cap-track span::after {
+    content: "/";
+    margin-inline: clamp(22px, 2.8vw, 44px);
+    color: var(--myriad-electric);
+    opacity: 0.7;
+  }
+  @keyframes cap-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ---------- catalogue index ---------- */
+  .cat-preview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: clamp(32px, 4.4vw, 50px);
+    border-top: 1px solid var(--hair);
+  }
+  .cat-preview-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 18px 6px;
+    border-bottom: 1px solid var(--hair);
+    color: var(--myriad-white);
+    transition: background 0.3s ease, padding 0.3s ease;
+  }
+  .cat-preview-link:nth-child(odd) {
+    padding-right: 28px;
+  }
+  .cat-preview-link:nth-child(even) {
+    padding-left: 28px;
+    border-left: 1px solid var(--hair);
+  }
+  .cat-preview-link .mono {
+    flex: 0 0 auto;
+    color: var(--myriad-electric);
+  }
+  .cat-name {
+    font-family: var(--font-display);
+    font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+  .cat-preview-link::after {
+    content: "↗";
+    margin-left: auto;
+    flex: 0 0 auto;
+    color: var(--myriad-silver);
+    transition: color 0.3s ease, transform 0.3s ease;
+  }
+  .cat-preview-link:hover {
+    background: rgba(168, 181, 160, 0.22);
+  }
+  .cat-preview-link:hover::after {
+    color: var(--myriad-electric);
+    transform: translate(2px, -2px);
+  }
+
+  /* ---------- service and offer teasers ---------- */
+  .teaser {
+    min-height: 100%;
+    color: inherit;
+  }
+  .teaser-top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+  }
+  .teaser :global(.svc-glyph) {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    color: var(--myriad-silver);
+  }
+  .teaser :global(.svc-glyph svg) {
+    width: 22px;
+    height: 22px;
+  }
+  .teaser:hover :global(.svc-glyph) {
+    color: var(--myriad-teal);
+    border-color: var(--hair-strong);
+  }
+  .teaser-title {
+    margin-top: clamp(24px, 3vw, 38px);
+    font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  }
+  .teaser-body {
+    margin-top: 12px;
+    color: var(--myriad-silver);
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
+  .teaser-foot {
+    margin-top: auto;
+    padding-top: 26px;
+  }
+  .teaser:hover .teaser-foot {
+    color: var(--myriad-white);
+  }
+
+  /* ---------- custom order steps ---------- */
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    border-top: 1px solid var(--hair);
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 12px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .step-mark {
+    width: 14px;
+    height: 1px;
+    margin-top: 0.72em;
+    background: var(--myriad-electric);
+  }
+  .steps p {
+    margin-top: 7px;
+    color: var(--myriad-silver);
+    font-size: 0.92rem;
+    line-height: 1.62;
+  }
+
+  /* ---------- closing statement ---------- */
+  .cta-final {
+    max-width: 940px;
+    margin-inline: auto;
+    text-align: center;
+    padding-block: clamp(8px, 2vw, 24px);
+  }
+  .cta-final .eyebrow {
+    justify-content: center;
+  }
+  .cta-title {
+    margin-top: 20px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.7rem, 6.8vw, 5.8rem);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+  }
+  .cta-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 34px;
+  }
+  /* Framer Venom host: plain link until the script swaps in the goo box. */
+  .fv-slot {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .fv-slot.is-live {
+    width: 360px;
+    height: 250px;
+    max-width: 100%;
+    margin: -85px -20px;
+    overflow: hidden;
+  }
+  .fv-slot.is-live .fv-fallback {
+    display: none;
+  }
+
+  /* ---------- hero details kept from the 3D stage ---------- */
+  .hero-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .hero-logo {
+    display: block;
+    width: clamp(58px, 8vw, 88px);
+    height: auto;
+    opacity: 0.86;
+    filter: brightness(0) drop-shadow(0 0 22px rgba(84, 122, 117, 0.3));
+  }
+  .portal-label {
+    position: absolute;
+    z-index: 6;
+    transform: translate(14px, -50%);
+    padding: 7px 12px;
+    border: 1px solid rgba(84, 122, 117, 0.5);
+    border-radius: 8px;
+    background: rgba(239, 231, 218, 0.94);
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--myriad-white);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .portal-label.on {
+    opacity: 1;
+  }
+
+  @media (max-width: 700px) {
+    .cat-preview {
+      grid-template-columns: 1fr;
+    }
+    .cat-preview-link:nth-child(odd),
+    .cat-preview-link:nth-child(even) {
+      padding-inline: 4px;
+      border-left: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cap-track {
+      animation: none !important;
+      transform: none !important;
+      flex-wrap: wrap;
+      width: auto;
+      padding-inline: clamp(22px, 5vw, 56px);
+      gap: 10px 0;
+    }
+    .cap-track span:nth-child(n + 7) {
+      display: none;
+    }
+    .cap-marquee {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+</style>

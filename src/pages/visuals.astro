@@ -1,0 +1,439 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+const base = import.meta.env.BASE_URL;
+---
+<Base
+  title="Visuals"
+  description="The live visual pieces built into the MYRIAD site: a particle mark, a plush tile and A Windy Day point cloud."
+>
+  <PageHero
+    eyebrow="Visuals"
+    variant="order"
+    title="Made to"
+    accent="move."
+    lede="Visual experiments built into this site. Each one is drawn in the browser, keeps a still fallback, and runs on ordinary hardware."
+    asideLabel="The pieces"
+  >
+    <Fragment slot="aside">
+      <ol class="hero-list">
+        <li><div><strong>Particle mark</strong><span>The MYRIAD mark, drawn as points</span></div></li>
+        <li><div><strong>Plush Tile</strong><span>A furred tile with the MYRIAD mark</span></div></li>
+        <li><div><strong>A Windy Day</strong><span>Wind and rain point cloud from the uploaded frames</span></div></li>
+      </ol>
+    </Fragment>
+  </PageHero>
+
+  <!-- 01 · hero-38-inspired light particle stage -->
+  <section class="vis-mark" aria-labelledby="mark-title">
+    <div class="vis-mark-inner">
+      <div class="vis-mark-top">
+        <p class="eyebrow">Particle mark</p>
+        <span class="mono">Live canvas</span>
+      </div>
+      <div
+        class="vis-mark-stage"
+        data-particle-mark
+        data-src={`${base}logo-mark.png`}
+        role="img"
+        aria-label="MYRIAD mark drawn as a field of particles that settle into the logo and scatter near the pointer"
+      >
+        <img class="vis-mark-fallback" src={`${base}logo-mark.png`} width="560" height="560" alt="" aria-hidden="true" />
+      </div>
+      <div class="vis-mark-copy">
+        <h2 id="mark-title">The mark,<br /><span class="serif">in pieces.</span></h2>
+        <p class="lede">
+          A field of points settles into the MYRIAD mark and drifts on a slow current. Press
+          or move your pointer across it and the points scatter, then pull back together.
+        </p>
+        <div class="vis-stats">
+          <div><strong>Drawn live</strong><span>in the browser</span></div>
+          <div><strong>Still fallback</strong><span>for reduced motion</span></div>
+          <div><strong>Built here</strong><span>no plug-ins</span></div>
+        </div>
+        <p class="hero-note">Built for this site. Nothing borrowed, nothing invented.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · Plush Tile -->
+  <section class="section hair-top" aria-labelledby="plush-title">
+    <div class="shell vis-piece">
+      <div class="vis-piece-copy" data-reveal>
+        <p class="eyebrow">Plush Tile</p>
+        <h2 class="h2" id="plush-title" style="margin-top:18px">
+          Soft edges.<br /><span class="metal serif">Sharp mark.</span>
+        </h2>
+        <p class="lede" style="margin-top:22px">
+          A cushion grown over with strands of fur, drawn with WebGL2. The original library drew
+          its own glyph; this one parts to show the MYRIAD mark.
+        </p>
+        <p class="hero-note">
+          Move the pointer over the tile to part the fur. Reduced motion and devices without
+          WebGL2 keep a still tile.
+        </p>
+        <a href={`${base}contact`} class="btn btn-ghost" style="margin-top:28px">Start a project</a>
+      </div>
+      <div class="vis-tile-shell" data-reveal style="--d:100ms">
+        <div
+          class="vis-tile"
+          data-plush
+          data-brand="logo"
+          data-logo-src={`${base}logo-mark.png`}
+          data-bg="#A8B5A0"
+          data-logo-color="#547A75"
+          aria-hidden="true"
+        >
+          <img class="vis-tile-fallback" src={`${base}logo-mark.png`} width="560" height="560" alt="" aria-hidden="true" />
+        </div>
+        <p class="mono vis-caption">Plush Tile · MYRIAD mark</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · A Windy Day -->
+  <section class="section hair-top" aria-labelledby="windy-title">
+    <div class="shell">
+      <div class="split" style="align-items:start">
+        <div data-reveal>
+          <p class="eyebrow">A Windy Day</p>
+          <h2 class="h2" id="windy-title" style="margin-top:18px">
+            Wind, rain<br /><span class="metal serif">and land.</span>
+          </h2>
+        </div>
+        <div data-reveal style="--d:100ms">
+          <p class="lede">
+            Rebuilt from the uploaded point-cloud frames: a land mask, rain, and a run of wind
+            frames played back as one scene.
+          </p>
+          <p class="hero-note">
+            The original sequence arrives as many separate frames. The browser gets one packed
+            file so it loads once and plays smooth.
+          </p>
+        </div>
+      </div>
+
+      <div class="windy-shell" data-reveal>
+        <div
+          class="windy-stage"
+          data-windy
+          data-src={`${base}visuals/windy.bin`}
+          role="img"
+          aria-label="Point-cloud scene of land, wind tracers and rain from the A Windy Day frame sequence"
+        >
+          <div class="windy-fallback" aria-hidden="true"><span>Loading A Windy Day…</span></div>
+        </div>
+        <div class="windy-bar">
+          <span class="mono">A Windy Day · wind and rain point cloud</span>
+          <button class="windy-toggle" type="button" data-windy-toggle hidden>Pause motion</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hair-top">
+    <div class="shell">
+      <div class="closing-band" data-reveal>
+        <p class="lede">
+          Want a piece like this built for your own site or product? Tell us what you have in
+          mind.
+        </p>
+        <a href={`${base}custom`} class="btn btn-primary">Start a project</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* 01 · light editorial particle stage, adapted from the hero-38 idea */
+  .vis-mark {
+    position: relative;
+    color: var(--myriad-ink);
+    background: var(--myriad-bone);
+    overflow: hidden;
+    padding-block: clamp(28px, 4vw, 44px) clamp(36px, 5vw, 60px);
+  }
+  .vis-mark-inner {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: clamp(22px, 5vw, 56px);
+  }
+  .vis-mark-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .vis-mark-top .eyebrow {
+    color: var(--myriad-teal-ink);
+  }
+  .vis-mark-top .eyebrow::before {
+    background: var(--myriad-red);
+  }
+  .vis-mark-top .mono {
+    color: var(--myriad-taupe-ink);
+  }
+  .vis-mark-stage {
+    position: relative;
+    height: clamp(270px, 52vw, 560px);
+    margin-top: clamp(10px, 2vw, 24px);
+    touch-action: pan-y;
+  }
+  .vis-mark-fallback {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 72%;
+    width: auto;
+    max-width: 86%;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    opacity: 0.14;
+    filter: brightness(0);
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+    user-select: none;
+  }
+  .vis-mark-stage.is-live .vis-mark-fallback {
+    opacity: 0;
+  }
+  .vis-mark-stage.is-live :global(canvas) {
+    opacity: 1;
+  }
+  .vis-mark-stage :global(canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    cursor: crosshair;
+  }
+  .vis-mark-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 72px);
+    align-items: start;
+    padding-top: clamp(16px, 2.4vw, 30px);
+    border-top: 1px solid var(--hair);
+  }
+  .vis-mark-copy h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.3rem, 5.6vw, 5rem);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    color: var(--myriad-ink);
+  }
+  .vis-mark-copy .serif {
+    color: var(--myriad-teal);
+  }
+  .vis-mark-copy .lede {
+    color: var(--myriad-taupe-ink);
+    max-width: 46ch;
+  }
+  .vis-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 26px;
+    border-top: 1px solid var(--hair);
+  }
+  .vis-stats div {
+    padding: 16px 14px 0 0;
+    min-width: 0;
+  }
+  .vis-stats div + div {
+    padding-left: 16px;
+    border-left: 1px solid var(--hair);
+  }
+  .vis-stats strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(0.98rem, 1.35vw, 1.16rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--myriad-ink);
+  }
+  .vis-stats span {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.76rem;
+    line-height: 1.35;
+    color: var(--myriad-taupe-ink);
+  }
+  .vis-mark-copy .hero-note {
+    margin-top: 18px;
+    color: var(--myriad-taupe-ink);
+    font-size: 0.8rem;
+  }
+
+  /* 02 · Plush Tile stage */
+  .vis-piece {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
+    gap: clamp(30px, 6vw, 88px);
+    align-items: center;
+  }
+  .vis-tile-shell {
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+  }
+  .vis-tile {
+    position: relative;
+    width: min(100%, 420px);
+    aspect-ratio: 1;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px solid var(--hair);
+    background: radial-gradient(circle at 50% 42%, #b9c4b1, #a8b5a0 74%);
+    touch-action: pan-y;
+    cursor: crosshair;
+  }
+  .vis-tile-fallback {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 46%;
+    height: auto;
+    transform: translate(-50%, -50%);
+    opacity: 0.34;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+    filter: brightness(0) drop-shadow(0 10px 24px rgba(41, 43, 41, 0.22));
+  }
+  .vis-tile canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+  }
+  .vis-tile:has(canvas) .vis-tile-fallback {
+    opacity: 0;
+  }
+  .vis-caption {
+    color: var(--myriad-silver);
+  }
+
+  /* 03 · A Windy Day stage */
+  .windy-shell {
+    margin-top: clamp(34px, 5vw, 56px);
+    border: 1px solid var(--hair);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--myriad-bone);
+  }
+  .windy-stage {
+    position: relative;
+    width: 100%;
+    height: clamp(320px, 52vw, 600px);
+    touch-action: pan-y;
+  }
+  .windy-stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .windy-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(ellipse 52% 32% at 50% 62%, rgba(168, 181, 160, 0.55), transparent 70%),
+      radial-gradient(ellipse 70% 26% at 38% 54%, rgba(84, 122, 117, 0.12), transparent 70%),
+      var(--myriad-bone);
+    color: var(--myriad-silver);
+    text-align: center;
+    padding: 20px;
+  }
+  .windy-stage.is-live .windy-fallback,
+  .windy-stage.no-webgl .windy-fallback span {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .windy-fallback span {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: opacity 0.5s ease;
+  }
+  .windy-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    border-top: 1px solid var(--hair);
+    background: rgba(255, 255, 255, 0.34);
+  }
+  .windy-toggle {
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--myriad-white);
+    border: 1px solid var(--hair-strong);
+    border-radius: 999px;
+    padding: 9px 16px;
+    background: transparent;
+    cursor: pointer;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+  .windy-toggle:hover {
+    border-color: var(--myriad-teal);
+    background: rgba(84, 122, 117, 0.1);
+  }
+  .windy-toggle:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .windy-toggle:focus-visible {
+    outline: 2px solid var(--myriad-electric);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 900px) {
+    .vis-mark-copy,
+    .vis-piece {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+    .vis-tile {
+      width: min(100%, 340px);
+    }
+  }
+  @media (max-width: 560px) {
+    .vis-mark-stage {
+      height: 300px;
+    }
+    .vis-stats strong {
+      font-size: 0.92rem;
+    }
+    .vis-stats span {
+      font-size: 0.68rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vis-mark-fallback,
+    .vis-tile-fallback {
+      opacity: 0.6;
+    }
+    .vis-tile-fallback {
+      opacity: 0.75;
+    }
+  }
+</style>
