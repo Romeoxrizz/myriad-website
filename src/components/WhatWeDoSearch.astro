@@ -1,0 +1,212 @@
+---
+import { offers, projects, services, ventures } from "../data/site";
+import { catalogue } from "../data/catalogue";
+
+const base = import.meta.env.BASE_URL;
+const items = [
+  ...services.map((item, i) => ({
+    title: item.title,
+    body: item.body,
+    kind: "services",
+    kindLabel: "Service",
+    href: `${base}services#service-${i + 1}`,
+  })),
+  ...offers.map((item) => ({
+    title: item.title,
+    body: item.blurb,
+    kind: "offers",
+    kindLabel: "What we build",
+    href: `${base}ventures#${item.slug}`,
+  })),
+  ...projects.map((item) => ({
+    title: item.name,
+    body: `${item.kind}. ${item.what}`,
+    kind: "work",
+    kindLabel: "Work",
+    href: `${base}work`,
+  })),
+  ...catalogue.map((item) => ({
+    title: item.title,
+    body: `${item.note} ${item.items.join(" ")}`,
+    kind: "catalogue",
+    kindLabel: "Catalogue",
+    href: `${base}ventures#cat-${item.slug}`,
+  })),
+  ...ventures.map((item) => ({
+    title: item.name,
+    body: `${item.kicker}. ${item.blurb} ${item.points.join(" ")}`,
+    kind: "ventures",
+    kindLabel: "Live venture",
+    href: item.url,
+    external: true,
+  })),
+];
+---
+<div class="shell search-root" data-filter-root>
+  <div class="search-heading" data-reveal>
+    <div>
+      <p class="eyebrow">Find your starting point</p>
+      <h2 class="h2" id="search-title" style="margin-top:18px">
+        Search what<br /><span class="metal serif">we do.</span>
+      </h2>
+    </div>
+    <p class="lede">
+      Search services, work, digital products and live ventures. Every result takes you straight
+      to the right page.
+    </p>
+  </div>
+
+  <label class="search-field" data-reveal style="--d:80ms">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>
+    <input
+      type="search"
+      id="site-search-input"
+      placeholder="Try “local AI agent” or “rare books”"
+      aria-label="Search services, work, and products"
+      data-filter-input
+    />
+    <span class="mono">Search</span>
+  </label>
+
+  <div class="search-chips" role="group" aria-label="Filter search results" data-reveal style="--d:120ms">
+    {[
+      ["all", "Everything"],
+      ["services", "Services"],
+      ["offers", "What we build"],
+      ["work", "Work"],
+      ["catalogue", "Catalogue"],
+      ["ventures", "Live ventures"],
+    ].map(([key, label]) => (
+      <button class:list={["search-chip", { on: key === "all" }]} type="button" data-filter-chip={key} aria-pressed={key === "all"}>
+        {label}
+      </button>
+    ))}
+  </div>
+
+  <div class="search-results" aria-live="polite" data-reveal style="--d:160ms">
+    {items.map((item) => (
+      <a
+        class="search-result"
+        href={item.href}
+        data-filter-item={item.kind}
+        data-filter-text={`${item.title} ${item.body}`}
+        target={"external" in item && item.external ? "_blank" : undefined}
+        rel={"external" in item && item.external ? "noopener noreferrer" : undefined}
+      >
+        <span class="search-result-copy">
+          <span class="mono search-result-kind">{item.kindLabel}</span>
+          <strong>{item.title}</strong>
+          <span class="search-result-body">{item.body}</span>
+        </span>
+        <span class="search-result-arrow" aria-hidden="true">↗</span>
+      </a>
+    ))}
+  </div>
+
+  <p class="search-empty" data-filter-empty hidden>
+    No matches. Try a broader phrase, or <a href={`${base}research`}>ask us to research it</a>.
+  </p>
+</div>
+
+<style>
+  .search-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
+    gap: clamp(24px, 6vw, 88px);
+    align-items: end;
+  }
+  .search-heading .lede { margin: 0 0 4px; }
+  #search-title { scroll-margin-top: 104px; }
+  .search-field {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 34px;
+    padding: 0 18px;
+    min-height: 62px;
+    border: 1px solid var(--hair-strong);
+    border-radius: 999px;
+    background: rgba(255,255,255,.42);
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  .search-field:focus-within {
+    border-color: var(--myriad-teal);
+    box-shadow: 0 0 0 4px rgba(84,122,117,.1);
+  }
+  .search-field svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--myriad-teal-ink);
+    stroke-width: 1.6;
+    flex: 0 0 auto;
+  }
+  .search-field input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--myriad-white);
+    font: inherit;
+  }
+  .search-field input::placeholder { color: var(--myriad-taupe-ink); opacity: .78; }
+  .search-field > span { color: var(--myriad-taupe-ink); }
+  .search-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 20px 0 12px;
+    scrollbar-width: thin;
+  }
+  .search-chip {
+    flex: 0 0 auto;
+    padding: 9px 14px;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--myriad-taupe-ink);
+    font: 500 .68rem var(--font-display);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .search-chip:hover, .search-chip.on {
+    border-color: var(--myriad-teal);
+    background: rgba(84,122,117,.08);
+    color: var(--myriad-teal-ink);
+  }
+  .search-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--hair);
+  }
+  .search-result {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    min-width: 0;
+    padding: 20px 18px 20px 4px;
+    border-bottom: 1px solid var(--hair);
+    color: var(--myriad-white);
+    transition: background .2s ease, padding .2s ease;
+  }
+  .search-result:nth-child(odd) { border-right: 1px solid var(--hair); }
+  .search-result:nth-child(even) { padding-left: 22px; }
+  .search-result:hover { background: rgba(255,255,255,.28); padding-top: 23px; padding-bottom: 17px; }
+  .search-result[hidden] { display: none; }
+  .search-result-copy { display: grid; gap: 6px; min-width: 0; }
+  .search-result-kind { color: var(--myriad-teal-ink); font-size: .62rem; text-transform: uppercase; }
+  .search-result-copy strong { font-size: 1rem; font-weight: 500; }
+  .search-result-body { max-width: 56ch; color: var(--myriad-taupe-ink); font-size: .84rem; line-height: 1.55; }
+  .search-result-arrow { flex: 0 0 auto; color: var(--myriad-teal-ink); }
+  .search-empty { padding: 24px 0; color: var(--myriad-taupe-ink); }
+  .search-empty a { color: var(--myriad-teal-ink); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 700px) {
+    .search-heading, .search-results { grid-template-columns: 1fr; }
+    .search-result:nth-child(odd) { border-right: 0; }
+    .search-result:nth-child(even) { padding-left: 4px; }
+    .search-field { min-height: 56px; padding-inline: 14px; }
+  }
+</style>

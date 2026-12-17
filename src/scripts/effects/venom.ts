@@ -221,13 +221,22 @@ export function initVenomButton(host: HTMLElement, options: VenomOptions = {}): 
   glCanvas.setAttribute("aria-hidden", "true");
   glCanvas.style.cssText =
     "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2";
-  const btn = document.createElement("button");
-  btn.type = options.submit ? "submit" : "button";
+  const btn = options.submit ? document.createElement("button") : document.createElement("a");
+  if (btn instanceof HTMLButtonElement) btn.type = "submit";
+  else {
+    btn.href = href;
+    if (options.target) {
+      btn.target = options.target;
+      if (options.target === "_blank") btn.rel = "noopener noreferrer";
+    }
+  }
   // Forms find their button by this marker, so a venomified submit button
   // keeps the same handle as the plain one it replaced.
   if (options.submit) btn.dataset.submit = "";
   btn.className = "venom-pill";
   btn.textContent = label;
+  btn.title = host.title || label;
+  btn.setAttribute("aria-label", label);
   // The label sits above both canvases, otherwise the goo paint hides the text.
   const pillCss = `position:relative;z-index:4;height:${btnH}px;padding:0 ${Math.round(btnH * 0.5625)}px;border-radius:9999px;border:0;margin:0;color:#efe7da;font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:13.6px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;line-height:1;white-space:nowrap;background:transparent;transform-origin:50% 50%;text-shadow:0 1px 0 rgba(0,0,0,.45),0 -0.5px 0 rgba(239,231,218,.2)`;
   // A circle has no room for one line, so the label wraps in the middle of it.
@@ -415,15 +424,8 @@ export function initVenomButton(host: HTMLElement, options: VenomOptions = {}): 
   btn.addEventListener("keydown", onKeyDown);
   btn.addEventListener("keyup", onKeyUp);
   btn.addEventListener("blur", onKeyUp);
-  btn.addEventListener("click", () => {
-    // A submit button must be left to the browser: it fires the form submit.
-    if (options.submit) return;
-    if (options.target === "_blank") {
-      window.open(href, "_blank", "noopener,noreferrer");
-    } else {
-      window.location.href = href;
-    }
-  });
+  // Non-submit pills are real anchors so browsers show their destination on
+  // hover and keep normal link behavior (open in new tab, copy link, etc.).
 
   let mode: "idle" | "seek" | "grow" | "hold" | "snap" = "idle";
   let violentSnap = false;

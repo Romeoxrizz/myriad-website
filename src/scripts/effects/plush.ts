@@ -646,6 +646,8 @@ export type PlushOptions = {
   background?: string;
   furColor?: string;
   scale?: number;
+  transparent?: boolean;
+  shape?: "tile" | "circle";
   /** "logo" paints the supplied mark in the fur instead of the four-colour glyph. */
   brand?: "glyph" | "logo";
   logoSrc?: string;
@@ -669,7 +671,7 @@ function startPlushTile(host: HTMLElement, options: PlushOptions, logo: HTMLImag
   const background = options.background ?? "#EFE7DA";
   const furColor = options.furColor ?? "#EFE7DA";
   const scaleOpt = options.scale ?? 95;
-  const radius = 33;
+  const radius = options.shape === "circle" ? 99.5 : 33;
   const puff = 5.7;
   const breeze = 2;
   const density = 5;
@@ -683,7 +685,7 @@ function startPlushTile(host: HTMLElement, options: PlushOptions, logo: HTMLImag
   host.appendChild(canvas);
 
   const ctx = canvas.getContext("webgl2", {
-    alpha: false,
+    alpha: options.transparent === true,
     antialias: false,
     depth: false,
     stencil: false,
@@ -1151,21 +1153,26 @@ function startPlushTile(host: HTMLElement, options: PlushOptions, logo: HTMLImag
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.disable(gl.BLEND);
 
-    project(0, 0, 0, tc);
-    project(0, -a, 0, tb);
-    const halfPx = a * 0.5 * Math.min(canvas.width, canvas.height);
-    gl.useProgram(bgProg);
-    U_BG.f2("uRes", canvas.width, canvas.height);
-    U_BG.f3("uBg", bgl0, bgl1, bgl2);
-    const wash = 0.006;
-    U_BG.f3("uWash", lin(fur[0]) * wash, lin(fur[1]) * wash, lin(fur[2]) * wash);
-    U_BG.f4("uTileBox", tc[0], tc[1], halfPx, halfPx);
-    U_BG.f4("uShadowP", tb[0], tb[1] - halfPx * 0.08, halfPx, halfPx * 0.16);
-    U_BG.f1("uGlow", 0.6);
-    U_BG.f1("uShadowK", 0.5);
-    U_BG.f1("uHorizon", (0.5 + (HORIZON * Math.min(canvas.width, canvas.height)) / (2 * canvas.height)) * canvas.height);
-    U_BG.f1("uFade", fade);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (options.transparent) {
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+    } else {
+      project(0, 0, 0, tc);
+      project(0, -a, 0, tb);
+      const halfPx = a * 0.5 * Math.min(canvas.width, canvas.height);
+      gl.useProgram(bgProg);
+      U_BG.f2("uRes", canvas.width, canvas.height);
+      U_BG.f3("uBg", bgl0, bgl1, bgl2);
+      const wash = 0.006;
+      U_BG.f3("uWash", lin(fur[0]) * wash, lin(fur[1]) * wash, lin(fur[2]) * wash);
+      U_BG.f4("uTileBox", tc[0], tc[1], halfPx, halfPx);
+      U_BG.f4("uShadowP", tb[0], tb[1] - halfPx * 0.08, halfPx, halfPx * 0.16);
+      U_BG.f1("uGlow", 0.6);
+      U_BG.f1("uShadowK", 0.5);
+      U_BG.f1("uHorizon", (0.5 + (HORIZON * Math.min(canvas.width, canvas.height)) / (2 * canvas.height)) * canvas.height);
+      U_BG.f1("uFade", fade);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
 
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
