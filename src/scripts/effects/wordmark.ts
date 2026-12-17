@@ -477,7 +477,14 @@ export function initWordmark(host: HTMLElement, options: WordmarkOptions = {}): 
     target.x = 0.5 + (x - 0.5) * pointerResponse;
     target.y = 0.5 + (y - 0.5) * pointerResponse;
   };
+  const onLeave = () => {
+    hasPointer = false;
+    target.x = -0.5;
+    eased.x = -0.5;
+    sweepClock = RESNAP;
+  };
   host.addEventListener("pointermove", onMove);
+  host.addEventListener("pointerleave", onLeave);
 
   let raf = 0;
   let last = 0;
@@ -619,6 +626,7 @@ export function initWordmark(host: HTMLElement, options: WordmarkOptions = {}): 
       cancelAnimationFrame(raf);
       ro.disconnect();
       host.removeEventListener("pointermove", onMove);
+      host.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVis);
     },
     { once: true },
