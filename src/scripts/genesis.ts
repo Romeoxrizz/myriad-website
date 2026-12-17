@@ -11,6 +11,7 @@ type Portal = {
   group: THREE.Group;
   slug: string;
   label: string;
+  href: string;
   ring: THREE.Mesh;
   disc: THREE.Mesh;
   glow: THREE.Sprite;
@@ -270,12 +271,12 @@ export function initGenesis() {
   // ---------- portal system ----------
   const portals: Portal[] = [];
   const portalData = [
-    { slug: "websites", label: "Websites", color: "#547A75" },
-    { slug: "web-apps", label: "Web apps", color: "#292B29" },
-    { slug: "3d-motion", label: "3D & motion", color: "#547A75" },
-    { slug: "ai-tools", label: "AI tools", color: "#6F6559" },
-    { slug: "brand", label: "Brand", color: "#292B29" },
-    { slug: "products", label: "Products", color: "#547A75" },
+    { slug: "websites", label: "Websites", href: "services", color: "#547A75" },
+    { slug: "web-apps", label: "Web apps", href: "ventures#web-apps", color: "#292B29" },
+    { slug: "3d-motion", label: "3D & motion", href: "visuals", color: "#547A75" },
+    { slug: "ai-tools", label: "AI tools", href: "research", color: "#6F6559" },
+    { slug: "brand", label: "Brand", href: "work", color: "#292B29" },
+    { slug: "products", label: "Products", href: "contact", color: "#547A75" },
   ];
 
   const discGeo = new THREE.CircleGeometry(1.15, 48);
@@ -329,6 +330,7 @@ export function initGenesis() {
       group,
       slug: data.slug,
       label: data.label,
+      href: data.href,
       ring,
       disc,
       glow,
@@ -430,7 +432,7 @@ export function initGenesis() {
       if (label && labelText) {
         label.classList.toggle("on", !!found);
         if (found) {
-          labelText.textContent = found.label;
+          labelText.textContent = `Explore ${found.label} ↗`;
           label.dataset.slug = found.slug;
         }
       }
@@ -448,7 +450,7 @@ export function initGenesis() {
   });
 
   canvas.addEventListener("click", () => {
-    if (hovered) window.location.href = `${import.meta.env.BASE_URL}ventures#${hovered.slug}`;
+    if (hovered) window.location.href = `${import.meta.env.BASE_URL}${hovered.href}`;
   });
 
   // ---------- render ----------

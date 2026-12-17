@@ -6,7 +6,6 @@ import Emblem from "../components/Emblem.astro";
 import ServiceGlyph from "../components/ServiceGlyph.astro";
 import Ventures from "../components/Ventures.astro";
 import WhatWeDoSearch from "../components/WhatWeDoSearch.astro";
-import ResearchRequest from "../components/ResearchRequest.astro";
 
 const base = import.meta.env.BASE_URL;
 const heroWords = ["Every problem has a solution. That's what we provide."];
@@ -59,6 +58,14 @@ const marqueeItems = services.map((s) => s.title);
         <span class="chapter-pill" data-chapter>The Universe</span>
         <span class="chapter-pill" data-chapter>The Descent</span>
       </div>
+      <nav class="sr-only" aria-label="Explore the MYRIAD orbs">
+        <a href={`${base}services`}>Websites</a>
+        <a href={`${base}ventures#web-apps`}>Web apps</a>
+        <a href={`${base}visuals`}>3D and motion</a>
+        <a href={`${base}research`}>AI tools</a>
+        <a href={`${base}work`}>Brand</a>
+        <a href={`${base}contact`}>Contact about digital products</a>
+      </nav>
       <div class="progress-rail" aria-hidden="true"><i data-progress></i></div>
     </div>
   </section>
@@ -147,9 +154,6 @@ const marqueeItems = services.map((s) => s.title);
   <section class="section hair-top" aria-labelledby="search-title">
     <WhatWeDoSearch />
   </section>
-
-  <!-- ============ RESEARCH REQUEST ============ -->
-  <ResearchRequest />
 
   <!-- ============ VENTURES ============ -->
   <section class="section hair-top" aria-labelledby="one-venture">
