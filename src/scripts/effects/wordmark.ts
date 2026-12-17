@@ -20,7 +20,7 @@ const DAMP_REF = 20;
 const LABEL_MAX = 0.6;
 const DOT_DIAMETER = 4 / 440;
 const DOT_PITCH = 12 / 440;
-const COARSE_POINTER_RESPONSE = 0.55;
+const REDUCED_POINTER_RESPONSE = 0.3;
 
 const VERT = `
 attribute vec2 aPos;
@@ -443,9 +443,10 @@ export function initWordmark(host: HTMLElement, options: WordmarkOptions = {}): 
   let hasPointer = false;
   let sweepClock = 0;
   let driftT = 0;
-  const pointerResponse = window.matchMedia("(pointer: coarse)").matches
-    ? COARSE_POINTER_RESPONSE
-    : 1;
+  const limitedPointer =
+    window.matchMedia("(pointer: coarse)").matches ||
+    window.matchMedia("(max-width: 760px)").matches;
+  const pointerResponse = limitedPointer ? REDUCED_POINTER_RESPONSE : 1;
 
   function snap(x: number, y: number, cw: number, ch: number) {
     const cx = Math.floor(x / cw);
