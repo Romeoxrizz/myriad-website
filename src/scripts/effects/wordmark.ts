@@ -13,14 +13,13 @@ const DRIFT_X = 0.08;
 const DRIFT_Y = 0.04;
 const DRIFT_RATE = 1.3;
 const DRIFT_RATE_Y = 1.3 * 1.3;
-const SWEEP_RATE = 0.5;
+const SWEEP_RATE = 0.28;
 const SWEEP_BAND = 0.28;
 const RESNAP = 0.2;
 const DAMP_REF = 20;
-const LABEL_MAX = 0.6;
+const LABEL_MAX = 0.3;
 const DOT_DIAMETER = 4 / 440;
 const DOT_PITCH = 12 / 440;
-const REDUCED_POINTER_RESPONSE = 0.3;
 
 const VERT = `
 attribute vec2 aPos;
@@ -302,8 +301,8 @@ export function initWordmark(host: HTMLElement, options: WordmarkOptions = {}): 
   const textColor = options.textColor ?? "#292b29";
   const shade = options.shade ?? "#6f6559";
   const accentRGBA = parseColor(options.accent ?? "rgba(84, 122, 117, 0.36)", [0.329, 0.478, 0.459, 0.36]);
-  const handleSize = options.handleSize ?? 96;
-  const handleSpread = options.handleSpread ?? 27;
+  const handleSize = options.handleSize ?? 64;
+  const handleSpread = options.handleSpread ?? 16;
   const labelColor = `rgb(${Math.round(accentRGBA[0] * 255)}, ${Math.round(accentRGBA[1] * 255)}, ${Math.round(accentRGBA[2] * 255)})`;
 
   const canvas = document.createElement("canvas");
@@ -446,7 +445,8 @@ export function initWordmark(host: HTMLElement, options: WordmarkOptions = {}): 
   const limitedPointer =
     window.matchMedia("(pointer: coarse)").matches ||
     window.matchMedia("(max-width: 760px)").matches;
-  const pointerResponse = limitedPointer ? REDUCED_POINTER_RESPONSE : 1;
+  const pointerResponse = limitedPointer ? 0.25 : 0.45;
+  const sweepRange = limitedPointer ? 0.16 : 0.28;
 
   function snap(x: number, y: number, cw: number, ch: number) {
     const cx = Math.floor(x / cw);
@@ -515,11 +515,11 @@ export function initWordmark(host: HTMLElement, options: WordmarkOptions = {}): 
 
     if (!hasPointer) {
       const band = (atlasRatioH * Math.max(8, drawFontPx())) / boxH;
-      target.x += dt * SWEEP_RATE;
+      target.x += dt * (limitedPointer ? 0.18 : SWEEP_RATE);
       target.y = (1 - band) / 2 + SWEEP_BAND * band;
-      if (target.x > 1.5) {
-        target.x = -0.5;
-        eased.x = -0.5;
+      if (target.x > 0.5 + sweepRange) {
+        target.x = 0.5 - sweepRange;
+        eased.x = target.x;
       }
       sweepClock += dt;
       if (sweepClock >= RESNAP) {
@@ -572,7 +572,7 @@ export function initWordmark(host: HTMLElement, options: WordmarkOptions = {}): 
     const px = Math.max(8, drawFontPx());
     gl.uniform2f(uni.atlas, atlasRatioW * px, atlasRatioH * px);
     gl.uniform2f(uni.ptr, eased.x, eased.y);
-    gl.uniform1f(uni.reach, Math.max(1, boxW * 0.3) / boxW);
+    gl.uniform1f(uni.reach, Math.max(1, boxW * 0.16) / boxW);
     gl.uniform3f(uni.text, tc[0], tc[1], tc[2]);
     gl.uniform3f(uni.shade, sc[0], sc[1], sc[2]);
     gl.uniform4f(uni.accent, accentRGBA[0], accentRGBA[1], accentRGBA[2], accentRGBA[3]);
