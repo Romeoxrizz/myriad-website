@@ -20,7 +20,9 @@ const marqueeItems = services.map((s) => s.title);
         <div style="display:grid;justify-items:center;gap:22px;max-width:900px">
           <img class="hero-logo" src={`${base}logo-mark.png`} width="96" height="96" alt="" aria-hidden="true" />
           <h1 class="sr-only">MYRIAD — Everything digital. One venture.</h1>
-          <div class="hero-mark" data-wordmark data-text="MYRIAD" aria-hidden="true"></div>
+          <a class="hero-mark-link" href={base} title="MYRIAD home" aria-label="MYRIAD home">
+            <div class="hero-mark" data-wordmark data-text="MYRIAD" aria-hidden="true"></div>
+          </a>
           <p
             class="hero-sub"
             data-text-rotator
@@ -43,6 +45,7 @@ const marqueeItems = services.map((s) => s.title);
               data-height="132"
               data-label="Start a project"
               data-href={`${base}custom`}
+              title="Start a project"
             ></div>
             <a href={`${base}services`} class="btn btn-ghost">See what we do</a>
           </div>
@@ -83,6 +86,21 @@ const marqueeItems = services.map((s) => s.title);
           <h2 class="h2" id="everything-digital" style="margin-top:18px">
             One catalogue.<br /><span class="metal serif">Every kind of info.</span>
           </h2>
+          <div
+            class="home-fur-logo"
+            data-plush
+            data-brand="logo"
+            data-logo-src={`${base}logo-mark.png`}
+            data-logo-color="#547A75"
+            data-fur="#EFE7DA"
+            data-transparent="true"
+            data-shape="circle"
+            data-scale="92"
+            role="img"
+            aria-label="Fluffy MYRIAD logo"
+          >
+            <img class="home-fur-logo-fallback" src={`${base}logo-mark.png`} width="180" height="180" alt="" />
+          </div>
         </div>
         <div data-reveal style="--d:100ms">
           <p class="lede">
@@ -94,23 +112,6 @@ const marqueeItems = services.map((s) => s.title);
           <div class="row-actions">
             <a href={`${base}custom`} class="btn btn-primary">Ask for a pack</a>
             <a href={`${base}ventures`} class="btn btn-ghost">Browse the full catalogue</a>
-            <a class="home-plush-button" href={`${base}contact`} aria-label="Contact MYRIAD">
-              <span
-                class="home-plush-button-art"
-                data-plush
-                data-brand="logo"
-                data-logo-src={`${base}logo-mark.png`}
-                data-logo-color="#547A75"
-                data-fur="#EFE7DA"
-                data-transparent="true"
-                data-shape="circle"
-                data-scale="52"
-                aria-hidden="true"
-              >
-                <img class="home-plush-button-fallback" src={`${base}logo-mark.png`} width="128" height="128" alt="" />
-              </span>
-              <span class="home-plush-button-label mono">Contact</span>
-            </a>
           </div>
         </div>
       </div>
@@ -520,33 +521,19 @@ const marqueeItems = services.map((s) => s.title);
     }
   }
 
-  /* ---------- compact fluffy contact button ---------- */
-  .home-plush-button {
-    display: inline-grid;
-    justify-items: center;
-    gap: 3px;
-    width: 72px;
-    flex: 0 0 auto;
-    color: var(--myriad-teal-ink);
-    text-align: center;
-  }
-  .home-plush-button-art {
+  /* ---------- fur logo beside the catalogue heading ---------- */
+  .home-fur-logo {
     position: relative;
     display: block;
-    width: 64px;
-    height: 64px;
+    width: clamp(112px, 13vw, 156px);
+    height: clamp(112px, 13vw, 156px);
+    margin-top: 16px;
     border-radius: 50%;
     overflow: hidden;
     background: transparent;
-    transition: transform .3s cubic-bezier(.22,1,.36,1), filter .3s ease;
+    filter: drop-shadow(0 12px 22px rgba(84,122,117,.12));
   }
-  .home-plush-button:hover .home-plush-button-art,
-  .home-plush-button:focus-visible .home-plush-button-art {
-    transform: scale(1.06);
-    filter: drop-shadow(0 7px 12px rgba(84,122,117,.24));
-  }
-  .home-plush-button:focus-visible { outline: 2px solid var(--myriad-teal-ink); outline-offset: 5px; border-radius: 999px; }
-  .home-plush-button-art canvas {
+  .home-fur-logo canvas {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -554,27 +541,23 @@ const marqueeItems = services.map((s) => s.title);
     display: block;
     border-radius: 50%;
   }
-  .home-plush-button-fallback {
+  .home-fur-logo-fallback {
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 50%;
+    width: 62%;
     height: auto;
     transform: translate(-50%, -50%);
-    opacity: .8;
+    opacity: .42;
     transition: opacity 0.6s ease;
     pointer-events: none;
-    filter: brightness(0);
+    filter: brightness(0) drop-shadow(0 8px 12px rgba(41,43,41,.18));
   }
-  .home-plush-button-art:has(canvas) .home-plush-button-fallback {
+  .home-fur-logo:has(canvas) .home-fur-logo-fallback {
     opacity: 0;
   }
-  .home-plush-button-label {
-    font-size: .58rem;
-    letter-spacing: .16em;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .home-plush-button-art { transition: none; }
+  @media (max-width: 900px) {
+    .home-fur-logo { width: 112px; height: 112px; }
   }
 
   /* ---------- capability ticker ---------- */

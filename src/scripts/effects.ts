@@ -127,9 +127,12 @@ export function initEffects() {
     // No goo animation for reduced motion: swap the stage for a plain button.
     venomSlots.forEach((el) => {
       const a = document.createElement("a");
+      const label = el.dataset.label ?? "Start a project";
       a.className = "btn btn-primary";
       a.href = el.dataset.href ?? `${import.meta.env.BASE_URL}custom`;
-      a.textContent = el.dataset.label ?? "Start a project";
+      a.textContent = label;
+      a.title = el.title || label;
+      a.setAttribute("aria-label", label);
       el.replaceWith(a);
     });
   } else if (fine) {
@@ -234,6 +237,7 @@ function venomifyOne(el: HTMLElement, initVenomButton: VenomInit) {
   slot.className = isHeader ? "venom-slot venom-inline venom-clip" : "venom-slot venom-inline";
   slot.style.width = `${mw + padX * 2}px`;
   slot.style.height = `${mh + padY * 2 + 24}px`;
+  slot.title = el.title || label;
   slot.style.margin = margin;
   slot.style.marginTop = `calc(${marginTopOf(margin)} - ${padY}px)`;
   slot.style.marginBottom = `calc(${marginBottomOf(margin)} - ${padY}px)`;

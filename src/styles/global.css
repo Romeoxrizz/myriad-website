@@ -576,6 +576,20 @@ a {
   overflow: hidden;
   pointer-events: auto;
 }
+.hero-mark-link {
+  display: block;
+  color: inherit;
+  border-radius: 8px;
+  transition: filter .25s ease, transform .25s ease;
+}
+.hero-mark-link:hover {
+  filter: drop-shadow(0 0 16px rgba(84,122,117,.22));
+  transform: translateY(-1px);
+}
+.hero-mark-link:focus-visible {
+  outline: 2px solid var(--myriad-teal-ink);
+  outline-offset: 4px;
+}
 .hero-mark::before {
   content: attr(data-text);
   position: absolute;
