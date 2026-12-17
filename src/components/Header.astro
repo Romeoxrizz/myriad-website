@@ -32,10 +32,10 @@ const isActive = (href: string) =>
     </nav>
 
     <div class="header-cta">
-      <a href={`${import.meta.env.BASE_URL}custom`} class="btn btn-primary">Start a project</a>
+      <a href={`${import.meta.env.BASE_URL}custom`} class="btn btn-primary header-project-cta">Start a project</a>
     </div>
 
-    <a href={`${import.meta.env.BASE_URL}custom`} class="btn btn-primary header-mobile-cta">Start a project</a>
+    <a href={`${import.meta.env.BASE_URL}custom`} class="btn btn-primary header-mobile-cta header-project-cta">Start a project</a>
 
     <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
       <span></span><span></span>
@@ -129,6 +129,35 @@ const isActive = (href: string) =>
   .header-mobile-cta {
     display: none;
   }
+  .header-project-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 999px;
+    box-shadow: 0 5px 16px rgba(41, 43, 41, 0.12);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  }
+  .header-project-cta::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -45% auto -45% -35%;
+    width: 28%;
+    transform: rotate(18deg) translateX(-230%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .header-project-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 24px rgba(41, 43, 41, 0.2), 0 0 0 4px rgba(84, 122, 117, 0.1);
+  }
+  .header-project-cta:hover::after {
+    transform: rotate(18deg) translateX(650%);
+  }
+  .header-project-cta:focus-visible {
+    outline: 2px solid var(--myriad-teal-ink);
+    outline-offset: 4px;
+  }
   .menu-toggle {
     display: none;
     width: 44px;
@@ -218,6 +247,12 @@ const isActive = (href: string) =>
   @media (max-width: 360px) {
     .header-mobile-cta {
       display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .header-project-cta,
+    .header-project-cta::after {
+      transition: none;
     }
   }
 </style>

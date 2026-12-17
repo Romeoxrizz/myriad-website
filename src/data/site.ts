@@ -240,6 +240,6 @@ export const ventures: VentureLink[] = [
       "Discover, qualify and manage business leads from real public sources — maps, knowledge bases, regulatory filings and trade directories — with a source link behind every record.",
     points: ["OpenStreetMap and Wikidata", "SEC EDGAR public filings", "Source-attributed lists and CSV export"],
     url: "https://myriadlead.pages.dev/",
-    note: "Built and maintained by Udit Vashisht",
+    note: "Built by Udit Vashisht",
   },
 ];
