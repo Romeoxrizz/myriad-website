@@ -20,6 +20,7 @@ const DAMP_REF = 20;
 const LABEL_MAX = 0.6;
 const DOT_DIAMETER = 4 / 440;
 const DOT_PITCH = 12 / 440;
+const COARSE_POINTER_RESPONSE = 0.55;
 
 const VERT = `
 attribute vec2 aPos;
@@ -442,6 +443,9 @@ export function initWordmark(host: HTMLElement, options: WordmarkOptions = {}): 
   let hasPointer = false;
   let sweepClock = 0;
   let driftT = 0;
+  const pointerResponse = window.matchMedia("(pointer: coarse)").matches
+    ? COARSE_POINTER_RESPONSE
+    : 1;
 
   function snap(x: number, y: number, cw: number, ch: number) {
     const cx = Math.floor(x / cw);
@@ -465,8 +469,12 @@ export function initWordmark(host: HTMLElement, options: WordmarkOptions = {}): 
     hasPointer = true;
     const r = host.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0) return;
-    target.x = (e.clientX - r.left) / r.width;
-    target.y = 1 - (e.clientY - r.top) / r.height;
+    const x = (e.clientX - r.left) / r.width;
+    const y = 1 - (e.clientY - r.top) / r.height;
+    // Touch pointers can jump across the screen as the page scrolls. Keep the
+    // shine and handle rig responsive, but soften its travel around the center.
+    target.x = 0.5 + (x - 0.5) * pointerResponse;
+    target.y = 0.5 + (y - 0.5) * pointerResponse;
   };
   host.addEventListener("pointermove", onMove);
 
