@@ -53,11 +53,6 @@ const marqueeItems = services.map((s) => s.title);
         <span id="portal-label-text">Open</span>
       </div>
 
-      <div class="stage-chapters" aria-hidden="true">
-        <span class="chapter-pill on" data-chapter>Genesis</span>
-        <span class="chapter-pill" data-chapter>The Universe</span>
-        <span class="chapter-pill" data-chapter>The Descent</span>
-      </div>
       <nav class="sr-only" aria-label="Explore the MYRIAD orbs">
         <a href={`${base}services`}>Websites</a>
         <a href={`${base}ventures#web-apps`}>Web apps</a>
@@ -65,6 +60,7 @@ const marqueeItems = services.map((s) => s.title);
         <a href={`${base}research`}>AI tools</a>
         <a href={`${base}work`}>Brand</a>
         <a href={`${base}contact`}>Contact about digital products</a>
+        <a href={`${base}contact`}>Contact from the central orb</a>
       </nav>
       <div class="progress-rail" aria-hidden="true"><i data-progress></i></div>
     </div>
@@ -98,6 +94,23 @@ const marqueeItems = services.map((s) => s.title);
           <div class="row-actions">
             <a href={`${base}custom`} class="btn btn-primary">Ask for a pack</a>
             <a href={`${base}ventures`} class="btn btn-ghost">Browse the full catalogue</a>
+            <a class="home-plush-button" href={`${base}contact`} aria-label="Contact MYRIAD">
+              <span
+                class="home-plush-button-art"
+                data-plush
+                data-brand="logo"
+                data-logo-src={`${base}logo-mark.png`}
+                data-logo-color="#547A75"
+                data-fur="#EFE7DA"
+                data-transparent="true"
+                data-shape="circle"
+                data-scale="52"
+                aria-hidden="true"
+              >
+                <img class="home-plush-button-fallback" src={`${base}logo-mark.png`} width="128" height="128" alt="" />
+              </span>
+              <span class="home-plush-button-label mono">Contact</span>
+            </a>
           </div>
         </div>
       </div>
@@ -289,40 +302,6 @@ const marqueeItems = services.map((s) => s.title);
     </div>
   </section>
 
-  <!-- ============ VISUALS BAND ============ -->
-  <section class="section hair-top" aria-labelledby="visuals-title">
-    <div class="shell">
-      <div class="home-plush">
-        <div data-reveal>
-          <p class="eyebrow">Visuals</p>
-          <h2 class="h2" id="visuals-title" style="margin-top:18px">
-            Made to move.<br /><span class="metal serif">Also yours to try.</span>
-          </h2>
-          <p class="lede" style="margin-top:22px">
-            Visual pieces built into this site: a particle mark, a plush tile with the MYRIAD
-            mark, and A Windy Day point cloud. No plug-ins, and a still version for reduced motion.
-          </p>
-          <div class="row-actions">
-            <a href={`${base}visuals`} class="btn btn-primary">See the visuals</a>
-          </div>
-        </div>
-        <div class="home-plush-art" data-reveal style="--d:120ms">
-          <div
-            class="home-plush-tile"
-            data-plush
-            data-brand="logo"
-            data-logo-src={`${base}logo-mark.png`}
-            data-bg="#A8B5A0"
-            data-logo-color="#547A75"
-            aria-hidden="true"
-          >
-            <img class="home-plush-fallback" src={`${base}logo-mark.png`} width="560" height="560" alt="" aria-hidden="true" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ CONTACT CTA ============ -->
   <section class="section hair-top" aria-labelledby="contact-title">
     <div class="shell">
@@ -353,6 +332,7 @@ const marqueeItems = services.map((s) => s.title);
 <style>
   .row-actions {
     display: flex;
+    align-items: center;
     gap: 12px;
     flex-wrap: wrap;
     margin-top: 28px;
@@ -540,60 +520,61 @@ const marqueeItems = services.map((s) => s.title);
     }
   }
 
-  /* ---------- home visuals band ---------- */
-  .home-plush {
-    display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-    gap: clamp(28px, 6vw, 88px);
-    align-items: center;
-  }
-  .home-plush-art {
-    display: grid;
+  /* ---------- compact fluffy contact button ---------- */
+  .home-plush-button {
+    display: inline-grid;
     justify-items: center;
+    gap: 3px;
+    width: 72px;
+    flex: 0 0 auto;
+    color: var(--myriad-teal-ink);
+    text-align: center;
   }
-  .home-plush-tile {
+  .home-plush-button-art {
     position: relative;
-    width: min(100%, 360px);
-    aspect-ratio: 1;
-    border-radius: 22px;
+    display: block;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
     overflow: hidden;
-    border: 1px solid var(--hair);
-    background: radial-gradient(circle at 50% 42%, #b9c4b1, #a8b5a0 74%);
-    touch-action: pan-y;
-    cursor: crosshair;
+    background: transparent;
+    transition: transform .3s cubic-bezier(.22,1,.36,1), filter .3s ease;
   }
-  .home-plush-fallback {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 46%;
-    height: auto;
-    transform: translate(-50%, -50%);
-    opacity: 0.34;
-    transition: opacity 0.6s ease;
-    pointer-events: none;
-    filter: brightness(0) drop-shadow(0 10px 24px rgba(41, 43, 41, 0.22));
+  .home-plush-button:hover .home-plush-button-art,
+  .home-plush-button:focus-visible .home-plush-button-art {
+    transform: scale(1.06);
+    filter: drop-shadow(0 7px 12px rgba(84,122,117,.24));
   }
-  .home-plush-tile canvas {
+  .home-plush-button:focus-visible { outline: 2px solid var(--myriad-teal-ink); outline-offset: 5px; border-radius: 999px; }
+  .home-plush-button-art canvas {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     display: block;
-    opacity: 0;
-    transition: opacity 0.7s ease;
+    border-radius: 50%;
   }
-  .home-plush-tile:has(canvas) .home-plush-fallback {
+  .home-plush-button-fallback {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 50%;
+    height: auto;
+    transform: translate(-50%, -50%);
+    opacity: .8;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+    filter: brightness(0);
+  }
+  .home-plush-button-art:has(canvas) .home-plush-button-fallback {
     opacity: 0;
   }
-  @media (max-width: 900px) {
-    .home-plush {
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-    .home-plush-tile {
-      width: min(100%, 300px);
-    }
+  .home-plush-button-label {
+    font-size: .58rem;
+    letter-spacing: .16em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-plush-button-art { transition: none; }
   }
 
   /* ---------- capability ticker ---------- */
@@ -819,7 +800,7 @@ const marqueeItems = services.map((s) => s.title);
     transform: translate(14px, -50%);
     padding: 7px 12px;
     border: 1px solid rgba(84, 122, 117, 0.5);
-    border-radius: 8px;
+    border-radius: 999px;
     background: rgba(239, 231, 218, 0.94);
     font-family: var(--font-display);
     font-size: 0.66rem;

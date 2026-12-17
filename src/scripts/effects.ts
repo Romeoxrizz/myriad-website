@@ -78,6 +78,8 @@ export function initEffects() {
           ...(el.dataset.fur ? { furColor: el.dataset.fur } : {}),
           ...(el.dataset.bg ? { background: el.dataset.bg } : {}),
           ...(scale > 0 ? { scale } : {}),
+          ...(el.dataset.transparent === "true" ? { transparent: true } : {}),
+          ...(el.dataset.shape === "circle" ? { shape: "circle" as const } : {}),
         };
         m.initPlushTile(el, options);
       };

@@ -20,6 +20,7 @@ type Portal = {
   baseY: number;
   baseX: number;
 };
+type PortalLink = Pick<Portal, "slug" | "label" | "href">;
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 const seg = (p: number, a: number, b: number) => clamp((p - a) / (b - a), 0, 1);
@@ -225,6 +226,7 @@ export function initGenesis() {
       uniforms: coreUniforms,
     }),
   );
+  core.userData.slug = "contact";
   scene.add(core);
 
   const coreShell = new THREE.Mesh(
@@ -236,6 +238,7 @@ export function initGenesis() {
       opacity: 0.34,
     }),
   );
+  coreShell.userData.slug = "contact";
   scene.add(coreShell);
 
   const halo = new THREE.Sprite(
@@ -400,28 +403,28 @@ export function initGenesis() {
 
   // ---------- DOM hooks ----------
   const copy = document.getElementById("hero-copy");
-  const pills = Array.from(document.querySelectorAll<HTMLElement>("[data-chapter]"));
   const rail = document.querySelector<HTMLElement>("[data-progress]");
   const label = document.getElementById("portal-label");
   const labelText = document.getElementById("portal-label-text");
 
   let progress = 0;
-  let hovered: Portal | null = null;
+  const coreTarget: PortalLink = { slug: "contact", label: "Contact", href: "contact" };
+  let hovered: PortalLink | null = null;
   const pointer = new THREE.Vector2(-10, -10);
   const raycaster = new THREE.Raycaster();
 
   const pick = () => {
     if (!portals.length) return null;
     raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObjects(portals.map((p) => p.group), true);
+    const hits = raycaster.intersectObjects([...portals.map((p) => p.group), core, coreShell], true);
     if (!hits.length) return null;
     let obj: THREE.Object3D | null = hits[0].object;
     while (obj && !obj.userData.slug) obj = obj.parent;
     const slug = obj?.userData.slug as string | undefined;
-    return portals.find((p) => p.slug === slug) ?? null;
+    return portals.find((p) => p.slug === slug) ?? (slug === coreTarget.slug ? coreTarget : null);
   };
 
-  canvas.addEventListener("pointermove", (e) => {
+  const updatePointerTarget = (e: MouseEvent) => {
     const r = canvas.getBoundingClientRect();
     pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
     pointer.y = -((e.clientY - r.top) / r.height) * 2 + 1;
@@ -441,7 +444,9 @@ export function initGenesis() {
       label.style.left = `${e.clientX - canvas.getBoundingClientRect().left}px`;
       label.style.top = `${e.clientY - canvas.getBoundingClientRect().top}px`;
     }
-  });
+  };
+  canvas.addEventListener("pointermove", updatePointerTarget);
+  canvas.addEventListener("pointerdown", updatePointerTarget);
 
   canvas.addEventListener("pointerleave", () => {
     hovered = null;
@@ -449,7 +454,8 @@ export function initGenesis() {
     label?.classList.remove("on");
   });
 
-  canvas.addEventListener("click", () => {
+  canvas.addEventListener("click", (e) => {
+    updatePointerTarget(e);
     if (hovered) window.location.href = `${import.meta.env.BASE_URL}${hovered.href}`;
   });
 
@@ -480,12 +486,13 @@ export function initGenesis() {
 
     // core reacts: it opens on the descent and settles after
     const open = seg(u, 0.6, 0.95);
-    core.scale.setScalar(1 + open * 0.35);
-    coreShell.scale.setScalar(1 + open * 0.5);
+    const coreHover = hovered === coreTarget ? 1 : 0;
+    core.scale.setScalar(1 + open * 0.35 + coreHover * 0.06);
+    coreShell.scale.setScalar(1 + open * 0.5 + coreHover * 0.07);
     coreShell.rotation.y += 0.0015;
     coreShell.rotation.x += 0.0008;
-    halo.material.opacity = 0.55 + open * 0.45;
-    halo.scale.setScalar(9 - open * 2.4);
+    halo.material.opacity = 0.55 + open * 0.3 + coreHover * 0.15;
+    halo.scale.setScalar(9 - open * 2.4 + coreHover * 0.8);
 
     // portals appear with the universe chapter
     const portalFade = seg(u, 0.24, 0.52);
@@ -528,8 +535,6 @@ export function initGenesis() {
       copy.style.filter = `blur(${(1 - fade) * 4}px)`;
     }
     if (rail) rail.style.width = `${(progress * 100).toFixed(1)}%`;
-    const activeIndex = u < 0.3 ? 0 : u < 0.62 ? 1 : 2;
-    pills.forEach((pill, i) => pill.classList.toggle("on", i === activeIndex));
   }
 
   function scrollProgress() {

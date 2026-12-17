@@ -11,6 +11,12 @@ const reduceMotion = () =>
 
 /** Smooth scrolling plus the small interaction layer used on every page. */
 export function initSite() {
+  if (window.location.hash === "#search-title") {
+    requestAnimationFrame(() => {
+      document.getElementById("site-search-input")?.focus({ preventScroll: true });
+    });
+  }
+
   // ---- smooth scroll (desktop pointer only; phones keep native scroll) ----
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (!reduceMotion() && finePointer) {
