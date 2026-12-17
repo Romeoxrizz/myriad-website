@@ -279,7 +279,6 @@ export function initGenesis() {
     { slug: "3d-motion", label: "3D & motion", href: "visuals", color: "#547A75" },
     { slug: "ai-tools", label: "AI tools", href: "research", color: "#6F6559" },
     { slug: "brand", label: "Brand", href: "work", color: "#292B29" },
-    { slug: "products", label: "Products", href: "contact", color: "#547A75" },
   ];
 
   const discGeo = new THREE.CircleGeometry(1.15, 48);
