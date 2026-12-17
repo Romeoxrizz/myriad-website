@@ -173,6 +173,21 @@ a {
   gap: clamp(28px, 6vw, 88px);
   align-items: start;
 }
+/* Keep editorial two-column sections readable on tablets and phones. Without
+   this shared breakpoint, short viewports squeeze both text blocks into narrow
+   columns and make paragraphs appear as a vertical stack at the left edge. */
+@media (max-width: 760px) {
+  .split,
+  .two-col {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(22px, 6vw, 36px);
+    align-items: start;
+  }
+  .split > *,
+  .two-col > * {
+    min-width: 0;
+  }
+}
 /* Hairline index grid: no cards, shared 1px rules, quiet hover. */
 .line-grid {
   display: grid;
@@ -526,6 +541,8 @@ a {
 }
 /* A soft Bone halo keeps the hero copy clear of the 3D scene behind it. */
 .hero-copy > div {
+  width: min(900px, 100%);
+  min-width: 0;
   padding: clamp(16px, 3vw, 34px);
   border-radius: 36px;
   background: radial-gradient(62% 68% at 50% 50%, rgba(239, 231, 218, 0.76), rgba(239, 231, 218, 0) 100%);
@@ -679,10 +696,16 @@ html.has-lightning-cursor .btn {
 
 /* compact hero on small phones: everything must fit above the chapter pills */
 @media (max-width: 600px) {
+  .hero-copy {
+    padding: 12px 16px 84px;
+  }
   .hero-copy > div {
-    gap: 13px !important;
+    gap: 11px !important;
+    padding: 8px 4px;
+    border-radius: 24px;
   }
   .hero-copy .lede {
+    max-width: 34ch;
     font-size: 0.94rem;
     line-height: 1.55;
   }
@@ -694,6 +717,7 @@ html.has-lightning-cursor .btn {
   }
   .hero-sub {
     letter-spacing: 0.12em;
+    max-width: 34ch;
   }
   /* three 90px pills + gaps exceed a 320px viewport: shrink or wrap, never clip */
   .stage-chapters {
@@ -965,6 +989,12 @@ option {
 @media (max-width: 600px) {
   .venom-round {
     width: 200px;
+  }
+  .venom-round-fallback {
+    width: auto;
+    min-width: min(208px, 72vw);
+    min-height: 48px;
+    aspect-ratio: auto;
   }
 }
 /* the header stage is clipped so the canvas can never cover the page below */

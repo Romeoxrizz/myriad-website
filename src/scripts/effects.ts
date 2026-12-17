@@ -121,11 +121,13 @@ export function initEffects() {
 
   // ---- goo buttons ([data-venom] stages and every .btn) ----
   const venomSlots = Array.from(document.querySelectorAll<HTMLElement>("[data-venom]"));
-  if (reduce) {
-    // No goo animation for reduced motion: swap the stage for a plain button.
+  if (reduce || !fine) {
+    // Touch devices do not get the WebGL goo layer; reduced-motion users keep
+    // the same simple fallback. Never leave an empty venom slot on the page.
     venomSlots.forEach((el) => {
       const a = document.createElement("a");
-      a.className = "btn btn-primary";
+      a.className = "btn btn-primary venom-static";
+      if (el.classList.contains("venom-round")) a.classList.add("venom-round-fallback");
       a.href = el.dataset.href ?? `${import.meta.env.BASE_URL}custom`;
       a.textContent = el.dataset.label ?? "Start a project";
       el.replaceWith(a);
