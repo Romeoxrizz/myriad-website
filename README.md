@@ -74,7 +74,7 @@ variables above. The workflow passes them to the build. Without a Web3Forms key 
 forms prepare the message and let the visitor open their mail app or copy it, and
 never claim a message was sent.
 
-## Effects
+## Effect
 
 - `src/scripts/genesis.ts`: three.js orb, particles and portals on the home hero.
 - `src/scripts/effects/wordmark.ts`: WebGL MYRIAD wordmark.
