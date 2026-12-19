@@ -542,33 +542,20 @@ export function initGenesis() {
 
   let rafId = 0;
   let visible = true;
-  let lastFrame = 0;
-  let slowFrames = 0;
-  const initialRatio = renderer.getPixelRatio();
-  let renderRatio = initialRatio;
   const io = new IntersectionObserver((entries) => {
     visible = entries[0]?.isIntersecting ?? true;
   });
   io.observe(stage);
 
-  function loop(now: number) {
+  document.addEventListener("visibilitychange", () => {
+    visible = !document.hidden;
+  });
+
+  function loop() {
     rafId = requestAnimationFrame(loop);
-    if (!visible || document.hidden) {
-      lastFrame = 0;
-      return;
-    }
-    const elapsed = lastFrame ? (now - lastFrame) / 1000 : 1 / 60;
-    lastFrame = now;
-    // Reduce the pixel workload on devices that cannot sustain the target rate.
-    slowFrames = elapsed > 1 / 24 && elapsed < 0.25 ? slowFrames + 1 : 0;
-    if (slowFrames >= 12 && renderRatio > 0.75) {
-      renderRatio = Math.max(0.75, renderRatio * 0.85);
-      renderer.setPixelRatio(renderRatio);
-      particleUniforms.uPixelRatio.value = renderRatio;
-      slowFrames = 0;
-    }
+    if (!visible) return;
     progress = scrollProgress();
-    time += Math.min(elapsed, 0.1);
+    time += 1 / 60;
     updateUniforms(time);
     render();
     syncDom();
@@ -589,7 +576,7 @@ export function initGenesis() {
     window.addEventListener("scroll", staticFrame, { passive: true });
     staticFrame();
   } else {
-    rafId = requestAnimationFrame(loop);
+    loop();
   }
 
   // fallback if WebGL context is lost

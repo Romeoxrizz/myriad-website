@@ -95,13 +95,13 @@ const isActive = (href: string) =>
   }
   .nav-desktop {
     display: flex;
-    gap: clamp(12px, 1vw, 16px);
+    gap: clamp(14px, 1.7vw, 22px);
   }
   .nav-link {
     font-family: var(--font-display);
-    font-size: 0.875rem;
+    font-size: 0.64rem;
     font-weight: 500;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
     color: rgba(41, 43, 41, 0.68);
     padding: 6px 0;
@@ -134,7 +134,7 @@ const isActive = (href: string) =>
     isolation: isolate;
     overflow: hidden;
     border-radius: 999px;
-    box-shadow: 0 5px 16px var(--teal-shadow);
+    box-shadow: 0 5px 16px rgba(41, 43, 41, 0.12);
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
   }
   .header-project-cta::after {
@@ -149,7 +149,7 @@ const isActive = (href: string) =>
   }
   .header-project-cta:hover {
     transform: translateY(-2px);
-    box-shadow: 0 9px 24px var(--teal-shadow), 0 0 0 4px rgba(84, 122, 117, 0.1);
+    box-shadow: 0 9px 24px rgba(41, 43, 41, 0.2), 0 0 0 4px rgba(84, 122, 117, 0.1);
   }
   .header-project-cta:hover::after {
     transform: rotate(18deg) translateX(650%);
@@ -187,18 +187,7 @@ const isActive = (href: string) =>
   .mobile-menu {
     display: none;
   }
-  @media (max-width: 1180px) {
-    .header-inner {
-      gap: 10px;
-      padding-inline: clamp(14px, 4vw, 32px);
-    }
-    .brand {
-      gap: 7px;
-    }
-    .brand-word {
-      letter-spacing: 0.18em;
-      padding-left: 0;
-    }
+  @media (max-width: 1040px) {
     .nav-desktop,
     .header-cta {
       display: none;
@@ -211,8 +200,8 @@ const isActive = (href: string) =>
     .header-mobile-cta {
       display: inline-flex;
       margin-left: auto;
-      padding: 10px 12px;
-      font-size: 0.875rem;
+      padding: 10px 14px;
+      font-size: 0.64rem;
       letter-spacing: 0.1em;
       white-space: nowrap;
     }
@@ -253,11 +242,6 @@ const isActive = (href: string) =>
     .mobile-cta {
       align-self: flex-start;
       margin-top: 20px;
-    }
-  }
-  @media (max-width: 350px) {
-    .brand-word {
-      display: none;
     }
   }
   @media (max-width: 360px) {
