@@ -5,6 +5,7 @@ import { catalogue } from "../data/catalogue";
 import Emblem from "../components/Emblem.astro";
 import ServiceGlyph from "../components/ServiceGlyph.astro";
 import Ventures from "../components/Ventures.astro";
+import GitHubEcosystem from "../components/GitHubEcosystem.astro";
 import WhatWeDoSearch from "../components/WhatWeDoSearch.astro";
 
 const base = import.meta.env.BASE_URL;
@@ -217,6 +218,8 @@ const marqueeItems = services.map((s) => s.title);
       </p>
     </div>
   </section>
+
+  <GitHubEcosystem />
 
   <!-- ============ CUSTOM ORDER ============ -->
   <section class="section hair-top" aria-labelledby="custom-order">

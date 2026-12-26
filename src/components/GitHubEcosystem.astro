@@ -1,0 +1,217 @@
+---
+import { ventures } from "../data/site";
+---
+
+<section class="section hair-top ecosystem-section" aria-labelledby="ecosystem-title">
+  <div class="shell">
+    <div class="split ecosystem-intro">
+      <div data-reveal>
+        <p class="eyebrow">Our ecosystem</p>
+        <h2 class="h2" id="ecosystem-title" style="margin-top:18px">
+          More than<br /><span class="metal serif">one kind of work.</span>
+        </h2>
+      </div>
+      <p class="lede section-lead" data-reveal style="--d:100ms">
+        Every problem has a solution. MYRIAD builds across digital work, research, products and
+        experiments. These live projects are one part of a much wider ecosystem.
+      </p>
+    </div>
+
+    <div
+      class="ecosystem-panel"
+      data-github-ecosystem
+      data-profile-endpoint="https://api.github.com/users/Romeoxrizz"
+      data-organization-endpoint="https://api.github.com/orgs/Myriad-official/repos?per_page=100"
+      data-reveal
+    >
+      <div class="ecosystem-profile">
+        <div class="ecosystem-person">
+          <img
+            class="ecosystem-avatar"
+            src={`${import.meta.env.BASE_URL}logo-mark.png`}
+            width="72"
+            height="72"
+            alt=""
+            data-github-avatar
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="ecosystem-person-copy">
+            <p class="ecosystem-name" data-github-name>Udit Vashisht</p>
+            <a class="ecosystem-handle" data-github-profile-link href="https://github.com/Romeoxrizz" target="_blank" rel="noopener noreferrer">@Romeoxrizz ↗</a>
+            <p class="ecosystem-bio" data-github-bio>Building useful things across the MYRIAD ecosystem.</p>
+          </div>
+        </div>
+        <dl class="ecosystem-stats" aria-label="GitHub profile statistics">
+          <div><dt>Organization repositories</dt><dd data-github-org-stat>—</dd></div>
+          <div><dt>Followers</dt><dd data-github-followers>—</dd></div>
+          <div><dt>Following</dt><dd data-github-following>—</dd></div>
+        </dl>
+      </div>
+
+      <p class="ecosystem-status" data-github-status role="status" aria-live="polite">Loading live GitHub data…</p>
+
+      <div class="ecosystem-subhead">
+        <div>
+          <p class="mono ecosystem-overline">Made to be used</p>
+          <h3 class="ecosystem-heading">Featured products</h3>
+        </div>
+        <a class="ecosystem-text-link" href="https://github.com/Myriad-official" data-github-org-link target="_blank" rel="noopener noreferrer">
+          Myriad Official on GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="ecosystem-products">
+        {ventures.map((product) => (
+          <a class="ecosystem-product" href={product.url} target="_blank" rel="noopener noreferrer">
+            <span class="mono ecosystem-overline">{product.kicker}</span>
+            <span class="ecosystem-product-name">{product.name}</span>
+            <span class="ecosystem-product-copy">{product.blurb}</span>
+            <span class="ecosystem-product-visit">Visit the live product <i aria-hidden="true">↗</i></span>
+          </a>
+        ))}
+      </div>
+
+      <div class="ecosystem-subhead ecosystem-repo-head">
+        <div>
+          <p class="mono ecosystem-overline">Open source and experiments</p>
+          <h3 class="ecosystem-heading">Projects in motion</h3>
+        </div>
+        <span class="ecosystem-org-count">Myriad Official</span>
+      </div>
+
+      <ol class="ecosystem-recent" data-github-recent aria-label="Recently updated repositories"></ol>
+      <div class="ecosystem-repo-grid" data-github-repos-grid aria-live="polite"></div>
+
+      <div class="ecosystem-org-foot">
+        <span class="mono ecosystem-overline">MYRIAD OFFICIAL · PUBLIC REPOSITORIES</span>
+        <a class="ecosystem-text-link" href="https://github.com/Myriad-official" data-github-org-link-bottom target="_blank" rel="noopener noreferrer">
+          Explore the organization <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="ecosystem-org-status" data-github-org-status role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initGitHubEcosystem } from "../scripts/github-ecosystem";
+
+  document.querySelectorAll<HTMLElement>("[data-github-ecosystem]").forEach(initGitHubEcosystem);
+</script>
+
+<style is:global>
+  .ecosystem-intro { margin-bottom: clamp(32px, 5vw, 58px); }
+  .ecosystem-panel {
+    min-width: 0;
+    padding: clamp(22px, 4vw, 48px);
+    border: 1px solid rgba(41, 43, 41, 0.9);
+    border-radius: 20px;
+    color: var(--myriad-bone);
+    background:
+      radial-gradient(720px 380px at 100% 0%, rgba(84, 122, 117, 0.24), transparent 68%),
+      radial-gradient(520px 300px at 0% 100%, rgba(168, 181, 160, 0.1), transparent 72%),
+      var(--myriad-ink);
+    box-shadow: 0 22px 70px rgba(41, 43, 41, 0.12);
+  }
+  .ecosystem-profile {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 28px;
+    align-items: center;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(239, 231, 218, 0.18);
+  }
+  .ecosystem-person { display: flex; min-width: 0; align-items: center; gap: 18px; }
+  .ecosystem-avatar {
+    flex: 0 0 auto;
+    width: 72px;
+    height: 72px;
+    border: 1px solid rgba(168, 181, 160, 0.45);
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--myriad-bone);
+  }
+  .ecosystem-person-copy { min-width: 0; }
+  .ecosystem-name { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.2; }
+  .ecosystem-handle { display: inline-block; margin-top: 5px; color: #a8c4b7; font: 500 0.82rem var(--font-body); }
+  .ecosystem-bio { margin-top: 10px; max-width: 54ch; color: rgba(239, 231, 218, 0.72); font-size: 0.88rem; line-height: 1.55; }
+  .ecosystem-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; }
+  .ecosystem-stats div { min-width: 0; }
+  .ecosystem-stats dt { color: rgba(239, 231, 218, 0.72); font: 500 0.66rem var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; }
+  .ecosystem-stats dd { margin: 8px 0 0; font: 500 clamp(1.25rem, 2.2vw, 1.8rem) var(--font-display); font-variant-numeric: tabular-nums; }
+  .ecosystem-status { min-height: 18px; margin-top: 14px; color: rgba(239, 231, 218, 0.58); font-size: 0.72rem; }
+  .ecosystem-status:empty { display: none; }
+  .ecosystem-subhead { display: flex; justify-content: space-between; align-items: end; gap: 22px; margin-top: clamp(30px, 4vw, 46px); }
+  .ecosystem-overline { color: #a8c4b7; font-size: 0.68rem; letter-spacing: 0.16em; }
+  .ecosystem-heading { margin-top: 8px; font-size: clamp(1.45rem, 2.5vw, 2rem); letter-spacing: -0.035em; }
+  .ecosystem-text-link { display: inline-flex; align-items: center; gap: 8px; color: #c7d8ce; font: 500 0.68rem var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.25s ease; }
+  .ecosystem-text-link:hover { color: #fff; }
+  .ecosystem-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .ecosystem-product {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: clamp(18px, 2.5vw, 26px);
+    border: 1px solid rgba(239, 231, 218, 0.16);
+    border-radius: 12px;
+    background: rgba(239, 231, 218, 0.045);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease;
+  }
+  .ecosystem-product:hover { transform: translateY(-2px); border-color: rgba(168, 181, 160, 0.52); background: rgba(239, 231, 218, 0.075); }
+  .ecosystem-product-name { margin-top: 12px; font: 500 clamp(1.05rem, 1.7vw, 1.35rem) var(--font-display); }
+  .ecosystem-product-copy { margin-top: 8px; max-width: 58ch; color: rgba(239, 231, 218, 0.7); font-size: 0.88rem; line-height: 1.58; }
+  .ecosystem-product-visit { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; color: #a8c4b7; font: 500 0.68rem var(--font-display); letter-spacing: 0.13em; text-transform: uppercase; }
+  .ecosystem-product-visit i { font-style: normal; transition: transform 0.25s ease; }
+  .ecosystem-product:hover .ecosystem-product-visit i { transform: translate(3px, -3px); }
+  .ecosystem-repo-head { margin-top: clamp(34px, 5vw, 58px); padding-top: clamp(28px, 4vw, 42px); border-top: 1px solid rgba(239, 231, 218, 0.18); }
+  .ecosystem-org-count { color: rgba(239, 231, 218, 0.62); font-size: 0.72rem; text-align: right; }
+  .ecosystem-recent { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 18px 0 0; padding: 0; border: 1px solid rgba(239, 231, 218, 0.14); border-radius: 10px; overflow: hidden; list-style: none; background: rgba(239, 231, 218, 0.14); }
+  .ecosystem-recent:empty { display: none; }
+  .ecosystem-recent li { min-width: 0; padding: 14px 16px; background: #303632; }
+  .ecosystem-recent a { display: block; overflow: hidden; color: var(--myriad-bone); font: 500 0.78rem var(--font-display); text-overflow: ellipsis; white-space: nowrap; }
+  .ecosystem-recent time { display: block; margin-top: 5px; color: rgba(239, 231, 218, 0.58); font-size: 0.68rem; }
+  .ecosystem-repo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 18px; border: 1px solid rgba(239, 231, 218, 0.14); border-radius: 12px; overflow: hidden; background: rgba(239, 231, 218, 0.14); }
+  .ecosystem-repo {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: clamp(18px, 2.4vw, 25px);
+    background: #303632;
+    transition: background 0.28s ease;
+  }
+  .ecosystem-repo:hover { background: #37403b; }
+  .ecosystem-repo-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+  .ecosystem-repo-owner { color: #a8c4b7; font-size: 0.64rem; letter-spacing: 0.13em; text-transform: uppercase; }
+  .ecosystem-repo-name { display: inline-block; max-width: 100%; margin-top: 8px; overflow-wrap: anywhere; color: var(--myriad-bone); font: 500 1.06rem var(--font-display); letter-spacing: -0.02em; }
+  .ecosystem-repo-name:hover { color: #c7d8ce; }
+  .ecosystem-featured { flex: 0 0 auto; padding: 4px 7px; border: 1px solid rgba(168, 181, 160, 0.42); border-radius: 999px; color: #c7d8ce; font: 500 0.62rem var(--font-display); letter-spacing: 0.11em; text-transform: uppercase; }
+  .ecosystem-repo-description { min-height: 3.1em; margin-top: 12px; color: rgba(239, 231, 218, 0.78); font-size: 0.88rem; line-height: 1.58; }
+  .ecosystem-repo-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 18px; color: rgba(239, 231, 218, 0.72); font-size: 0.72rem; }
+  .ecosystem-repo-meta span { display: inline-flex; align-items: center; gap: 5px; }
+  .ecosystem-repo-meta b { color: var(--myriad-bone); font-weight: 500; }
+  .ecosystem-org-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(239, 231, 218, 0.14); }
+  .ecosystem-org-status { margin-top: 12px; color: rgba(239, 231, 218, 0.62); font-size: 0.72rem; }
+  .ecosystem-org-status:empty { display: none; }
+  @media (max-width: 760px) {
+    .ecosystem-profile { grid-template-columns: 1fr; gap: 22px; }
+    .ecosystem-stats { padding-left: 0; }
+    .ecosystem-repo-grid { grid-template-columns: 1fr; }
+    .ecosystem-repo-description { min-height: 0; }
+  }
+  @media (max-width: 560px) {
+    .ecosystem-panel { border-radius: 14px; }
+    .ecosystem-person { align-items: flex-start; gap: 13px; }
+    .ecosystem-avatar { width: 56px; height: 56px; }
+    .ecosystem-stats { gap: 8px; }
+    .ecosystem-stats dt { max-width: 11ch; font-size: 0.62rem; line-height: 1.4; }
+    .ecosystem-subhead { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .ecosystem-products { grid-template-columns: 1fr; }
+    .ecosystem-recent { grid-template-columns: 1fr; }
+    .ecosystem-recent li { padding: 12px 14px; }
+    .ecosystem-org-foot { align-items: flex-start; flex-direction: column; }
+    .ecosystem-org-count { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ecosystem-product, .ecosystem-repo, .ecosystem-text-link, .ecosystem-product-visit i { transition: none; }
+  }
+</style>
