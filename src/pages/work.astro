@@ -33,6 +33,9 @@ const base = import.meta.env.BASE_URL;
         ))}
       </ol>
       <p class="hero-note">Open source · local first · no invented clients</p>
+      <a class="hero-org-link" href="https://github.com/Myriad-official" target="_blank" rel="noopener noreferrer">
+        Myriad Official on GitHub <span aria-hidden="true">↗</span>
+      </a>
     </Fragment>
   </PageHero>
 
@@ -210,6 +213,21 @@ const base = import.meta.env.BASE_URL;
     flex-wrap: wrap;
     margin-top: 24px;
   }
+  .hero-org-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    justify-self: start;
+    padding-bottom: 4px;
+    border-bottom: 1px solid currentColor;
+    color: var(--myriad-electric);
+    font: 500 0.7rem var(--font-display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+  }
+  .hero-org-link:hover { color: var(--myriad-taupe-ink); }
   .work-disclaimer {
     margin-top: clamp(30px, 4vw, 46px);
     padding-left: 20px;

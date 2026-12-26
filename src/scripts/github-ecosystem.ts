@@ -1,13 +1,3 @@
-type GitHubProfile = {
-  login?: string;
-  name?: string | null;
-  avatar_url?: string;
-  bio?: string | null;
-  followers?: number;
-  following?: number;
-  html_url?: string;
-};
-
 type GitHubRepo = {
   name: string;
   description?: string | null;
@@ -19,14 +9,12 @@ type GitHubRepo = {
   owner?: { login?: string };
 };
 
-type EcosystemData = {
-  profile: GitHubProfile | null;
+type CachedData = {
   organization: GitHubRepo[] | null;
+  savedAt: number;
 };
 
-type CachedData = EcosystemData & { savedAt: number };
-
-const CACHE_KEY = "myriad.github.ecosystem.org-only.v2";
+const CACHE_KEY = "myriad.github.ecosystem.org-only.v3";
 const CACHE_TTL = 15 * 60 * 1000;
 const FEATURED = [
   "myriad-accesscheck",
@@ -77,11 +65,6 @@ function element<T extends HTMLElement>(root: HTMLElement, selector: string): T 
   return root.querySelector<T>(selector);
 }
 
-function setText(root: HTMLElement, selector: string, value: string): void {
-  const target = element<HTMLElement>(root, selector);
-  if (target) target.textContent = value;
-}
-
 function formatCount(value: number | undefined): string {
   return new Intl.NumberFormat().format(Number.isFinite(value) ? value! : 0);
 }
@@ -100,35 +83,6 @@ function safeGitHubUrl(value: string | undefined): string | null {
     return url.protocol === "https:" && url.hostname === "github.com" ? url.href : null;
   } catch {
     return null;
-  }
-}
-
-function updateProfile(root: HTMLElement, profile: GitHubProfile | null): void {
-  if (!profile) return;
-  const name = profile.name?.trim() || profile.login || "GitHub profile";
-  setText(root, "[data-github-name]", name);
-  setText(root, "[data-github-bio]", profile.bio?.trim() || "Building useful things across the MYRIAD ecosystem.");
-  setText(root, "[data-github-followers]", formatCount(profile.followers));
-  setText(root, "[data-github-following]", formatCount(profile.following));
-
-  const profileLink = element<HTMLAnchorElement>(root, "[data-github-profile-link]");
-  const profileUrl = safeGitHubUrl(profile.html_url);
-  if (profileLink && profileUrl) {
-    profileLink.href = profileUrl;
-    profileLink.textContent = `@${profile.login || "Romeoxrizz"} ↗`;
-  }
-
-  const avatar = element<HTMLImageElement>(root, "[data-github-avatar]");
-  if (avatar && profile.avatar_url) {
-    try {
-      const imageUrl = new URL(profile.avatar_url);
-      if (imageUrl.protocol === "https:" && imageUrl.hostname === "avatars.githubusercontent.com") {
-        avatar.src = imageUrl.href;
-        avatar.alt = `GitHub avatar for ${name}`;
-      }
-    } catch {
-      // Keep the local MYRIAD mark as a graceful avatar fallback.
-    }
   }
 }
 
@@ -267,56 +221,39 @@ function updateOrganization(root: HTMLElement, organization: GitHubRepo[] | null
 }
 
 export function initGitHubEcosystem(root: HTMLElement): void {
-  const profileEndpoint = root.dataset.profileEndpoint;
   const organizationEndpoint = root.dataset.organizationEndpoint;
-  if (!profileEndpoint || !organizationEndpoint) return;
+  if (!organizationEndpoint) return;
 
   const cached = cachedData();
   const cachedFresh = cached !== null && Date.now() - cached.savedAt < CACHE_TTL;
-  let data: EcosystemData = cached
-    ? { profile: cached.profile, organization: cached.organization }
-    : { profile: null, organization: null };
+  let data: CachedData = cached ?? { organization: null, savedAt: 0 };
   const render = (organizationUnavailable = false) => {
-    updateProfile(root, data.profile);
     updateRepositories(root, data.organization);
     updateOrganization(root, data.organization, organizationUnavailable);
   };
 
   if (cached) render();
   const status = element<HTMLElement>(root, "[data-github-status]");
-  const cacheComplete = cached?.profile !== null && cached?.organization !== null;
+  const cacheComplete = cached?.organization !== null && cached?.organization !== undefined;
   if (cachedFresh && cacheComplete) {
     if (status) status.textContent = "Live public data · cached for fifteen minutes to respect GitHub's rate limit.";
     return;
   }
   if (status) status.textContent = cached ? "Refreshing live GitHub data…" : "Loading live GitHub data…";
 
-  void Promise.allSettled([
-    fetchJson<GitHubProfile>(profileEndpoint),
-    fetchJson<GitHubRepo[]>(organizationEndpoint),
-  ]).then((results) => {
-    const [profileResult, orgResult] = results;
-    const profileFailed = profileResult.status === "rejected";
-    const orgFailed = orgResult.status === "rejected";
-    if (profileResult.status === "fulfilled") data.profile = profileResult.value;
-    if (orgResult.status === "fulfilled") data.organization = orgResult.value;
-    const anyFresh = !profileFailed || !orgFailed;
-    if (anyFresh) saveData({ ...data, savedAt: Date.now() });
-    render(orgFailed);
-
-    if (status) {
-      const allFailed = profileFailed && orgFailed;
-      status.textContent = allFailed
-        ? cached
-          ? "GitHub could not be reached. Showing the last saved public data."
-          : "GitHub data is unavailable right now. Product links and direct profile links are still available."
-        : profileFailed || orgFailed
-          ? "Some GitHub data could not refresh. Available and saved data is shown below."
-          : "Live public data · profile and organization projects were just refreshed.";
-    }
-  }).catch(() => {
-    if (status) status.textContent = cached
-      ? "GitHub could not be reached. Showing the last saved public data."
-      : "GitHub data is unavailable right now. Product links and direct profile links are still available.";
-  });
+  void fetchJson<GitHubRepo[]>(organizationEndpoint)
+    .then((organization) => {
+      data.organization = organization;
+      saveData({ ...data, savedAt: Date.now() });
+      render(false);
+      if (status) status.textContent = "Live public data · Myriad Official repositories were just refreshed.";
+    })
+    .catch(() => {
+      render(true);
+      if (status) {
+        status.textContent = cached
+          ? "GitHub could not be reached. Showing the last saved organization list."
+          : "GitHub data is unavailable right now. The Myriad Official link is still available.";
+      }
+    });
 }

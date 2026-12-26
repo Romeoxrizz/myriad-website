@@ -20,7 +20,6 @@ import { ventures } from "../data/site";
     <div
       class="ecosystem-panel"
       data-github-ecosystem
-      data-profile-endpoint="https://api.github.com/users/Romeoxrizz"
       data-organization-endpoint="https://api.github.com/orgs/Myriad-official/repos?per_page=100"
       data-reveal
     >
@@ -32,20 +31,18 @@ import { ventures } from "../data/site";
             width="72"
             height="72"
             alt=""
-            data-github-avatar
+            aria-hidden="true"
             loading="lazy"
             decoding="async"
           />
           <div class="ecosystem-person-copy">
-            <p class="ecosystem-name" data-github-name>Udit Vashisht</p>
-            <a class="ecosystem-handle" data-github-profile-link href="https://github.com/Romeoxrizz" target="_blank" rel="noopener noreferrer">@Romeoxrizz ↗</a>
-            <p class="ecosystem-bio" data-github-bio>Building useful things across the MYRIAD ecosystem.</p>
+            <p class="ecosystem-name">Myriad Official</p>
+            <a class="ecosystem-handle" href="https://github.com/Myriad-official" target="_blank" rel="noopener noreferrer">@Myriad-official ↗</a>
+            <p class="ecosystem-bio">Public repositories from the MYRIAD organization — products, tools and experiments.</p>
           </div>
         </div>
-        <dl class="ecosystem-stats" aria-label="GitHub profile statistics">
-          <div><dt>Organization repositories</dt><dd data-github-org-stat>—</dd></div>
-          <div><dt>Followers</dt><dd data-github-followers>—</dd></div>
-          <div><dt>Following</dt><dd data-github-following>—</dd></div>
+        <dl class="ecosystem-stats" aria-label="Myriad Official repository statistics">
+          <div><dt>Public repositories</dt><dd data-github-org-stat>—</dd></div>
         </dl>
       </div>
 

@@ -140,8 +140,7 @@ export function initParticleMark(host: HTMLElement): void {
       const sampled = sampleMark(img, 5000);
       if (sampled.nx.length < 20) return;
       const mCount = sampled.nx.length;
-      const orbitCount = 240;
-      const total = mCount + orbitCount;
+      const total = mCount;
 
       const canvas = document.createElement("canvas");
       canvas.setAttribute("aria-hidden", "true");
@@ -193,12 +192,6 @@ export function initParticleMark(host: HTMLElement): void {
       const size = new Float32Array(mCount);
       const tone = new Float32Array(mCount);
       const alpha = new Float32Array(mCount);
-      const orbitPhase = new Float32Array(orbitCount);
-      const orbitScale = new Float32Array(orbitCount);
-      const orbitSpeed = new Float32Array(orbitCount);
-      const orbitSize = new Float32Array(orbitCount);
-      const orbitTone = new Float32Array(orbitCount);
-      const orbitAlpha = new Float32Array(orbitCount);
       for (let i = 0; i < mCount; i++) {
         px[i] = nx[i];
         py[i] = ny[i];
@@ -210,15 +203,6 @@ export function initParticleMark(host: HTMLElement): void {
         tone[i] = rand() < 0.18 ? 1 : 0;
         alpha[i] = 0.8 + rand() * 0.18;
       }
-      for (let i = 0; i < orbitCount; i++) {
-        orbitPhase[i] = (i / orbitCount) * Math.PI * 2 + (rand() - 0.5) * 0.34;
-        orbitScale[i] = 0.92 + rand() * 0.08;
-        orbitSpeed[i] = 0.12 + rand() * 0.08;
-        orbitSize[i] = 0.95 + rand() * 0.55;
-        orbitTone[i] = rand() < 0.16 ? 0.8 : 0.05;
-        orbitAlpha[i] = 0.68 + rand() * 0.24;
-      }
-
       const buf = new Float32Array(total * 5);
 
       let cssW = Math.max(1, host.clientWidth);
@@ -366,18 +350,6 @@ export function initParticleMark(host: HTMLElement): void {
           buf[o + 2] = size[i];
           buf[o + 3] = tone[i];
           buf[o + 4] = alpha[i];
-        }
-        for (let i = 0; i < orbitCount; i++) {
-          const theta = orbitPhase[i] + time * orbitSpeed[i];
-          const radius = fit * orbitScale[i];
-          const o = (mCount + i) * 5;
-          // Canvas clip space has a wider horizontal axis; use matching clip
-          // radii so the orbit stays circular in the visible stage.
-          buf[o] = Math.cos(theta) * radius;
-          buf[o + 1] = Math.sin(theta) * radius;
-          buf[o + 2] = orbitSize[i];
-          buf[o + 3] = orbitTone[i];
-          buf[o + 4] = orbitAlpha[i];
         }
       };
 
