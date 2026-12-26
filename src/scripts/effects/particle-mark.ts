@@ -35,7 +35,7 @@ void main() {
   vec2 c = gl_PointCoord - 0.5;
   float r = length(c);
   if (r > 0.5) discard;
-  float a = smoothstep(0.5, 0.14, r) * vAlpha;
+  float a = (1.0 - smoothstep(0.14, 0.5, r)) * vAlpha;
   o = vec4(vCol * a, a);
 }`;
 
@@ -137,10 +137,11 @@ export function initParticleMark(host: HTMLElement): void {
       });
       if (disposed) return;
 
-      const sampled = sampleMark(img, 1900);
+      const sampled = sampleMark(img, 5000);
       if (sampled.nx.length < 20) return;
-      const ambientN = 820;
-      const total = sampled.nx.length + ambientN;
+      const mCount = sampled.nx.length;
+      const orbitCount = 240;
+      const total = mCount + orbitCount;
 
       const canvas = document.createElement("canvas");
       canvas.setAttribute("aria-hidden", "true");
@@ -181,7 +182,6 @@ export function initParticleMark(host: HTMLElement): void {
       gl.clearColor(0, 0, 0, 0);
 
       const rand = rng(82931);
-      const mCount = sampled.nx.length;
       const nx = sampled.nx;
       const ny = sampled.ny;
       const px = new Float32Array(mCount);
@@ -193,37 +193,30 @@ export function initParticleMark(host: HTMLElement): void {
       const size = new Float32Array(mCount);
       const tone = new Float32Array(mCount);
       const alpha = new Float32Array(mCount);
+      const orbitPhase = new Float32Array(orbitCount);
+      const orbitScale = new Float32Array(orbitCount);
+      const orbitSpeed = new Float32Array(orbitCount);
+      const orbitSize = new Float32Array(orbitCount);
+      const orbitTone = new Float32Array(orbitCount);
+      const orbitAlpha = new Float32Array(orbitCount);
       for (let i = 0; i < mCount; i++) {
-        px[i] = (rand() * 2 - 1) * 1.5;
-        py[i] = (rand() * 2 - 1) * 1.05;
-        vx[i] = (rand() * 2 - 1) * 0.2;
-        vy[i] = (rand() * 2 - 1) * 0.2;
+        px[i] = nx[i];
+        py[i] = ny[i];
+        vx[i] = 0;
+        vy[i] = 0;
         ph[i] = rand() * Math.PI * 2;
         seed[i] = rand();
-        size[i] = 1.35 + rand() * 1.65;
-        tone[i] = rand() < 0.2 ? 1 : 0;
-        alpha[i] = 0.5 + rand() * 0.46;
+        size[i] = 0.95 + rand() * 0.55;
+        tone[i] = rand() < 0.18 ? 1 : 0;
+        alpha[i] = 0.8 + rand() * 0.18;
       }
-
-      // Ambient dust on slow elliptical orbits that span the whole stage.
-      const aRx = new Float32Array(ambientN);
-      const aRy = new Float32Array(ambientN);
-      const aSpd = new Float32Array(ambientN);
-      const aPh = new Float32Array(ambientN);
-      const aWob = new Float32Array(ambientN);
-      const aSize = new Float32Array(ambientN);
-      const aTone = new Float32Array(ambientN);
-      const aAlpha = new Float32Array(ambientN);
-      for (let i = 0; i < ambientN; i++) {
-        const near = rand();
-        aRx[i] = 0.34 + near * near * 0.72; // 0.34 .. 1.06 of the half-width
-        aRy[i] = 0.3 + rand() * 0.72; // 0.3 .. 1.02 of the half-height
-        aSpd[i] = (0.035 + rand() * 0.085) * (rand() < 0.32 ? -1 : 1);
-        aPh[i] = rand() * Math.PI * 2;
-        aWob[i] = 0.03 + rand() * 0.07;
-        aSize[i] = 0.55 + rand() * 0.85;
-        aTone[i] = rand() < 0.28 ? 1 : 0;
-        aAlpha[i] = 0.2 + rand() * 0.34;
+      for (let i = 0; i < orbitCount; i++) {
+        orbitPhase[i] = (i / orbitCount) * Math.PI * 2 + (rand() - 0.5) * 0.34;
+        orbitScale[i] = 0.92 + rand() * 0.08;
+        orbitSpeed[i] = 0.12 + rand() * 0.08;
+        orbitSize[i] = 0.95 + rand() * 0.55;
+        orbitTone[i] = rand() < 0.16 ? 0.8 : 0.05;
+        orbitAlpha[i] = 0.68 + rand() * 0.24;
       }
 
       const buf = new Float32Array(total * 5);
@@ -232,7 +225,7 @@ export function initParticleMark(host: HTMLElement): void {
       let cssH = Math.max(1, host.clientHeight);
       let pixelRatio = 1;
       let aspect = cssW / cssH;
-      let fit = Math.min(0.8, aspect * 0.8);
+      let fit = Math.min(0.94, aspect * 0.94);
 
       const applySize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -244,9 +237,13 @@ export function initParticleMark(host: HTMLElement): void {
         if (canvas.height !== h) canvas.height = h;
         pixelRatio = Math.min(k, 2);
         aspect = cssW / Math.max(1, cssH);
-        fit = Math.min(0.8, aspect * 0.8);
+        fit = Math.min(0.94, aspect * 0.94);
       };
       applySize();
+      for (let i = 0; i < mCount; i++) {
+        px[i] = nx[i] * fit;
+        py[i] = ny[i] * fit;
+      }
 
       const ptr = { x: 0, y: 0, active: false };
       const setPtr = (e: PointerEvent) => {
@@ -264,11 +261,11 @@ export function initParticleMark(host: HTMLElement): void {
           const dx = px[i] - ptr.x;
           const dy = py[i] - ptr.y;
           const d = Math.hypot(dx, dy) + 1e-3;
-          const k = 1 + 2.2 * Math.max(0, 1 - d / 1.1);
-          const jx = (rand() * 2 - 1) * 1.6;
-          const jy = (rand() * 2 - 1) * 1.6;
-          vx[i] += (dx / d) * 5.2 * k + jx;
-          vy[i] += (dy / d) * 5.2 * k + jy;
+          const k = 1 + 1.2 * Math.max(0, 1 - d / 0.65);
+          const jx = (rand() * 2 - 1) * 0.2;
+          const jy = (rand() * 2 - 1) * 0.2;
+          vx[i] += (dx / d) * 1.5 * k + jx;
+          vy[i] += (dy / d) * 1.5 * k + jy;
         }
         wake();
       };
@@ -331,7 +328,7 @@ export function initParticleMark(host: HTMLElement): void {
         const pulseT = time % 7.4;
         const gust = pulseT < 0.95 ? Math.sin((pulseT / 0.95) * Math.PI) : 0;
         const damp = Math.exp(-dt * 4.4);
-        const R = 0.34;
+        const R = 0.22;
         const R2 = R * R;
         for (let i = 0; i < mCount; i++) {
           const tx = nx[i] * fit;
@@ -339,12 +336,12 @@ export function initParticleMark(host: HTMLElement): void {
           let fx = (tx - px[i]) * 27;
           let fy = (ty - py[i]) * 27;
           const p = ph[i];
-          const amp = 0.42 + gust * 2.4;
+          const amp = 0.06 + gust * 0.18;
           fx += Math.sin(py[i] * 3.1 + time * 0.62 + p) * amp;
           fy += Math.cos(px[i] * 2.6 - time * 0.54 + p) * amp;
           if (gust > 0) {
-            fx += -py[i] * gust * 1.7;
-            fy += px[i] * gust * 1.7;
+            fx += -py[i] * gust * 0.35;
+            fy += px[i] * gust * 0.35;
           }
           if (ptr.active) {
             const dx = px[i] - ptr.x;
@@ -353,8 +350,8 @@ export function initParticleMark(host: HTMLElement): void {
             if (d2 < R2) {
               const d = Math.sqrt(d2) + 1e-4;
               const k = 1 - d / R;
-              fx += (dx / d) * k * k * 34 - (dy / d) * k * 5;
-              fy += (dy / d) * k * k * 34 + (dx / d) * k * 5;
+              fx += (dx / d) * k * k * 10 - (dy / d) * k * 2;
+              fy += (dy / d) * k * k * 10 + (dx / d) * k * 2;
             }
           }
           vx[i] += fx * dt;
@@ -370,30 +367,17 @@ export function initParticleMark(host: HTMLElement): void {
           buf[o + 3] = tone[i];
           buf[o + 4] = alpha[i];
         }
-        for (let i = 0; i < ambientN; i++) {
-          const theta = aPh[i] + time * aSpd[i];
-          let ax = Math.cos(theta) * aRx[i] * aspect * 1.02;
-          let ay = Math.sin(theta) * aRy[i] * 0.92;
-          ax += Math.sin(theta * 2.1 + aPh[i]) * aWob[i];
-          ay += Math.cos(theta * 1.7 + aPh[i] * 1.3) * aWob[i];
-          let a = aAlpha[i];
-          if (ptr.active) {
-            const dx = ax - ptr.x;
-            const dy = ay - ptr.y;
-            const d = Math.hypot(dx, dy) + 1e-3;
-            if (d < 0.5) {
-              const k = (1 - d / 0.5) * 0.22;
-              ax += (dx / d) * k;
-              ay += (dy / d) * k;
-              a += k * 0.6;
-            }
-          }
+        for (let i = 0; i < orbitCount; i++) {
+          const theta = orbitPhase[i] + time * orbitSpeed[i];
+          const radius = fit * orbitScale[i];
           const o = (mCount + i) * 5;
-          buf[o] = ax;
-          buf[o + 1] = ay;
-          buf[o + 2] = aSize[i];
-          buf[o + 3] = aTone[i];
-          buf[o + 4] = a;
+          // Canvas clip space has a wider horizontal axis; use matching clip
+          // radii so the orbit stays circular in the visible stage.
+          buf[o] = Math.cos(theta) * radius;
+          buf[o + 1] = Math.sin(theta) * radius;
+          buf[o + 2] = orbitSize[i];
+          buf[o + 3] = orbitTone[i];
+          buf[o + 4] = orbitAlpha[i];
         }
       };
 

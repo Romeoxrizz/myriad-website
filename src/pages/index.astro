@@ -260,7 +260,7 @@ const marqueeItems = services.map((s) => s.title);
     <div class="shell">
       <div class="home-particle-top" data-reveal>
         <p class="eyebrow">Particle mark</p>
-        <span class="mono">Visuals · Live canvas</span>
+        <span class="mono">Move to scatter</span>
       </div>
       <div
         class="home-particle-stage"
@@ -271,8 +271,6 @@ const marqueeItems = services.map((s) => s.title);
         data-reveal
       >
         <img class="home-particle-fallback" src={`${base}logo-mark.png`} width="560" height="560" alt="" aria-hidden="true" />
-        <span class="home-particle-ghost" aria-hidden="true">MYRIAD</span>
-        <span class="home-particle-orbit" aria-hidden="true"></span>
         <span class="home-particle-frame" aria-hidden="true"></span>
         <span class="home-particle-hint mono" aria-hidden="true">Move your pointer</span>
       </div>
@@ -396,49 +394,6 @@ const marqueeItems = services.map((s) => s.title);
       display: none;
     }
   }
-  .home-particle-ghost {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    font-size: clamp(4rem, 15vw, 13rem);
-    line-height: 1;
-    white-space: nowrap;
-    color: rgba(41, 43, 41, 0.045);
-    -webkit-text-stroke: 1px rgba(41, 43, 41, 0.1);
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-  }
-  .home-particle-orbit {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: min(74%, 430px);
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    border: 1px solid rgba(169, 157, 140, 0.42);
-    pointer-events: none;
-    z-index: 0;
-  }
-  .home-particle-orbit::before {
-    content: "";
-    position: absolute;
-    inset: 9%;
-    border-radius: 50%;
-    border: 1px dashed rgba(169, 157, 140, 0.4);
-  }
-  .home-particle-orbit::after {
-    content: "";
-    position: absolute;
-    inset: 21%;
-    border-radius: 50%;
-    border: 1px solid rgba(84, 122, 117, 0.22);
-  }
   .home-particle-fallback {
     position: absolute;
     left: 50%;
@@ -490,10 +445,7 @@ const marqueeItems = services.map((s) => s.title);
   }
   @media (max-width: 560px) {
     .home-particle-stage {
-      height: 280px;
-    }
-    .home-particle-ghost {
-      font-size: clamp(3rem, 20vw, 6rem);
+      height: 310px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
