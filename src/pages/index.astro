@@ -102,7 +102,7 @@ const marqueeItems = services.map((s) => s.title);
         </div>
       </div>
 
-      <div class="cat-preview" data-reveal>
+      <div class="cat-preview" data-reveal data-parallax data-speed="0.06">
         {catalogue.map((g) => (
           <a href={`${base}ventures#cat-${g.slug}`} class="cat-preview-link">
             <span class="cat-name">{g.title}</span>
@@ -130,7 +130,7 @@ const marqueeItems = services.map((s) => s.title);
         </p>
       </div>
 
-      <div class="line-grid cols-4" style="margin-top:clamp(36px,5vw,60px)">
+      <div class="line-grid cols-4" data-parallax data-speed="0.07" style="margin-top:clamp(36px,5vw,60px)">
         {services.map((s, i) => (
           <a
             class="line-cell teaser service-teaser"
@@ -171,7 +171,7 @@ const marqueeItems = services.map((s) => s.title);
         </p>
       </div>
 
-      <div class="line-grid cols-4" style="margin-top:clamp(36px,5vw,60px)">
+      <div class="line-grid cols-4" data-parallax data-speed="-0.07" style="margin-top:clamp(36px,5vw,60px)">
         {offers.map((o, i) => (
           <a
             class="line-cell teaser offer-teaser"
@@ -272,12 +272,14 @@ const marqueeItems = services.map((s) => s.title);
         role="img"
         aria-label="The MYRIAD mark drawn as a field of particles that settle into the logo and scatter near the pointer"
         data-reveal
+        data-parallax
+        data-speed="0.14"
       >
         <img class="home-particle-fallback" src={`${base}logo-mark.png`} width="560" height="560" alt="" aria-hidden="true" />
         <span class="home-particle-frame" aria-hidden="true"></span>
         <span class="home-particle-hint mono" aria-hidden="true">Move your pointer</span>
       </div>
-      <div class="home-particle-copy" data-reveal style="--d:100ms">
+      <div class="home-particle-copy" data-reveal data-parallax data-speed="-0.1" style="--d:100ms">
         <h2 class="h2" id="particle-title">
           The mark,<br /><span class="metal serif">in pieces.</span>
         </h2>
@@ -292,7 +294,7 @@ const marqueeItems = services.map((s) => s.title);
   <!-- ============ CONTACT CTA ============ -->
   <section class="section hair-top" aria-labelledby="contact-title">
     <div class="shell">
-      <div class="cta-final" data-reveal>
+      <div class="cta-final" data-reveal data-parallax data-speed="-0.06">
         <p class="eyebrow">Contact</p>
         <h2 class="cta-title" id="contact-title">
           Let's build<br /><span class="metal serif">the next one.</span>

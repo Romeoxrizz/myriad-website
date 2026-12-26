@@ -502,6 +502,13 @@ a {
   transform: none;
 }
 
+/* ---------- scroll parallax ---------- */
+/* Uses the independent `translate` property so it composes with the reveal
+   transform instead of overriding it. */
+[data-parallax] {
+  will-change: translate;
+}
+
 /* ---------- hero ---------- */
 .stage-wrap {
   position: relative;
