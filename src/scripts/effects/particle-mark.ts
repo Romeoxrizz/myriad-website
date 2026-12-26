@@ -230,6 +230,15 @@ export function initParticleMark(host: HTMLElement): void {
       }
 
       const ptr = { x: 0, y: 0, active: false };
+      let scrollProgress = 0;
+      const readProgress = () => {
+        const rect = host.getBoundingClientRect();
+        const vh = window.innerHeight || 1;
+        const start = rect.top - vh * 0.8;
+        const end = rect.bottom + vh * 0.3;
+        const raw = (window.scrollY - start) / Math.max(1, end - start);
+        scrollProgress = Math.min(1, Math.max(0, raw));
+      };
       const setPtr = (e: PointerEvent) => {
         const r = host.getBoundingClientRect();
         const nx2 = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
@@ -274,9 +283,17 @@ export function initParticleMark(host: HTMLElement): void {
       let visible = true;
       const io = new IntersectionObserver((entries) => {
         visible = entries[entries.length - 1].isIntersecting;
-        if (visible) wake();
+        if (visible) {
+          readProgress();
+          wake();
+        }
       });
       io.observe(host);
+
+      const onScroll = () => readProgress();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", readProgress);
+      readProgress();
 
       const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
       let reduced = mq.matches;
@@ -314,9 +331,13 @@ export function initParticleMark(host: HTMLElement): void {
         const damp = Math.exp(-dt * 4.4);
         const R = 0.22;
         const R2 = R * R;
+        const angle = scrollProgress * Math.PI * 0.75;
+        const spread = 1 + scrollProgress * 0.28;
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
         for (let i = 0; i < mCount; i++) {
-          const tx = nx[i] * fit;
-          const ty = ny[i] * fit;
+          const tx = (nx[i] * cos - ny[i] * sin) * fit * spread;
+          const ty = (nx[i] * sin + ny[i] * cos) * fit * spread;
           let fx = (tx - px[i]) * 27;
           let fy = (ty - py[i]) * 27;
           const p = ph[i];
@@ -402,6 +423,7 @@ export function initParticleMark(host: HTMLElement): void {
         wake();
       });
       resizeObs.observe(host);
+      readProgress();
 
       const onMq = () => {
         reduced = mq.matches;
@@ -432,6 +454,8 @@ export function initParticleMark(host: HTMLElement): void {
           host.removeEventListener("pointerleave", onLeave);
           host.removeEventListener("pointercancel", onLeave);
           host.removeEventListener("pointerup", onUp);
+          window.removeEventListener("scroll", onScroll);
+          window.removeEventListener("resize", readProgress);
         },
         { once: true },
       );
