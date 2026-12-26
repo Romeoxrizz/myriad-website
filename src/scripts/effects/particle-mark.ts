@@ -231,6 +231,16 @@ export function initParticleMark(host: HTMLElement): void {
 
       const ptr = { x: 0, y: 0, active: false };
       let scrollProgress = 0;
+      const chapterStates = Array.from(host.querySelectorAll<HTMLElement>("[data-particle-chapter]")).map((el) => ({
+        el,
+        from: Number(el.dataset.from ?? 0),
+        to: Number(el.dataset.to ?? 1),
+      }));
+      const applyChapters = () => {
+        for (const chapter of chapterStates) {
+          chapter.el.classList.toggle("is-active", scrollProgress >= chapter.from && scrollProgress < chapter.to);
+        }
+      };
       const readProgress = () => {
         const rect = host.getBoundingClientRect();
         const vh = window.innerHeight || 1;
@@ -238,6 +248,7 @@ export function initParticleMark(host: HTMLElement): void {
         const end = rect.bottom + vh * 0.3;
         const raw = (window.scrollY - start) / Math.max(1, end - start);
         scrollProgress = Math.min(1, Math.max(0, raw));
+        applyChapters();
       };
       const setPtr = (e: PointerEvent) => {
         const r = host.getBoundingClientRect();
@@ -331,8 +342,9 @@ export function initParticleMark(host: HTMLElement): void {
         const damp = Math.exp(-dt * 4.4);
         const R = 0.22;
         const R2 = R * R;
-        const angle = scrollProgress * Math.PI * 0.75;
-        const spread = 1 + scrollProgress * 0.28;
+        const t = scrollProgress * scrollProgress;
+        const angle = t * Math.PI * 0.9;
+        const spread = 1 + t * 0.35;
         const cos = Math.cos(angle);
         const sin = Math.sin(angle);
         for (let i = 0; i < mCount; i++) {

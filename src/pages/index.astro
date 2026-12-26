@@ -277,6 +277,20 @@ const marqueeItems = services.map((s) => s.title);
       >
         <img class="home-particle-fallback" src={`${base}logo-mark.png`} width="560" height="560" alt="" aria-hidden="true" />
         <span class="home-particle-frame" aria-hidden="true"></span>
+        <div class="particle-art-chapters" aria-hidden="true">
+          <div class="particle-art-chapter is-active" data-particle-chapter data-from="0" data-to="0.45">
+            <p class="mono particle-art-kicker">Settled</p>
+            <p class="particle-art-title">The mark, whole.</p>
+          </div>
+          <div class="particle-art-chapter" data-particle-chapter data-from="0.45" data-to="0.75">
+            <p class="mono particle-art-kicker">Turning</p>
+            <p class="particle-art-title">The mark, in motion.</p>
+          </div>
+          <div class="particle-art-chapter" data-particle-chapter data-from="0.75" data-to="1">
+            <p class="mono particle-art-kicker">In pieces</p>
+            <p class="particle-art-title">The mark, let go.</p>
+          </div>
+        </div>
         <span class="home-particle-hint mono" aria-hidden="true">Scroll to turn · move to scatter</span>
       </div>
       <div class="home-particle-copy" data-reveal data-parallax data-speed="-0.1" style="--d:100ms">
@@ -344,7 +358,7 @@ const marqueeItems = services.map((s) => s.title);
   }
   .home-particle-stage {
     position: relative;
-    height: clamp(300px, 44vw, 520px);
+    height: clamp(340px, 48vw, 600px);
     margin-top: clamp(10px, 2vw, 24px);
     border-radius: 20px;
     border: 1px solid var(--hair);
@@ -395,9 +409,50 @@ const marqueeItems = services.map((s) => s.title);
     pointer-events: none;
     user-select: none;
   }
+  .particle-art-chapters {
+    position: absolute;
+    bottom: clamp(22px, 4vw, 42px);
+    left: clamp(18px, 3vw, 40px);
+    z-index: 3;
+    pointer-events: none;
+  }
+  .particle-art-chapter {
+    max-width: 24ch;
+    padding: 13px 16px 14px;
+    border-left: 2px solid var(--myriad-electric);
+    background: rgba(239, 231, 218, 0.84);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .particle-art-chapter.is-active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .particle-art-kicker {
+    color: var(--myriad-teal-ink);
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+  }
+  .particle-art-title {
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
   @media (hover: none) {
     .home-particle-hint {
       display: none;
+    }
+  }
+  @media (max-width: 560px) {
+    .particle-art-chapter {
+      max-width: 20ch;
+      padding: 11px 13px 12px;
+    }
+    .particle-art-title {
+      font-size: 1.02rem;
     }
   }
   .home-particle-fallback {
@@ -460,6 +515,9 @@ const marqueeItems = services.map((s) => s.title);
     }
     .home-particle-hint {
       display: none;
+    }
+    .particle-art-chapter {
+      transition: none;
     }
   }
 
