@@ -273,7 +273,7 @@ export function initGenesis() {
   const portalData = [
     { slug: "websites", label: "Websites", href: "services", color: "#547A75" },
     { slug: "web-apps", label: "Web apps", href: "ventures#web-apps", color: "#292B29" },
-    { slug: "3d-motion", label: "3D & motion", href: "visuals", color: "#547A75" },
+    { slug: "3d-motion", label: "3D & motion", href: "ventures#3d-motion", color: "#547A75" },
     { slug: "ai-tools", label: "AI tools", href: "research", color: "#6F6559" },
     { slug: "brand", label: "Brand", href: "work", color: "#292B29" },
     { slug: "products", label: "Products", href: "contact", color: "#547A75" },

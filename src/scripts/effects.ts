@@ -92,21 +92,6 @@ export function initEffects() {
     else void import("./effects/particle-mark").then((m) => marks.forEach((el) => m.initParticleMark(el)));
   }
 
-  // ---- A Windy Day point cloud (Visuals page) ----
-  const windies = Array.from(document.querySelectorAll<HTMLElement>("[data-windy]"));
-  if (windies.length) {
-    if (reduce) windies.forEach((el) => el.classList.add("is-static"));
-    else {
-      void import("./effects/windy").then((m) => {
-        lazyStart(windies, (el) => {
-          if (el.dataset.windyStarted) return;
-          el.dataset.windyStarted = "1";
-          m.initWindy(el);
-        });
-      });
-    }
-  }
-
   // ---- particle orb (founder tile) ----
   const orbs = Array.from(document.querySelectorAll<HTMLElement>("[data-orb]"));
   if (orbs.length) {
